@@ -8,7 +8,7 @@ public class Draynor extends Course {
     public Draynor() {
         super("Draynor Village",
             // Regions.
-            new int[]{12082,12338,12339,12594,12595},
+            new int[]{12082,12338,12594,12595},
 
             // Obstacles.
             new Obstacle[]{

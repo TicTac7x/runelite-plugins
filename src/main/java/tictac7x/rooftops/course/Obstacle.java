@@ -14,20 +14,20 @@ public class Obstacle {
     public final List<WorldPoint> locations;
     private Optional<TileObject> tileObject = Optional.empty();
 
-    public Optional<int[]> completeAt = Optional.empty();
     public Optional<List<Integer>> nextObstacles = Optional.empty();
     public Optional<Integer> minLevel = Optional.empty();
     public Optional<Integer> maxLevel = Optional.empty();
+    public Optional<Integer> animationId = Optional.empty();
 
-    public Obstacle(final int id, final int plane, final int[][] locations) {
+    public Obstacle(int id, int plane, int[][] locations) {
         this.id = id;
         this.locations = new ArrayList<>();
-        for (final int[] location : locations) {
+        for (int[] location : locations) {
             this.locations.add(new WorldPoint(location[0], location[1], plane));
         }
     }
 
-    public void checkAndSetTileObject(final TileObject tileObject) {
+    public void checkAndSetTileObject(TileObject tileObject) {
         if (tileObject.getId() == id) {
             this.tileObject = Optional.of(tileObject);
         }
@@ -41,23 +41,23 @@ public class Obstacle {
         return tileObject;
     }
 
-    public Obstacle completeAt(final int x, final int y) {
-        completeAt = Optional.of(new int[]{x, y});
-        return this;
-    }
-
-    public Obstacle nextObstacle(final int... ids) {
+    public Obstacle nextObstacle(int... ids) {
         nextObstacles = Optional.of(Arrays.stream(ids).boxed().collect(Collectors.toList()));
         return this;
     }
 
-    public Obstacle minLevel(final int level) {
+    public Obstacle minLevel(int level) {
         this.minLevel = Optional.of(level);
         return this;
     }
 
-    public Obstacle maxLevel(final int level) {
+    public Obstacle maxLevel(int level) {
         this.maxLevel = Optional.of(level);
+        return this;
+    }
+
+    public Obstacle animationId(int animationId) {
+        this.animationId = Optional.of(animationId);
         return this;
     }
 }
