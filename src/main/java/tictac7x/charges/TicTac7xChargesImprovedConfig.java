@@ -162,6 +162,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String gem_satchel = "gem_satchel";
     String gem_tote = "gem_tote";
     String gricollers_can = "gricollers_can";
+    String heavy_bonesack = "heavy_bonesack";
     String herb_sack = "herb_sack";
     String silklined_herb_sack = "silklined_herb_sack";
     String jar_generator = "jar_generator";
@@ -1056,6 +1057,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = infoboxes
         ) default boolean gemSackInfobox() { return true; }
+
+        @ConfigItem(
+            keyName = heavy_bonesack + _infobox,
+            name = "Heavy bonesack",
+            description = "",
+            section = infoboxes
+        ) default boolean heavyBonesackInfobox() { return true; }
 
         @ConfigItem(
             keyName = gem_satchel + _infobox,
@@ -1973,6 +1981,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = overlays
         ) default boolean gemSackOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = heavy_bonesack + _overlay,
+            name = "Heavy bonesack",
+            description = "",
+            section = overlays
+        ) default boolean heavyBonesackOverlay() { return true; }
 
         @ConfigItem(
             keyName = gem_satchel + _overlay,
@@ -3034,6 +3049,20 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = gem_sack + _storage,
             section = debug
         ) default String getGemSackStorageCharges() { return ""; }
+
+        @ConfigItem(
+            keyName = heavy_bonesack + _storage,
+            name = heavy_bonesack + _storage,
+            description = heavy_bonesack + _storage,
+            section = debug
+        ) default String getHeavyBonesackStorage() { return ""; }
+
+        @ConfigItem(
+            keyName = heavy_bonesack + _display,
+            name = heavy_bonesack + _display,
+            description = heavy_bonesack + _display,
+            section = debug
+        ) default String getHeavyBonesackDisplay() { return StorageDisplay.TOTAL; }
 
         @ConfigItem(
             keyName = gem_satchel + _storage,

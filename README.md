@@ -117,6 +117,7 @@ If you find any dialogs or chat messages that don't seem to affect the charges o
 * Gem satchel
 * Gem tote
 * Gricoller's can
+* Heavy bonesack
 * Herb sack
 * Huntsman's kit
 * Imp in a box
