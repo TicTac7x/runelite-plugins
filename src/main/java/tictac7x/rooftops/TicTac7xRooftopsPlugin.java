@@ -6,6 +6,7 @@ import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.events.*;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.chat.ChatMessageManager;
 import net.runelite.client.chat.QueuedMessage;
 import net.runelite.client.config.ConfigManager;
@@ -18,9 +19,9 @@ import tictac7x.rooftops.course.CoursesManager;
 import tictac7x.rooftops.courses.*;
 
 import javax.inject.Inject;
+import java.util.Arrays;
 import java.util.Optional;
 
-@Slf4j
 @PluginDescriptor(
 	name = "Rooftop Agility Improved",
 	description = "Improved clickboxes for rooftop agility courses",
@@ -30,7 +31,8 @@ public class TicTac7xRooftopsPlugin extends Plugin {
 	private final String pluginVersion = "v0.6.3";
 	private final String pluginMessage = "" +
 		"<colHIGHLIGHT>Rooftop Agility Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Course correctly detected on login when in the same region."
+		"<colHIGHLIGHT>* Course detection now works when logging in near a course.<br>" +
+		"<colHIGHLIGHT>* Improved obstacle start and completion detection."
 	;
 
 	@Inject
@@ -115,28 +117,27 @@ public class TicTac7xRooftopsPlugin extends Plugin {
 	}
 
 	@Subscribe
-	public void onChatMessage(ChatMessage event) {
-		coursesManager.onChatMessage(event);
-	}
-
-	@Subscribe
-	public void onStatChanged(StatChanged event) {
-		coursesManager.onStatChanged(event);
-	}
-
-	@Subscribe
 	public void onHitsplatApplied(HitsplatApplied event) {
 		coursesManager.onHitsplatApplied(event);
 	}
 
 	@Subscribe
-	public void onGameTick(GameTick gametick) {
-		coursesManager.onGameTick(gametick);
+	public void onMenuOptionClicked(MenuOptionClicked event) {
+		coursesManager.onMenuOptionClicked(event);
 	}
 
 	@Subscribe
-	public void onMenuOptionClicked(MenuOptionClicked event) {
-		coursesManager.onMenuOptionClicked(event);
+	public void onGraphicChanged(GraphicChanged event) {
+		if (event != null && event.getActor() == client.getLocalPlayer() && event.getActor().hasSpotAnim(111)) {
+			coursesManager.completeCourse();
+		}
+	}
+
+	@Subscribe
+	public void onVarbitChanged(VarbitChanged event) {
+		if (event != null && event.getVarbitId() == VarbitID.BUSY) {
+			coursesManager.setBusy(event.getValue() == 1);
+		}
 	}
 
 	@Subscribe

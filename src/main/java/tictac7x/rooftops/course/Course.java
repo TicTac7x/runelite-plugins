@@ -1,8 +1,8 @@
 package tictac7x.rooftops.course;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 public abstract class Course {
     public final String id;
@@ -10,7 +10,7 @@ public abstract class Course {
     public final Obstacle[] obstacles;
     public final MarkOfGrace[] marksOfGraces;
 
-    private Optional<Obstacle> currentObstacle = Optional.empty();
+    private List<Obstacle> nextObstacle;
     private boolean isDoingObstacle = false;
 
     public Course(
@@ -23,89 +23,44 @@ public abstract class Course {
         this.regions = regions;
         this.obstacles = obstacles;
         this.marksOfGraces = marksOfGraces;
+        this.nextObstacle = List.of(obstacles[0]);
     }
 
-    public Optional<Obstacle> getCurrentObstacle() {
-        return currentObstacle;
-    }
-
-    public Optional<List<Obstacle>> getNextObstacles() {
-        final List<Obstacle> nextObstacles = new ArrayList<>();
-
-        // Course not started.
-        if (!currentObstacle.isPresent()) {
-            nextObstacles.add(obstacles[0]);
-
-        // Get next obstacles based on ids and not order.
-        } else if (currentObstacle.get().nextObstacles.isPresent()) {
-            for (Obstacle obstacle : obstacles) {
-                if (currentObstacle.get().nextObstacles.get().contains(obstacle.id)) {
-                    nextObstacles.add(obstacle);
-                }
-            }
-
-        // Find next obstacle index based on order.
-        } else {
-            int currentObstacleIndex = 0;
-            for (Obstacle obstacle : obstacles) {
-                if (obstacle.id == currentObstacle.get().id) {
-                    break;
-                }
-
-                currentObstacleIndex++;
-            }
-
-            // Current obstacle is last.
-            if (currentObstacleIndex ==  obstacles.length - 1) {
-                return Optional.empty();
-            }
-
-            // Next obstacle based on order.
-            nextObstacles.add(obstacles[currentObstacleIndex + 1]);
-        }
-
-        return Optional.of(nextObstacles);
-    }
-
-    public void startObstacle(Obstacle obstacle) {
-        if (isDoingObstacle) return;
-
-        currentObstacle = Optional.of(obstacle);
+    public void startObstacle(Obstacle startedObstacle) {
         isDoingObstacle = true;
-    }
 
-    public void completeObstacle(List<Integer> menuOptionsClicked) {
-        isDoingObstacle = false;
+        for (int i = 0; i < obstacles.length; i++) {
+            Obstacle obstacle = obstacles[i];
 
-        // If possible, complete current obstacle.
-        if (currentObstacle.isPresent() && menuOptionsClicked.contains(currentObstacle.get().id)) {
-            for (int i = 0; i < obstacles.length; i++) {
-                if (i != obstacles.length - 1) continue;
+            if (obstacle.id != startedObstacle.id) continue;
 
-                final Obstacle obstacle = obstacles[i];
-                if (obstacle.id == currentObstacle.get().id) {
-                    completeCourse(menuOptionsClicked);
-                }
+            // Complete course on last obstacle without setting isDoingObstacle to false
+            if (i == obstacles.length - 1) {
+                nextObstacle = List.of(obstacles[0]);
+                return;
             }
 
-        // If for some reason we failed to mark obstacle as current, try to find one based on id and complete that instead.
-        } else {
-            for (int i = menuOptionsClicked.size() - 1; i >= 0; i--) {
-                for (Obstacle obstacle : obstacles) {
-                    if (obstacle.id == menuOptionsClicked.get(i)) {
-                        currentObstacle = Optional.of(obstacle);
-                        completeObstacle(menuOptionsClicked);
-                        return;
-                    }
-                }
+            // Assign multiple possible next obstacles
+            if (obstacle.nextObstacles.isPresent()) {
+                nextObstacle = Arrays.stream(obstacles)
+                    .filter(o -> obstacle.nextObstacles.get().contains(o.id))
+                    .collect(Collectors.toList());
+            } else {
+                // Assign next obstacle
+                nextObstacle = List.of(obstacles[i + 1]);
             }
+
+            return;
         }
     }
 
-    public void completeCourse(List<Integer> menuOptionsClicked) {
-        menuOptionsClicked.clear();
-        currentObstacle = Optional.empty();
+    public void completeObstacle() {
         isDoingObstacle = false;
+    }
+
+    public void completeCourse() {
+        isDoingObstacle = false;
+        nextObstacle = List.of(obstacles[0]);
     }
 
     public boolean isDoingObstacle() {
@@ -126,5 +81,9 @@ public abstract class Course {
         for (Obstacle obstacle : obstacles) {
             obstacle.clearTileObject();
         }
+    }
+
+    public List<Obstacle> getNextObstacles() {
+        return nextObstacle;
     }
 }

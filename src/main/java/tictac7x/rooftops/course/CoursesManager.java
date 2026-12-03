@@ -1,16 +1,11 @@
 package tictac7x.rooftops.course;
 
-import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
-import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.Tile;
 import net.runelite.api.TileObject;
-import net.runelite.api.coords.WorldPoint;
-import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
-import net.runelite.api.events.GameTick;
 import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.ItemDespawned;
 import net.runelite.api.events.ItemSpawned;
@@ -22,14 +17,11 @@ import tictac7x.rooftops.TicTac7xRooftopsConfig;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 public class CoursesManager {
     private final Client client;
     private final TicTac7xRooftopsConfig config;
     private final Course[] courses;
-
-    private final Pattern regexLapComplete = Pattern.compile(".*lap count is:.*");
 
     private final List<Tile> marksOfGraces = new ArrayList<>();
     private final List<Integer> menuOptionsClicked = new ArrayList<>();
@@ -58,28 +50,8 @@ public class CoursesManager {
         }
     }
 
-    public void onStatChanged(StatChanged event) {
-        if (course.isPresent() && event.getSkill() == Skill.AGILITY) {
-            completeObstacle(menuOptionsClicked);
-        }
-    }
-
     public void onHitsplatApplied(HitsplatApplied event) {
         if (course.isPresent() && event.getActor() == client.getLocalPlayer()) {
-            completeCourse();
-        }
-    }
-
-    public void onGameTick(GameTick ignored) {
-        checkStartObstacle();
-    }
-
-    public void onChatMessage(ChatMessage event) {
-        if (
-            course.isPresent() &&
-            event.getType() == ChatMessageType.GAMEMESSAGE &&
-            regexLapComplete.matcher(event.getMessage()).find()
-        ) {
             completeCourse();
         }
     }
@@ -122,45 +94,9 @@ public class CoursesManager {
         return false;
     }
 
-    private boolean isNearNextObstacle() {
-        if (!course.isPresent()) return false;
-
-        final Optional<List<Obstacle>> nextObstacles = course.get().getNextObstacles();
-        if (!nextObstacles.isPresent()) return false;
-
-        final Player player = client.getLocalPlayer();
-        for (Obstacle nextObstacle : nextObstacles.get()) {
-            for (WorldPoint obstacle_point : nextObstacle.locations) {
-                if (player.getWorldLocation().distanceTo(obstacle_point) <= 1) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    private void startObstacle(Obstacle obstacle) {
-        if (course.isPresent()) {
-            course.get().startObstacle(obstacle);
-        }
-    }
-
-    private void completeObstacle(List<Integer> menuOptionsClicked) {
+    private void completeObstacle() {
         if (!course.isPresent()) return;
-
-        final Optional<Obstacle> currentObstacle = course.get().getCurrentObstacle();
-
-        if (
-            currentObstacle.isPresent() &&
-            currentObstacle.get().completeAt.isPresent() && (
-                client.getLocalPlayer().getWorldLocation().getX() != currentObstacle.get().completeAt.get()[0] ||
-                client.getLocalPlayer().getWorldLocation().getY() != currentObstacle.get().completeAt.get()[1]
-        )) {
-            return;
-        }
-
-        course.get().completeObstacle(menuOptionsClicked);
+        course.get().completeObstacle();
     }
 
     private boolean detectCourse() {
@@ -183,31 +119,40 @@ public class CoursesManager {
         return false;
     }
 
-    private void checkStartObstacle() {
-        if (!course.isPresent() || course.get().isDoingObstacle() || !isNearNextObstacle()) return;
-
-        final Optional<List<Obstacle>> nextObstacles = course.get().getNextObstacles();
-        if (!nextObstacles.isPresent()) return;
-
-        // Start obstacle.
-        for (Obstacle nextObstacle : nextObstacles.get()) {
-            if (menuOptionsClicked.contains(nextObstacle.id)) {
-                startObstacle(nextObstacle);
-            }
-        }
-    }
-
-    private void completeCourse() {
+    public void completeCourse() {
         if (course.isPresent()) {
-            course.get().completeCourse(menuOptionsClicked);
+            course.get().completeCourse();
         }
     }
 
     public void onMenuOptionClicked(MenuOptionClicked event) {
-        if (course.isPresent()) {
+        if (!course.isPresent()) return;
+
+        for (Obstacle obstacle : course.get().obstacles) {
+            if (event.getId() == obstacle.id) {
+                menuOptionsClicked.add(event.getId());
+            }
+        }
+    }
+
+    public void setBusy(boolean busy) {
+        if (!course.isPresent()) return;
+
+        // Complete obstacle
+        if (!busy && course.get().isDoingObstacle()) {
+            course.get().completeObstacle();
+            menuOptionsClicked.clear();
+            return;
+        }
+
+        // Start obstacle
+        for (int i = menuOptionsClicked.size() - 1; i >= 0; i--) {
+            int menuOptionId = menuOptionsClicked.get(i);
+
             for (Obstacle obstacle : course.get().obstacles) {
-                if (event.getId() == obstacle.id) {
-                    menuOptionsClicked.add(event.getId());
+                if (obstacle.id == menuOptionId) {
+                    course.get().startObstacle(obstacle);
+                    return;
                 }
             }
         }

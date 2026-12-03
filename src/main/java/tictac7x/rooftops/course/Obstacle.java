@@ -14,7 +14,6 @@ public class Obstacle {
     public final List<WorldPoint> locations;
     private Optional<TileObject> tileObject = Optional.empty();
 
-    public Optional<int[]> completeAt = Optional.empty();
     public Optional<List<Integer>> nextObstacles = Optional.empty();
     public Optional<Integer> minLevel = Optional.empty();
     public Optional<Integer> maxLevel = Optional.empty();
@@ -39,11 +38,6 @@ public class Obstacle {
 
     public Optional<TileObject> getTileObject() {
         return tileObject;
-    }
-
-    public Obstacle completeAt(int x, int y) {
-        completeAt = Optional.of(new int[]{x, y});
-        return this;
     }
 
     public Obstacle nextObstacle(int... ids) {

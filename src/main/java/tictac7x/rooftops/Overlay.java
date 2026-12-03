@@ -37,14 +37,18 @@ public class Overlay extends net.runelite.client.ui.overlay.Overlay {
             if (obstacle.minLevel.isPresent() && getAgilityLevel() < obstacle.minLevel.get()) continue;
             if (obstacle.maxLevel.isPresent() && getAgilityLevel() > obstacle.maxLevel.get()) continue;
 
-            final Color color =
-                coursesManager.isStoppingObstacle(obstacle.id)
-                    ? config.getObstacleStopColor()
-                    : coursesManager.getCourse().get().getNextObstacles().isPresent() && coursesManager.getCourse().get().getNextObstacles().get().stream().anyMatch(o -> o.id == obstacle.id)
-                        ? coursesManager.getCourse().get().isDoingObstacle()
-                            ? config.getObstacleNextUnavailableColor()
-                            : config.getObstacleNextColor()
-                        : config.getObstacleUnavailableColor();
+            Color color = config.getObstacleUnavailableColor();
+            if (coursesManager.isStoppingObstacle(obstacle.id)) {
+                color = config.getObstacleStopColor();
+            } else if (
+                coursesManager.getCourse().get().getNextObstacles().stream().anyMatch(o -> o.id == obstacle.id)
+            ) {
+                if (coursesManager.getCourse().get().isDoingObstacle()) {
+                    color = config.getObstacleNextUnavailableColor();
+                } else {
+                    color = config.getObstacleNextColor();
+                }
+            }
 
             if (obstacle.getTileObject().isPresent()) {
                 renderShape(graphics, obstacle.getTileObject().get().getClickbox(), color);
