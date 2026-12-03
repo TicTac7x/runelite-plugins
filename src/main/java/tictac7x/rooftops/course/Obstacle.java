@@ -17,6 +17,7 @@ public class Obstacle {
     public Optional<List<Integer>> nextObstacles = Optional.empty();
     public Optional<Integer> minLevel = Optional.empty();
     public Optional<Integer> maxLevel = Optional.empty();
+    public Optional<Integer> animationId = Optional.empty();
 
     public Obstacle(int id, int plane, int[][] locations) {
         this.id = id;
@@ -52,6 +53,11 @@ public class Obstacle {
 
     public Obstacle maxLevel(int level) {
         this.maxLevel = Optional.of(level);
+        return this;
+    }
+
+    public Obstacle animationId(int animationId) {
+        this.animationId = Optional.of(animationId);
         return this;
     }
 }

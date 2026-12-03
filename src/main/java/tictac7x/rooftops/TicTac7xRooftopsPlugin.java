@@ -127,6 +127,12 @@ public class TicTac7xRooftopsPlugin extends Plugin {
 	}
 
 	@Subscribe
+	public void onAnimationChanged(AnimationChanged event) {
+		if (event == null || event.getActor() != client.getLocalPlayer()) return;
+		coursesManager.onAnimationChanged(event.getActor().getAnimation());
+	}
+
+	@Subscribe
 	public void onGraphicChanged(GraphicChanged event) {
 		if (event != null && event.getActor() == client.getLocalPlayer() && event.getActor().hasSpotAnim(111)) {
 			coursesManager.completeCourse();

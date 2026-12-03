@@ -2,15 +2,9 @@ package tictac7x.rooftops.course;
 
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
-import net.runelite.api.Skill;
 import net.runelite.api.Tile;
 import net.runelite.api.TileObject;
-import net.runelite.api.events.GameStateChanged;
-import net.runelite.api.events.HitsplatApplied;
-import net.runelite.api.events.ItemDespawned;
-import net.runelite.api.events.ItemSpawned;
-import net.runelite.api.events.MenuOptionClicked;
-import net.runelite.api.events.StatChanged;
+import net.runelite.api.events.*;
 import net.runelite.api.gameval.ItemID;
 import tictac7x.rooftops.TicTac7xRooftopsConfig;
 
@@ -26,6 +20,7 @@ public class CoursesManager {
     private final List<Tile> marksOfGraces = new ArrayList<>();
     private final List<Integer> menuOptionsClicked = new ArrayList<>();
     private Optional<Course> course = Optional.empty();
+    private boolean nonBusyObstacleStarted = false;
 
     public CoursesManager(Client client, TicTac7xRooftopsConfig config, Course[] courses) {
         this.client = client;
@@ -154,6 +149,23 @@ public class CoursesManager {
                     course.get().startObstacle(obstacle);
                     return;
                 }
+            }
+        }
+    }
+
+    // This is only used for Ape Atoll rope swing, since only that obstacle does not set BUSY varbit...
+    public void onAnimationChanged(int animationId) {
+        if (!course.isPresent()) return;
+
+        for (Obstacle obstacle : course.get().obstacles) {
+            if (
+                obstacle.animationId.isPresent() && animationId == obstacle.animationId.get() &&
+                menuOptionsClicked.contains(obstacle.id)
+            ) {
+                course.get().startObstacle(obstacle);
+                course.get().completeObstacle();
+                menuOptionsClicked.clear();
+                return;
             }
         }
     }
