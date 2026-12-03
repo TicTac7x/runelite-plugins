@@ -1,7 +1,6 @@
 package tictac7x.rooftops.course;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,7 +38,7 @@ public abstract class Course {
 
         // Get next obstacles based on ids and not order.
         } else if (currentObstacle.get().nextObstacles.isPresent()) {
-            for (final Obstacle obstacle : obstacles) {
+            for (Obstacle obstacle : obstacles) {
                 if (currentObstacle.get().nextObstacles.get().contains(obstacle.id)) {
                     nextObstacles.add(obstacle);
                 }
@@ -48,7 +47,7 @@ public abstract class Course {
         // Find next obstacle index based on order.
         } else {
             int currentObstacleIndex = 0;
-            for (final Obstacle obstacle : obstacles) {
+            for (Obstacle obstacle : obstacles) {
                 if (obstacle.id == currentObstacle.get().id) {
                     break;
                 }
@@ -68,14 +67,14 @@ public abstract class Course {
         return Optional.of(nextObstacles);
     }
 
-    public void startObstacle(final Obstacle obstacle) {
+    public void startObstacle(Obstacle obstacle) {
         if (isDoingObstacle) return;
 
         currentObstacle = Optional.of(obstacle);
         isDoingObstacle = true;
     }
 
-    public void completeObstacle(final List<Integer> menuOptionsClicked) {
+    public void completeObstacle(List<Integer> menuOptionsClicked) {
         isDoingObstacle = false;
 
         // If possible, complete current obstacle.
@@ -92,7 +91,7 @@ public abstract class Course {
         // If for some reason we failed to mark obstacle as current, try to find one based on id and complete that instead.
         } else {
             for (int i = menuOptionsClicked.size() - 1; i >= 0; i--) {
-                for (final Obstacle obstacle : obstacles) {
+                for (Obstacle obstacle : obstacles) {
                     if (obstacle.id == menuOptionsClicked.get(i)) {
                         currentObstacle = Optional.of(obstacle);
                         completeObstacle(menuOptionsClicked);
@@ -103,7 +102,7 @@ public abstract class Course {
         }
     }
 
-    public void completeCourse(final List<Integer> menuOptionsClicked) {
+    public void completeCourse(List<Integer> menuOptionsClicked) {
         menuOptionsClicked.clear();
         currentObstacle = Optional.empty();
         isDoingObstacle = false;
@@ -113,8 +112,8 @@ public abstract class Course {
         return isDoingObstacle;
     }
 
-    public boolean isNearRegion(final int region) {
-        for (final int courseRegion : this.regions) {
+    public boolean isNearRegion(int region) {
+        for (int courseRegion : this.regions) {
             if (courseRegion == region) {
                 return true;
             }
@@ -124,7 +123,7 @@ public abstract class Course {
     }
 
     public void clearObstaclesTileObjects() {
-        for (final Obstacle obstacle : obstacles) {
+        for (Obstacle obstacle : obstacles) {
             obstacle.clearTileObject();
         }
     }

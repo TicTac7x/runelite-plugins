@@ -3,7 +3,6 @@ package tictac7x.rooftops.course;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
-import net.runelite.api.ItemID;
 import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.Tile;
@@ -17,6 +16,7 @@ import net.runelite.api.events.ItemDespawned;
 import net.runelite.api.events.ItemSpawned;
 import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.events.StatChanged;
+import net.runelite.api.gameval.ItemID;
 import tictac7x.rooftops.TicTac7xRooftopsConfig;
 
 import java.util.ArrayList;
@@ -35,21 +35,21 @@ public class CoursesManager {
     private final List<Integer> menuOptionsClicked = new ArrayList<>();
     private Optional<Course> course = Optional.empty();
 
-    public CoursesManager(final Client client, final TicTac7xRooftopsConfig config, final Course[] courses) {
+    public CoursesManager(Client client, TicTac7xRooftopsConfig config, Course[] courses) {
         this.client = client;
         this.config = config;
         this.courses = courses;
     }
 
-    public void onTileObjectSpawned(final TileObject tileObject) {
-        if (detectCourse() && course.isPresent()) {
-            for (final Obstacle obstacle : course.get().obstacles) {
-                obstacle.checkAndSetTileObject(tileObject);
-            }
+    public void onTileObjectSpawned(Optional<TileObject> tileObject) {
+        if (!tileObject.isPresent() || !detectCourse() || !course.isPresent()) return;
+
+        for (Obstacle obstacle : course.get().obstacles) {
+            obstacle.checkAndSetTileObject(tileObject.get());
         }
     }
 
-    public void onGameStateChanged(final GameStateChanged event) {
+    public void onGameStateChanged(GameStateChanged event) {
         // Clear previous obstacles objects (since they will spawn again).
         if (event.getGameState() == GameState.LOADING) {
             if (course.isPresent()) course.get().clearObstaclesTileObjects();
@@ -58,23 +58,23 @@ public class CoursesManager {
         }
     }
 
-    public void onStatChanged(final StatChanged event) {
+    public void onStatChanged(StatChanged event) {
         if (course.isPresent() && event.getSkill() == Skill.AGILITY) {
             completeObstacle(menuOptionsClicked);
         }
     }
 
-    public void onHitsplatApplied(final HitsplatApplied event) {
+    public void onHitsplatApplied(HitsplatApplied event) {
         if (course.isPresent() && event.getActor() == client.getLocalPlayer()) {
             completeCourse();
         }
     }
 
-    public void onGameTick(final GameTick ignored) {
+    public void onGameTick(GameTick ignored) {
         checkStartObstacle();
     }
 
-    public void onChatMessage(final ChatMessage event) {
+    public void onChatMessage(ChatMessage event) {
         if (
             course.isPresent() &&
             event.getType() == ChatMessageType.GAMEMESSAGE &&
@@ -84,14 +84,14 @@ public class CoursesManager {
         }
     }
 
-    public void onItemSpawned(final ItemSpawned event) {
-        if (event.getItem().getId() == ItemID.MARK_OF_GRACE) {
+    public void onItemSpawned(ItemSpawned event) {
+        if (event.getItem().getId() == ItemID.GRACE) {
             marksOfGraces.add(event.getTile());
         }
     }
 
-    public void onItemDespawned(final ItemDespawned event) {
-        if (event.getItem().getId() == ItemID.MARK_OF_GRACE) {
+    public void onItemDespawned(ItemDespawned event) {
+        if (event.getItem().getId() == ItemID.GRACE) {
             marksOfGraces.remove(event.getTile());
         }
     }
@@ -104,13 +104,13 @@ public class CoursesManager {
         return marksOfGraces;
     }
 
-    public boolean isStoppingObstacle(final int obstacleId) {
+    public boolean isStoppingObstacle(int obstacleId) {
         if (!course.isPresent() || !config.showMarkOfGraceStop()) return false;
 
-        for (final Tile tile : marksOfGraces) {
-            for (final MarkOfGrace mark : course.get().marksOfGraces) {
+        for (Tile tile : marksOfGraces) {
+            for (MarkOfGrace mark : course.get().marksOfGraces) {
                 if (
-                    mark.obstacle == obstacleId &&
+                    mark.obstacleId == obstacleId &&
                     mark.x == tile.getWorldLocation().getX() &&
                     mark.y == tile.getWorldLocation().getY()
                 ) {
@@ -129,8 +129,8 @@ public class CoursesManager {
         if (!nextObstacles.isPresent()) return false;
 
         final Player player = client.getLocalPlayer();
-        for (final Obstacle nextObstacle : nextObstacles.get()) {
-            for (final WorldPoint obstacle_point : nextObstacle.locations) {
+        for (Obstacle nextObstacle : nextObstacles.get()) {
+            for (WorldPoint obstacle_point : nextObstacle.locations) {
                 if (player.getWorldLocation().distanceTo(obstacle_point) <= 1) {
                     return true;
                 }
@@ -140,13 +140,13 @@ public class CoursesManager {
         return false;
     }
 
-    private void startObstacle(final Obstacle obstacle) {
+    private void startObstacle(Obstacle obstacle) {
         if (course.isPresent()) {
             course.get().startObstacle(obstacle);
         }
     }
 
-    private void completeObstacle(final List<Integer> menuOptionsClicked) {
+    private void completeObstacle(List<Integer> menuOptionsClicked) {
         if (!course.isPresent()) return;
 
         final Optional<Obstacle> currentObstacle = course.get().getCurrentObstacle();
@@ -164,16 +164,18 @@ public class CoursesManager {
     }
 
     private boolean detectCourse() {
-        if (client.getLocalPlayer() == null || client.getLocalPlayer().getWorldLocation() == null) return false;
+        int[] regions = client.getTopLevelWorldView().getMapRegions();
 
-        for (final Course course : courses) {
-            if (course.isNearRegion(client.getLocalPlayer().getWorldLocation().getRegionID())) {
-                if (this.course.isPresent() && course == this.course.get()) return true;
+        for (Course course : courses) {
+            for (int region : regions) {
+                if (course.isNearRegion(region)) {
+                    if (this.course.isPresent() && course == this.course.get()) return true;
 
-                // New course found, complete previous.
-                completeCourse();
-                this.course = Optional.of(course);
-                return true;
+                    // New course found, complete previous.
+                    completeCourse();
+                    this.course = Optional.of(course);
+                    return true;
+                }
             }
         }
 
@@ -188,7 +190,7 @@ public class CoursesManager {
         if (!nextObstacles.isPresent()) return;
 
         // Start obstacle.
-        for (final Obstacle nextObstacle : nextObstacles.get()) {
+        for (Obstacle nextObstacle : nextObstacles.get()) {
             if (menuOptionsClicked.contains(nextObstacle.id)) {
                 startObstacle(nextObstacle);
             }
@@ -201,9 +203,9 @@ public class CoursesManager {
         }
     }
 
-    public void onMenuOptionClicked(final MenuOptionClicked event) {
+    public void onMenuOptionClicked(MenuOptionClicked event) {
         if (course.isPresent()) {
-            for (final Obstacle obstacle : course.get().obstacles) {
+            for (Obstacle obstacle : course.get().obstacles) {
                 if (event.getId() == obstacle.id) {
                     menuOptionsClicked.add(event.getId());
                 }

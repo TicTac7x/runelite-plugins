@@ -19,7 +19,7 @@ public class Overlay extends net.runelite.client.ui.overlay.Overlay {
     private final TicTac7xRooftopsConfig config;
     private final CoursesManager coursesManager;
 
-    public Overlay(final Client client, final TicTac7xRooftopsConfig config, final CoursesManager coursesManager) {
+    public Overlay(Client client, TicTac7xRooftopsConfig config, CoursesManager coursesManager) {
         this.client = client;
         this.config = config;
         this.coursesManager = coursesManager;
@@ -33,7 +33,7 @@ public class Overlay extends net.runelite.client.ui.overlay.Overlay {
         if (!coursesManager.getCourse().isPresent()) return null;
 
         // Obstacles.
-        for (final Obstacle obstacle : coursesManager.getCourse().get().obstacles) {
+        for (Obstacle obstacle : coursesManager.getCourse().get().obstacles) {
             if (obstacle.minLevel.isPresent() && getAgilityLevel() < obstacle.minLevel.get()) continue;
             if (obstacle.maxLevel.isPresent() && getAgilityLevel() > obstacle.maxLevel.get()) continue;
 
@@ -52,14 +52,14 @@ public class Overlay extends net.runelite.client.ui.overlay.Overlay {
         }
 
         // Mark of graces.
-        for (final Tile mark : coursesManager.getMarksOfGraces()) {
+        for (Tile mark : coursesManager.getMarksOfGraces()) {
             renderShape(graphics, mark.getItemLayer().getCanvasTilePoly(), config.getMarkOfGraceColor());
         }
 
         return null;
     }
 
-    private void renderShape(final Graphics2D graphics, final Shape shape, final Color color) {
+    private void renderShape(Graphics2D graphics, Shape shape, Color color) {
         if (shape == null || color.getAlpha() == 0) return;
 
         try {
@@ -71,7 +71,7 @@ public class Overlay extends net.runelite.client.ui.overlay.Overlay {
             // Area fill.
             graphics.setColor(color);
             graphics.fill(shape);
-        } catch (final Exception ignored) {}
+        } catch (Exception ignored) {}
     }
 
     private int getAgilityLevel() {
