@@ -186,6 +186,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
 
     // Weapons
     String abyssal_tentacle = "abyssal_tentacle";
+    String accursed_sceptre = "accursed_sceptre";
     String arclight = "arclight";
     String blazing_blowpipe = "blazing_blowpipe";
     String bow_of_faerdhinen = "bow_of_faerdhinen";
@@ -206,6 +207,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String scythe_of_vitur = "scythe_of_vitur";
     String skull_sceptre = "skull_sceptre";
     String slayer_staff_e = "slayer_staff_e";
+    String thammarons_sceptre = "thammarons_sceptre";
     String tonalztics_of_ralos = "tonalztics_of_ralos";
     String toxic_blowpipe = "toxic_blowpipe";
     String toxic_staff_of_the_dead = "toxic_staff_of_the_dead";
@@ -218,7 +220,9 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String trident_of_the_swamp_o = "trident_of_the_swamp_o";
     String trident_of_the_swamp_e_o = "trident_of_the_swamp_e_o";
     String tumekens_shadow = "tumekens_shadow";
+    String ursine_chainmace = "ursine_chainmace";
     String venator_bow = "venator_bow";
+    String viggoras_chainmace = "viggoras_chainmace";
     String warped_sceptre = "warped_sceptre";
     String webweaver_bow = "webweaver_bow";
     String western_banner = "western_banner";
@@ -1205,6 +1209,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean waterskinInfobox() { return true; }
 
         @ConfigItem(
+            keyName = accursed_sceptre + _infobox,
+            name = "Accursed sceptre",
+            description = "",
+            section = infoboxes
+        ) default boolean accursedSceptreInfobox() { return true; }
+
+        @ConfigItem(
             keyName = arclight + _infobox,
             name = "Arclight",
             description = "",
@@ -1345,6 +1356,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean slayerStaffEInfobox() { return true; }
 
         @ConfigItem(
+            keyName = thammarons_sceptre + _infobox,
+            name = "Thammaron's sceptre",
+            description = "",
+            section = infoboxes
+        ) default boolean thammaronsSceptreInfobox() { return true; }
+
+        @ConfigItem(
             keyName = tonalztics_of_ralos + _infobox,
             name = "Tonalztics of Ralos",
             description = "",
@@ -1420,6 +1438,20 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = infoboxes
         ) default boolean tridentOfTheSwampEOInfobox() { return true; }
+
+        @ConfigItem(
+            keyName = ursine_chainmace + _infobox,
+            name = "Ursine chainmace",
+            description = "",
+            section = infoboxes
+        ) default boolean ursineChainmaceInfobox() { return true; }
+
+        @ConfigItem(
+            keyName = viggoras_chainmace + _infobox,
+            name = "Viggora's chainmace",
+            description = "",
+            section = infoboxes
+        ) default boolean viggorasChainmaceInfobox() { return true; }
 
         @ConfigItem(
             keyName = warped_sceptre + _infobox,
@@ -1609,6 +1641,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = overlays
         ) default boolean impInABoxOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = accursed_sceptre + _overlay,
+            name = "Accursed sceptre",
+            description = "",
+            section = overlays
+        ) default boolean accursedSceptreOverlay() { return true; }
 
         @ConfigItem(
             keyName = arclight + _overlay,
@@ -2395,6 +2434,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean slayerStaffEOverlay() { return true; }
 
         @ConfigItem(
+            keyName = thammarons_sceptre + _overlay,
+            name = "Thammaron's sceptre",
+            description = "",
+            section = overlays
+        ) default boolean thammaronsSceptreOverlay() { return true; }
+
+        @ConfigItem(
             keyName = tonalztics_of_ralos + _overlay,
             name = "Tonalztics of Ralos",
             description = "",
@@ -2470,6 +2516,20 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = overlays
         ) default boolean tridentOfTheSwampEOOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = ursine_chainmace + _overlay,
+            name = "Ursine chainmace",
+            description = "",
+            section = overlays
+        ) default boolean ursineChainmaceOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = viggoras_chainmace + _overlay,
+            name = "Viggora's chainmace",
+            description = "",
+            section = overlays
+        ) default boolean viggorasChainmaceOverlay() { return true; }
 
         @ConfigItem(
             keyName = warped_sceptre + _overlay,
