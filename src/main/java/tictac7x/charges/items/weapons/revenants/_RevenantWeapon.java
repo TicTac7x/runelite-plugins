@@ -6,6 +6,7 @@ import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
 
 import java.util.*;
+import java.util.regex.*;
 
 public abstract class _RevenantWeapon extends ChargedItem {
     public enum Type {
@@ -50,7 +51,7 @@ public abstract class _RevenantWeapon extends ChargedItem {
         }
     }
 
-    public _RevenantWeapon(String configKey, int itemId, Type type, Provider provider) {
+    public _RevenantWeapon(String configKey, int itemId, String itemName, Type type, Provider provider) {
         super(configKey, itemId, provider);
 
         this.triggers.addAll(List.of(
@@ -64,7 +65,10 @@ public abstract class _RevenantWeapon extends ChargedItem {
             new OnChatMessage("You add( a further)? .* revenant ether to your weapon, giving it a total of (?<charges>.+) charges?.").onItemClick().setDynamicallyCharges(),
 
             // Attack.
-            new OnAnimationChanged(type.attackAnimationIds).isEquipped().decreaseCharges(1)
+            new OnAnimationChanged(type.attackAnimationIds).isEquipped().decreaseCharges(1),
+
+            // Auto-charge, the autocast sceptres have an extra " (a)" in their name.
+            new OnAutoChargeMessage(Pattern.quote(itemName) + "( \\(a\\))?", "Revenant ether", 1, this)
         ));
     }
 }

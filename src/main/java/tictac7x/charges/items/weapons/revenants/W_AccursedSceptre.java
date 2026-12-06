@@ -7,7 +7,7 @@ import tictac7x.charges.store.*;
 
 public class W_AccursedSceptre extends _RevenantWeapon {
     public W_AccursedSceptre(Provider provider) {
-        super(TicTac7xChargesImprovedConfig.accursed_sceptre, ItemID.WILD_CAVE_ACCURSED_CHARGED, Type.SCEPTRE, provider);
+        super(TicTac7xChargesImprovedConfig.accursed_sceptre, ItemID.WILD_CAVE_ACCURSED_CHARGED, "Accursed sceptre", Type.SCEPTRE, provider);
 
         this.items = new TriggerItem[]{
             new TriggerItem(ItemID.WILD_CAVE_ACCURSED_UNCHARGED).fixedCharges(0),

@@ -7,7 +7,7 @@ import tictac7x.charges.store.*;
 
 public class W_WebweaverBow extends _RevenantWeapon {
     public W_WebweaverBow(Provider provider) {
-        super(TicTac7xChargesImprovedConfig.webweaver_bow, ItemID.WILD_CAVE_WEBWEAVER_UNCHARGED, Type.BOW, provider);
+        super(TicTac7xChargesImprovedConfig.webweaver_bow, ItemID.WILD_CAVE_WEBWEAVER_UNCHARGED, "Webweaver bow", Type.BOW, provider);
 
         this.items = new TriggerItem[]{
             new TriggerItem(ItemID.WILD_CAVE_WEBWEAVER_UNCHARGED).fixedCharges(0),

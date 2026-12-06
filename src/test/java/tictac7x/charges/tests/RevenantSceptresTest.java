@@ -27,6 +27,10 @@ public class RevenantSceptresTest extends BaseTest {
         store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "You add a further 1 revenant ether to your weapon, giving it a total of 1 charge."));
         assertEquals(1, sceptre.getTotalCharges());
 
+        // Bank auto-charge
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "The banker charges your Accursed sceptre (a) using 628x Revenant ether."));
+        assertEquals(629, sceptre.getTotalCharges());
+
         // Autocast attack
         Player player = mock(Player.class);
         when(client.getLocalPlayer()).thenReturn(player);
@@ -34,6 +38,6 @@ public class RevenantSceptresTest extends BaseTest {
         AnimationChanged animationChanged = new AnimationChanged();
         animationChanged.setActor(player);
         store.onAnimationChanged(animationChanged);
-        assertEquals(0, sceptre.getTotalCharges());
+        assertEquals(628, sceptre.getTotalCharges());
     }
 }
