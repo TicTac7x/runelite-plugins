@@ -11,7 +11,7 @@ import tictac7x.charges.items.weapons.revenants.*;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-public class RevenantSceptresTest extends BaseTest {
+public class RevenantSceptreTest extends BaseTest {
     @Test
     public void AccursedSceptre() {
         W_AccursedSceptre sceptre = new W_AccursedSceptre(provider);

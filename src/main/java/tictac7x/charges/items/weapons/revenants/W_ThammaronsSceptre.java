@@ -13,7 +13,7 @@ public class W_ThammaronsSceptre extends _RevenantWeapon {
             new TriggerItem(ItemID.WILD_CAVE_SCEPTRE_UNCHARGED).fixedCharges(0),
             new TriggerItem(ItemID.WILD_CAVE_SCEPTRE_CHARGED),
 
-            // Autocast (a) variant, shares charges with the regular sceptre.
+            // Autocast (a) variant.
             new TriggerItem(ItemID.WILD_CAVE_SCEPTRE_UNCHARGED_RECOL).fixedCharges(0),
             new TriggerItem(ItemID.WILD_CAVE_SCEPTRE_CHARGED_RECOL),
         };

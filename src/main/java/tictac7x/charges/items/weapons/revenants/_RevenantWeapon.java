@@ -10,36 +10,33 @@ import java.util.regex.*;
 
 public abstract class _RevenantWeapon extends ChargedItem {
     public enum Type {
-        BOW("bow", AnimationID.HUMAN_BOW),
-        CHAINMACE("chainmace", AnimationID.WILD_CAVE_CHAINMACE_CRUSH, AnimationID.WILD_CAVE_CHAINMACE_STAB),
-        // Every combat spell cast while the sceptre is equipped uses a charge, autocast or not.
+        BOW("bow",
+            AnimationID.HUMAN_BOW,
+            AnimationID.HUMAN_SPECIAL01_WEBWEAVER
+        ),
+        CHAINMACE("chainmace",
+            AnimationID.WILD_CAVE_CHAINMACE_CRUSH,
+            AnimationID.WILD_CAVE_CHAINMACE_STAB,
+            AnimationID.HUMAN_SPECIAL_URSINE,
+            AnimationID.HUMAN_SPECIAL02_URSINE
+        ),
+        // Every combat spell cast with the sceptre equipped uses a charge, autocast or not.
         SCEPTRE("sceptre",
-            // Strike, bolt and blast spells.
-            AnimationID.HUMAN_CASTSTRIKE,
-            AnimationID.HUMAN_CASTSTRIKE_STAFF,
-            AnimationID.HUMAN_CASTSTRIKE_WALKMERGE,
-            AnimationID.HUMAN_CASTSTRIKE_STAFF_WALKMERGE,
-
-            // Wave spells and the powered staff attack.
-            AnimationID.HUMAN_CASTWAVE,
+            // Powered staff attack and standard spellbook.
             AnimationID.HUMAN_CASTWAVE_STAFF,
-            AnimationID.HUMAN_CASTWAVE_WALKMERGE,
             AnimationID.HUMAN_CASTWAVE_STAFF_WALKMERGE,
-
-            // Surge spells.
+            AnimationID.HUMAN_CASTSTRIKE_STAFF,
+            AnimationID.HUMAN_CASTSTRIKE_STAFF_WALKMERGE,
             AnimationID.HUMAN_CAST_SURGE,
             AnimationID.HUMAN_CAST_SURGE_WALKMERGE,
-
-            // God spells, including Flames of Zamorak.
             AnimationID.HUMAN_CASTING,
-
-            // Rush and blitz spells.
+            // Ancient Magicks.
             AnimationID.ZAROS_CASTING,
             AnimationID.ZAROS_CASTING_WALKMERGE,
-
-            // Burst and barrage spells.
             AnimationID.ZAROS_VERTICAL_CASTING,
-            AnimationID.ZAROS_VERTICAL_CASTING_WALKMERGE
+            AnimationID.ZAROS_VERTICAL_CASTING_WALKMERGE,
+            // Special attack.
+            AnimationID.HUMAN_SPECIAL_ACCURSED
         );
 
         private final String nameInMessages;
