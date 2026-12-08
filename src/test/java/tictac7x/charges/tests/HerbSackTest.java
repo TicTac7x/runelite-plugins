@@ -1,6 +1,5 @@
 package tictac7x.charges.tests;
 
-import net.runelite.api.*;
 import net.runelite.api.events.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
@@ -11,8 +10,6 @@ import tictac7x.charges.item.storage.*;
 import tictac7x.charges.items.utils.*;
 import tictac7x.charges.store.enums.*;
 
-import java.awt.*;
-import java.util.*;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -20,7 +17,7 @@ import static org.mockito.Mockito.*;
 
 public class HerbSackTest extends BaseTest {
     @Test
-    public void FurPouch() {
+    public void HerbSack() {
         U_HerbSack herbSack = new U_HerbSack(provider);
         setupInventoryItem(herbSack);
 
