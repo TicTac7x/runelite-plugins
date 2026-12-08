@@ -154,7 +154,10 @@ public class U_FurPouch extends ChargedItemWithStorage {
             }),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

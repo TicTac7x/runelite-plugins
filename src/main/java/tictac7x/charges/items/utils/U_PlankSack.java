@@ -55,7 +55,13 @@ public class U_PlankSack extends ChargedItemWithStorage {
             ),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", ""),
+
+            // Hide drop
+            new OnMenuEntryAdded("Drop").hide()
         ));
     }
 }

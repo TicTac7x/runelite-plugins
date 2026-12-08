@@ -79,7 +79,10 @@ public class U_CoalBag extends ChargedItemWithStorage {
             new OnMenuEntryAdded("Destroy").hide(),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Close")
         ));
     }
 }

@@ -145,7 +145,10 @@ public class U_HerbSack extends ChargedItemWithStorage {
             new OnConfigMenuOpened(provider, getConfigKey()),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

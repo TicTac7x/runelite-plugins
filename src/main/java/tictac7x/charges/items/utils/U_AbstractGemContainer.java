@@ -127,7 +127,10 @@ public abstract class U_AbstractGemContainer extends ChargedItemWithStorage {
             new OnConfigMenuOpened(provider, getConfigKey()),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
 
         // Telegrab - only add trigger if this container holds that gem type.

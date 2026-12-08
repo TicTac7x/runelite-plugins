@@ -132,7 +132,10 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
             new OnMenuEntryAdded("Destroy").hide(),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

@@ -67,7 +67,13 @@ public class C_Coffin extends ChargedItemWithStorage {
             new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseStorageItemOnChargedItem(storage.getStorableItems()),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Hide destroy
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Empty", "Configure")
         ));
     }
 }
