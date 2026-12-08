@@ -42,7 +42,7 @@ public class W_TonalzticsOfRalos extends ChargedItemWithStorage {
 
             // Bank charge: "The banker charges your Tonalztics of Ralos using 14x Sunfire splinters."
             // The message holds the amount of charges that was added, so it is added to the current amount of charges.
-            new OnAutoChargeMessage("Tonalztics of Ralos", "Sunfire splinters", 1, this, ItemID.SUNFIRESPLINTER),
+            new OnChatMessageItemAutoCharged("Tonalztics of Ralos", "Sunfire splinters", 1, this, ItemID.SUNFIRESPLINTER),
 
             // Uncharge: "You uncharge your Tonalztics of Ralos, regaining 5 sunfire splinters in the process."
             new OnChatMessage("You uncharge your Tonalztics of Ralos, regaining .* sunfire splinters in the process.").consumer(() -> storage.clear()),

@@ -413,6 +413,11 @@ public class Storage {
                         return Optional.of(new StorageItem(storableItem.itemId, quantity));
                     }
                 }
+            // Based on actual item name
+            } else {
+                if (name.equals(provider.itemManager.getItemComposition(storableItem.itemId).getName())) {
+                    return Optional.of(new StorageItem(storableItem.itemId, quantity));
+                }
             }
         }
 

@@ -17,7 +17,7 @@ import javax.annotation.*;
 import java.util.*;
 import java.util.function.*;
 
-public class U_HerbSack extends ChargedItemWithStorageEmptyable {
+public class U_HerbSack extends ChargedItemWithStorage {
     public U_HerbSack(Provider provider) {
         this(TicTac7xChargesImprovedConfig.herb_sack, ItemID.SLAYER_HERB_SACK, ItemID.SLAYER_HERB_SACK_OPEN, 30, provider);
     }
@@ -142,7 +142,10 @@ public class U_HerbSack extends ChargedItemWithStorageEmptyable {
             .addToStorage(ItemID.UNIDENTIFIED_SNAPDRAGON),
 
             // Config menu
-            new OnConfigMenuOpened(provider, getConfigKey())
+            new OnConfigMenuOpened(provider, getConfigKey()),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

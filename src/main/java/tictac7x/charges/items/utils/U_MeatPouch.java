@@ -13,7 +13,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_MeatPouch extends ChargedItemWithStorageEmptyable {
+public class U_MeatPouch extends ChargedItemWithStorage {
     public U_MeatPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.meat_pouch, ItemID.HG_MEATPOUCH_SMALL, provider);
         this.storage = storage.storableItems(
@@ -91,7 +91,10 @@ public class U_MeatPouch extends ChargedItemWithStorageEmptyable {
             // Aerial.
             new OnXpDrop(Skill.HUNTER, 156).requiredItem(ItemID.HG_MEATPOUCH_SMALL_OPEN, ItemID.HG_MEATPOUCH_LARGE_OPEN).hasChatMessage("You retrieve the falcon as well as the fur of the dead kebbit.").consumer(() -> {
                 storage.add(ItemID.HUNTINGBEAST_SPEEDY2_MEAT, 1);
-            })
+            }),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

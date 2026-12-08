@@ -43,8 +43,8 @@ public class W_EyeOfAyak  extends ChargedItem {
             new OnGraphicChanged(12394).decreaseCharges(1),
 
             // Auto-charge
-            new OnAutoChargeMessage("Eye of Ayak", "Death rune", 0.5, this),
-            new OnAutoChargeMessage("Eye of Ayak", "Demon tear", 1, this)
+            new OnChatMessageItemAutoCharged("Eye of Ayak", "Death rune", 0.5, this),
+            new OnChatMessageItemAutoCharged("Eye of Ayak", "Demon tear", 1, this)
         ));
     }
 }

@@ -1,5 +1,4 @@
-# Item Charges Improved v0.6.19
-
+# Item Charges Improved v0.6.20
 Show charges of various items that are in inventory or equipped
 
 ## Missing items
@@ -117,6 +116,7 @@ If you find any dialogs or chat messages that don't seem to affect the charges o
 * Gem satchel
 * Gem tote
 * Gricoller's can
+* Heavy bonesack
 * Herb sack
 * Huntsman's kit
 * Imp in a box

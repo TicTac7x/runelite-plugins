@@ -13,7 +13,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_FurPouch extends ChargedItemWithStorageEmptyable {
+public class U_FurPouch extends ChargedItemWithStorage {
     public U_FurPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.fur_pouch, ItemID.HG_FURPOUCH_SMALL, provider);
         this.storage = storage.storableItems(
@@ -151,7 +151,10 @@ public class U_FurPouch extends ChargedItemWithStorageEmptyable {
                         break;
                     }
                 }
-            })
+            }),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

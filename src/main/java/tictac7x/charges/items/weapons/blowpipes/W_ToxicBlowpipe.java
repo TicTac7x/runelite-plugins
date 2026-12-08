@@ -7,7 +7,6 @@ import tictac7x.charges.item.*;
 import tictac7x.charges.item.storage.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import tictac7x.charges.store.ids.*;
 
 import java.awt.*;
 import java.util.*;
@@ -89,7 +88,7 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
             }),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Toxic blowpipe", "Zulrah's scales", 1, this, ItemID.SNAKEBOSS_SCALE)
+            new OnChatMessageItemAutoCharged("Toxic blowpipe", "Zulrah's scales", 1, this, ItemID.SNAKEBOSS_SCALE)
         ));
     }
 

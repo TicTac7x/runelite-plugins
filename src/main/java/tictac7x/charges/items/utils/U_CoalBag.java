@@ -12,7 +12,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_CoalBag extends ChargedItemWithStorageEmptyable {
+public class U_CoalBag extends ChargedItemWithStorage {
     public U_CoalBag(Provider provider) {
         super(TicTac7xChargesImprovedConfig.coal_bag, ItemID.COAL_BAG, provider);
         this.storage = storage
@@ -76,7 +76,10 @@ public class U_CoalBag extends ChargedItemWithStorageEmptyable {
             }),
 
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

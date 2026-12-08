@@ -30,7 +30,7 @@ public class W_SanguinestiStaff extends ChargedItem {
             new OnChatMessage("You apply (?<charges>.+) charges to your Sanguinesti staff.").setDynamicallyCharges(),
 
             // Auto-charge.
-            new OnAutoChargeMessage("(Holy s|S)anguinesti staff", "Blood rune", 0.33, this)
+            new OnChatMessageItemAutoCharged("(Holy s|S)anguinesti staff", "Blood rune", 0.33, this)
         ));
     }
 }

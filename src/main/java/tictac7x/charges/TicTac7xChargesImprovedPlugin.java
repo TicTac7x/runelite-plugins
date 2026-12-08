@@ -63,14 +63,10 @@ import java.util.concurrent.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.19";
+	public static String pluginVersion = "v0.6.20";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Tonalztics of Ralos added.<br>" +
-		"<colHIGHLIGHT>* Fractured Archive items added.<br>" +
-		"<colHIGHLIGHT>* Hidden destroy options Configurable charges menu options now visible with shift right click.<br>" +
-		"<colHIGHLIGHT>* Configurable charges menu options now visible with shift right click.<br>" +
-		"<colHIGHLIGHT>* Fish barrel, Gem Sack, Echo Ahrim set, Efaritay's Aid, Toxic blowpipe, Forestry kit, Skull sceptre fixes."
+		"<colHIGHLIGHT>* Heavy bonesack added."
 	;
 
 	@Inject
@@ -393,6 +389,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new U_GemSatchel(provider),
 			new U_GemTote(provider),
 			new U_GricollersCan(provider),
+            new U_HeavyBonesack(provider),
 			new U_HerbSack(provider),
 			new U_SilklinedHerbSack(provider),
 			new U_HuntsmansKit(provider),

@@ -35,7 +35,7 @@ public class U_AshSanctifier extends ChargedItemWithStatus {
             new OnMenuEntryAdded("Destroy").hide(),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Ash sanctifier", "Death rune", 10, this)
+            new OnChatMessageItemAutoCharged("Ash sanctifier", "Death rune", 10, this)
         ));
     }
 }

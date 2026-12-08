@@ -42,7 +42,7 @@ public class J_RingOfSuffering extends ChargedItemWithStatus {
             new OnChatMessage("You enable the recoil effect of your ring.").activate(),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Ring of suffering.*", "Ring of recoil", 40, this)
+            new OnChatMessageItemAutoCharged("Ring of suffering.*", "Ring of recoil", 40, this)
         ));
     }
 }

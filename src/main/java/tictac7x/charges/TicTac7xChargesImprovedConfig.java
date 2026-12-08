@@ -162,6 +162,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String gem_satchel = "gem_satchel";
     String gem_tote = "gem_tote";
     String gricollers_can = "gricollers_can";
+    String heavy_bonesack = "heavy_bonesack";
     String herb_sack = "herb_sack";
     String silklined_herb_sack = "silklined_herb_sack";
     String jar_generator = "jar_generator";
@@ -1093,6 +1094,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean gricollersCanInfobox() { return true; }
 
         @ConfigItem(
+            keyName = heavy_bonesack + _infobox,
+            name = "Heavy bonesack",
+            description = "",
+            section = infoboxes
+        ) default boolean heavyBonesackInfobox() { return true; }
+
+        @ConfigItem(
             keyName = herb_sack + _infobox,
             name = "Herb sack",
             description = "",
@@ -2008,6 +2016,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = overlays
         ) default boolean gricollersCanOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = heavy_bonesack + _overlay,
+            name = "Heavy bonesack",
+            description = "",
+            section = overlays
+        ) default boolean heavyBonesackOverlay() { return true; }
 
         @ConfigItem(
             keyName = herb_sack + _overlay,
@@ -3050,11 +3065,11 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default String getGemToteStorageCharges() { return ""; }
 
         @ConfigItem(
-            keyName = seed_box,
-            name = seed_box,
-            description = seed_box,
+            keyName = heavy_bonesack + _storage,
+            name = heavy_bonesack + _storage,
+            description = heavy_bonesack + _storage,
             section = debug
-        ) default int getSeedBoxCharges() { return ChargeId.UNKNOWN; }
+        ) default String heavyBonesackStorage() { return ""; }
 
         @ConfigItem(
             keyName = seed_box + _storage,

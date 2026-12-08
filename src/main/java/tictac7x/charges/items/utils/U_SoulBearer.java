@@ -37,7 +37,7 @@ public class U_SoulBearer extends ChargedItem {
             new OnChatMessage("Your soul bearer carries the ensouled heads to your bank. It has run out of charges.").setFixedCharges(0),
 
             // Auto-charge
-            new OnAutoChargeMessage("Soul bearer", "Blood rune", 1, this)
+            new OnChatMessageItemAutoCharged("Soul bearer", "Blood rune", 1, this)
         ));
     }
 }

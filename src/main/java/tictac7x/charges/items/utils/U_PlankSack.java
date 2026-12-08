@@ -10,7 +10,7 @@ import net.runelite.api.gameval.*;
 
 import java.util.*;
 
-public class U_PlankSack extends ChargedItemWithStorageEmptyable {
+public class U_PlankSack extends ChargedItemWithStorage {
     public U_PlankSack(Provider provider) {
         super(TicTac7xChargesImprovedConfig.plank_sack, ItemID.PLANK_SACK, provider);
         storage.setMaximumTotalQuantity(28).storableItems(
@@ -52,7 +52,10 @@ public class U_PlankSack extends ChargedItemWithStorageEmptyable {
                     VarbitID.PLANK_SACK_IRONWOOD, ItemID.PLANK_IRONWOOD,
                     VarbitID.PLANK_SACK_ROSEWOOD, ItemID.PLANK_ROSEWOOD
                 )
-            )
+            ),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

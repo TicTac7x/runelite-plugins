@@ -5,7 +5,6 @@ import tictac7x.charges.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
@@ -27,7 +26,7 @@ public class W_CrystalBow extends ChargedItem {
             new OnAnimationChanged(AnimationID.HUMAN_BOW).isEquipped().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Crystal bow", "Crystal shard", 100, this)
+            new OnChatMessageItemAutoCharged("Crystal bow", "Crystal shard", 100, this)
         ));
     }
 }
