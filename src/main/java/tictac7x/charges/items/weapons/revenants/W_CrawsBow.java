@@ -7,11 +7,15 @@ import tictac7x.charges.store.*;
 
 public class W_CrawsBow extends _RevenantWeapon {
     public W_CrawsBow(Provider provider) {
-        super(TicTac7xChargesImprovedConfig.craws_bow, ItemID.WILD_CAVE_BOW_UNCHARGED, "Craw's bow", Type.BOW, provider);
+        this(TicTac7xChargesImprovedConfig.craws_bow, ItemID.WILD_CAVE_BOW_UNCHARGED, "Craw's bow", provider);
 
         this.items = new TriggerItem[]{
             new TriggerItem(ItemID.WILD_CAVE_BOW_UNCHARGED).fixedCharges(0),
             new TriggerItem(ItemID.WILD_CAVE_BOW_CHARGED),
         };
+    }
+
+    protected W_CrawsBow(String configKey, int itemId, String itemNameRegex, Provider provider) {
+        super(configKey, itemId, itemNameRegex, provider, AnimationID.HUMAN_BOW);
     }
 }

@@ -39,5 +39,10 @@ public class RevenantSceptreTest extends BaseTest {
         animationChanged.setActor(player);
         store.onAnimationChanged(animationChanged);
         assertEquals(628, sceptre.getTotalCharges());
+
+        // Special attack
+        when(player.getAnimation()).thenReturn(AnimationID.HUMAN_SPECIAL_ACCURSED);
+        store.onAnimationChanged(animationChanged);
+        assertEquals(627, sceptre.getTotalCharges());
     }
 }
