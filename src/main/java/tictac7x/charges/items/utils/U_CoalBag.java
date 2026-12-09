@@ -75,6 +75,9 @@ public class U_CoalBag extends ChargedItemWithStorage {
                 storage.removeAndPrioritizeInventory(ItemID.COAL, 8);
             }),
 
+            // Pick up.
+            new OnItemPickup(storage.getStorableItems()).isByOne().requiredItem(ItemID.COAL_BAG_OPEN).pickUpToStorage(),
+
             // Hide destroy.
             new OnMenuEntryAdded("Destroy").hide(),
 

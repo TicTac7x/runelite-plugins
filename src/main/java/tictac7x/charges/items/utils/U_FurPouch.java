@@ -52,8 +52,17 @@ public class U_FurPouch extends ChargedItemWithStorage {
         };
 
         this.triggers.addAll(List.of(
+            // Check not in sync with storage contents
+            new OnChatMessage("Your fur pouch is currently holding (?<quantity>.+) fur.").matcherConsumer(m -> {
+                int quantity = Integer.parseInt(m.group("quantity"));
+                if (quantity == 0) {
+                    storage.clear();
+                } else if (storage.getCharges() != quantity) {
+                    storage.setUnknown();
+                }
+            }),
+
             // Empty.
-            new OnChatMessage("Your fur pouch is currently holding 0 fur.").emptyStorage(),
             new OnChatMessage("Your fur pouch is empty.").emptyStorage(),
 
             // Fill from inventory.

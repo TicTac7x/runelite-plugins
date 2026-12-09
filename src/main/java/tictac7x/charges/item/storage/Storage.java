@@ -18,6 +18,7 @@ public class Storage {
     private Provider provider;
 
     protected StorageItems storage = new StorageItems();
+    private boolean unknown = false;
 
     public Optional<Integer> maximumTotalQuantity = Optional.empty();
     public Optional<Integer> maximumTotalQuantityWithItemEquipped = Optional.empty();
@@ -28,7 +29,6 @@ public class Storage {
     public Optional<Integer> maximumIndividualQuantity = Optional.empty();
     private StorableItem[] storableItems = new StorableItem[]{};
     public Optional<MaximumComboQuantity> maximumTotalComboQuantity = Optional.empty();
-
 
     public Storage(ChargedItemWithStorage chargedItem, String configKey, Provider provider) {
         this.chargedItem = chargedItem;
@@ -95,6 +95,7 @@ public class Storage {
 
     public void clear() {
         storage.clear();
+        unknown = false;
         save();
     }
 
@@ -306,6 +307,7 @@ public class Storage {
 
     public void updateFromItemContainer(CustomItemContainerChanged itemContainer) {
         storage = new StorageItems(itemContainer);
+        unknown = false;
         save();
     }
 
@@ -325,10 +327,16 @@ public class Storage {
 
     public void loadStorage() {
         storage = new StorageItems();
+        unknown = false;
 
-        // Load storage from config.
         try {
             String jsonString = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, storageConfigKey);
+
+            if (jsonString.equals("-1")) {
+                unknown = true;
+                return;
+            }
+
             JsonArray jsonStorage = (JsonArray) (new JsonParser()).parse(jsonString);
 
             for (JsonElement jsonStorageItem : jsonStorage) {
@@ -339,10 +347,17 @@ public class Storage {
 
                 put(loadedItem.itemId, loadedItem.getQuantity());
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            unknown = true;
+        }
     }
 
     private void save() {
+        if (unknown) {
+            provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, storageConfigKey, "-1");
+            return;
+        }
+
         JsonArray jsonStorage = new JsonArray();
 
         for (StorageItem storageItem : storage.getItems()) {
@@ -451,5 +466,16 @@ public class Storage {
 
     public boolean hasItem(int itemId) {
         return storage.hasItem(itemId);
+    }
+
+    public Storage setUnknown() {
+        storage.clear();
+        unknown = true;
+        save();
+        return this;
+    }
+
+    public boolean isUnknown() {
+        return unknown;
     }
 }

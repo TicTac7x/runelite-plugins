@@ -44,8 +44,17 @@ public class U_MeatPouch extends ChargedItemWithStorage {
         };
 
         this.triggers.addAll(List.of(
+            // Check not in sync with storage contents
+            new OnChatMessage("Your meat pouch is currently holding (?<quantity>.+) meat.").matcherConsumer(m -> {
+                int quantity = Integer.parseInt(m.group("quantity"));
+                if (quantity == 0) {
+                    storage.clear();
+                } else if (storage.getCharges() != quantity) {
+                    storage.setUnknown();
+                }
+            }),
+
             // Empty.
-            new OnChatMessage("Your meat pouch is currently holding 0 meat").emptyStorage(),
             new OnChatMessage("Your meat pouch is empty.").emptyStorage(),
 
             // Fill from inventory.
