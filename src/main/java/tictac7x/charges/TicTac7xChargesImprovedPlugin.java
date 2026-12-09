@@ -45,6 +45,7 @@ import tictac7x.charges.items.shields.*;
 import tictac7x.charges.items.utils.*;
 import tictac7x.charges.items.weapons.*;
 import tictac7x.charges.items.weapons.blowpipes.*;
+import tictac7x.charges.items.weapons.revenants.*;
 import tictac7x.charges.items.weapons.tridents.*;
 import tictac7x.charges.items.weapons.venator.*;
 import tictac7x.charges.store.*;
@@ -413,6 +414,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 			// Weapons
 			new W_AbyssalTentacle(provider),
+			new W_AccursedSceptre(provider),
 			new W_Arclight(provider),
 			new W_BlazingBlowpipe(provider),
 			new W_BowOfFaerdhinen(provider),
@@ -434,6 +436,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new W_ScytheOfVitur(provider),
 			new W_SkullSceptre(provider),
 			new W_SlayerStaffE(provider),
+			new W_ThammaronsSceptre(provider),
 			new W_TonalzticsOfRalos(provider),
 			new W_ToxicBlowpipe(provider),
 			new W_TridentOfTheSeas(provider),
@@ -445,7 +448,9 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new W_TridentOfTheSwampO(provider),
 			new W_TridentOfTheSwampEO(provider),
 			new W_TumekensShadow(provider),
+			new W_UrsineChainmace(provider),
 			new W_VenatorBow(provider),
+			new W_ViggorasChainmace(provider),
 			new W_WarpedSceptre(provider),
 			new W_WebweaverBow(provider),
 			new W_ZoryasTome(provider),

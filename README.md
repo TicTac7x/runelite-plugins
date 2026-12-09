@@ -138,6 +138,7 @@ If you find any dialogs or chat messages that don't seem to affect the charges o
 
 ### Weapons
 * Abyssal tentacle
+* Accursed sceptre
 * Arclight
 * Blazing blowpipe
 * Bow of faerdhinen
@@ -158,11 +159,14 @@ If you find any dialogs or chat messages that don't seem to affect the charges o
 * Scythe of Vitur
 * Skull sceptre
 * Slayer staff (e)
+* Thammaron's sceptre
 * Tonalztics of Ralos
 * Trident of the Seas / Swamp
 * Tumeken's shadow
+* Ursine chainmace
 * Venator bow
   * Echo venator bow
+* Viggora's chainmace
 * Warped sceptre
 * Webweaver bow
 * Western banner
