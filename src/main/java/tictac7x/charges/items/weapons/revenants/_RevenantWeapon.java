@@ -24,7 +24,7 @@ public abstract class _RevenantWeapon extends ChargedItem {
             new OnAnimationChanged(attackAnimationIds).isEquipped().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage(itemNameRegex, "Revenant ether", 1, this)
+            new OnChatMessageItemAutoCharged(itemNameRegex, "Revenant ether", 1, this)
         ));
     }
 }
