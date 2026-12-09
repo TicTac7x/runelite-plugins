@@ -34,7 +34,7 @@ public class J_AlchemistsAmulet extends ChargedItem {
             new OnChatMessage("Your Alchemist's amulet helps you create a .-dose potion. It has (?<charges>.+) charges? left.").setDynamicallyCharges(),
 
             // Auto-charge
-            new OnAutoChargeMessage("Alchemist's amulet", "Amulet of chemistry", 10, this)
+            new OnChatMessageItemAutoCharged("Alchemist's amulet", "Amulet of chemistry", 10, this)
         ));
     }
 }

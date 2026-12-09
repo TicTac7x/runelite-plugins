@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.regex.*;
 import java.util.stream.*;
 
-public class C_LogBasket extends ChargedItemWithStorageEmptyable {
+public class C_LogBasket extends ChargedItemWithStorage {
     private Optional<StorageItem> lastLogs = Optional.empty();
     private int infernalQuantityTracker = 0;
     private Optional<Integer> lastLogUsedFromBasketForBeehive = Optional.empty();
@@ -163,7 +163,10 @@ public class C_LogBasket extends ChargedItemWithStorageEmptyable {
                     storage.remove(lastLogs.get().itemId, 1);
                     infernalQuantityTracker--;
                 }
-            }).requiredItem(openItemId)
+            }).requiredItem(openItemId),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 

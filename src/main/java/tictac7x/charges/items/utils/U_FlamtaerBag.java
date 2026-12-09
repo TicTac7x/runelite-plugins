@@ -11,7 +11,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.List;
 
-public class U_FlamtaerBag extends ChargedItemWithStorageEmptyable {
+public class U_FlamtaerBag extends ChargedItemWithStorage {
 //    private boolean flamtaerBagEmptyDialogVisible = false;
 
     public U_FlamtaerBag(Provider provider) {
@@ -77,7 +77,10 @@ public class U_FlamtaerBag extends ChargedItemWithStorageEmptyable {
             new OnChatMessage("The bag is empty").onMenuOption("Empty", TicTac7xChargesImprovedPlugin.menuOptionEmptyToInventory).onItemClick().emptyStorage(),
 
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

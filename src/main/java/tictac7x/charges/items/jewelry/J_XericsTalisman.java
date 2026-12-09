@@ -32,7 +32,7 @@ public class J_XericsTalisman extends ChargedItem {
             new OnMenuEntryAdded("Rub").replaceOption("Teleport"),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Xeric's talisman", "Lizardman fang", 1, this)
+            new OnChatMessageItemAutoCharged("Xeric's talisman", "Lizardman fang", 1, this)
         ));
     }
 }

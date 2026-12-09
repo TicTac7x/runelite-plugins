@@ -16,7 +16,7 @@ import java.util.*;
 import java.util.List;
 
 import static tictac7x.charges.TicTac7xChargesImprovedPlugin.*;
-public class U_ColossalPouch extends ChargedItemWithStorageEmptyable {
+public class U_ColossalPouch extends ChargedItemWithStorage {
     public U_ColossalPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.colossal_pouch, ItemID.RCU_POUCH_COLOSSAL, provider);
         this.storage = storage.storableItems(
@@ -120,7 +120,10 @@ public class U_ColossalPouch extends ChargedItemWithStorageEmptyable {
             // Set maximum charges on level up
             new OnStatChanged(Skill.RUNECRAFT).consumer(() -> {
                 storage.setMaximumTotalQuantity(getPouchCapacity());
-            })
+            }),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 

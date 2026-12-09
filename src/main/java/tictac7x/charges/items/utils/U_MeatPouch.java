@@ -13,7 +13,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_MeatPouch extends ChargedItemWithStorageEmptyable {
+public class U_MeatPouch extends ChargedItemWithStorage {
     public U_MeatPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.meat_pouch, ItemID.HG_MEATPOUCH_SMALL, provider);
         this.storage = storage.storableItems(
@@ -44,8 +44,17 @@ public class U_MeatPouch extends ChargedItemWithStorageEmptyable {
         };
 
         this.triggers.addAll(List.of(
+            // Check not in sync with storage contents
+            new OnChatMessage("Your meat pouch is currently holding (?<quantity>.+) meat.").matcherConsumer(m -> {
+                int quantity = Integer.parseInt(m.group("quantity"));
+                if (quantity == 0) {
+                    storage.clear();
+                } else if (storage.getCharges() != quantity) {
+                    storage.setUnknown();
+                }
+            }),
+
             // Empty.
-            new OnChatMessage("Your meat pouch is currently holding 0 meat").emptyStorage(),
             new OnChatMessage("Your meat pouch is empty.").emptyStorage(),
 
             // Fill from inventory.
@@ -91,7 +100,13 @@ public class U_MeatPouch extends ChargedItemWithStorageEmptyable {
             // Aerial.
             new OnXpDrop(Skill.HUNTER, 156).requiredItem(ItemID.HG_MEATPOUCH_SMALL_OPEN, ItemID.HG_MEATPOUCH_LARGE_OPEN).hasChatMessage("You retrieve the falcon as well as the fur of the dead kebbit.").consumer(() -> {
                 storage.add(ItemID.HUNTINGBEAST_SPEEDY2_MEAT, 1);
-            })
+            }),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

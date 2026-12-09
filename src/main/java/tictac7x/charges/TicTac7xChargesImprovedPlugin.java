@@ -45,6 +45,7 @@ import tictac7x.charges.items.shields.*;
 import tictac7x.charges.items.utils.*;
 import tictac7x.charges.items.weapons.*;
 import tictac7x.charges.items.weapons.blowpipes.*;
+import tictac7x.charges.items.weapons.revenants.*;
 import tictac7x.charges.items.weapons.tridents.*;
 import tictac7x.charges.items.weapons.venator.*;
 import tictac7x.charges.store.*;
@@ -63,14 +64,12 @@ import java.util.concurrent.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.19";
+	public static String pluginVersion = "v0.6.20";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Tonalztics of Ralos added.<br>" +
-		"<colHIGHLIGHT>* Fractured Archive items added.<br>" +
-		"<colHIGHLIGHT>* Hidden destroy options Configurable charges menu options now visible with shift right click.<br>" +
-		"<colHIGHLIGHT>* Configurable charges menu options now visible with shift right click.<br>" +
-		"<colHIGHLIGHT>* Fish barrel, Gem Sack, Echo Ahrim set, Efaritay's Aid, Toxic blowpipe, Forestry kit, Skull sceptre fixes."
+		"<colHIGHLIGHT>* Heavy bonesack added.<br>" +
+		"<colHIGHLIGHT>* Revenant weapons added.<br>" +
+		"<colHIGHLIGHT>* Unified menu options orders for containers."
 	;
 
 	@Inject
@@ -393,6 +392,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new U_GemSatchel(provider),
 			new U_GemTote(provider),
 			new U_GricollersCan(provider),
+			new U_HeavyBonesack(provider),
 			new U_HerbSack(provider),
 			new U_SilklinedHerbSack(provider),
 			new U_HuntsmansKit(provider),
@@ -416,6 +416,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 			// Weapons
 			new W_AbyssalTentacle(provider),
+			new W_AccursedSceptre(provider),
 			new W_Arclight(provider),
 			new W_BlazingBlowpipe(provider),
 			new W_BowOfFaerdhinen(provider),
@@ -437,6 +438,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new W_ScytheOfVitur(provider),
 			new W_SkullSceptre(provider),
 			new W_SlayerStaffE(provider),
+			new W_ThammaronsSceptre(provider),
 			new W_TonalzticsOfRalos(provider),
 			new W_ToxicBlowpipe(provider),
 			new W_TridentOfTheSeas(provider),
@@ -448,7 +450,9 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new W_TridentOfTheSwampO(provider),
 			new W_TridentOfTheSwampEO(provider),
 			new W_TumekensShadow(provider),
+			new W_UrsineChainmace(provider),
 			new W_VenatorBow(provider),
+			new W_ViggorasChainmace(provider),
 			new W_WarpedSceptre(provider),
 			new W_WebweaverBow(provider),
 			new W_ZoryasTome(provider),

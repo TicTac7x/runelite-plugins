@@ -7,6 +7,7 @@ import tictac7x.charges.item.storage.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
 import tictac7x.charges.store.enums.*;
+import tictac7x.charges.store.ids.ChargeId;
 
 import java.awt.*;
 import java.util.*;
@@ -55,6 +56,10 @@ public class ChargedItemWithStorage extends ChargedItemBase {
     }
 
     private int getQuantities() {
+        if (storage.isUnknown()) {
+            return ChargeId.UNKNOWN;
+        }
+
         for (TriggerItem item : items) {
             if (item.itemId == itemId && item.fixedCharges.isPresent()) {
                 return item.fixedCharges.get();
@@ -89,6 +94,10 @@ public class ChargedItemWithStorage extends ChargedItemBase {
     }
 
     private Color getStorageTextColor() {
+        if (storage.isUnknown()) {
+            return provider.config.getColorUnknown();
+        }
+
         // Empty storage is negative
         if (storage.emptyIsNegative && storage.isEmpty()) {
             return provider.config.getColorEmpty();

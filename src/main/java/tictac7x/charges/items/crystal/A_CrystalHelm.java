@@ -41,7 +41,7 @@ public class A_CrystalHelm extends ChargedItem {
             new OnHitsplatApplied(SELF, HitsplatGroup.SUCCESSFUL).isEquipped().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Crystal helm", "Crystal shard", 100, this)
+            new OnChatMessageItemAutoCharged("Crystal helm", "Crystal shard", 100, this)
         ));
     }
 }

@@ -102,7 +102,10 @@ public class U_TackleBox extends ChargedItemWithStorage {
             new OnMenuEntryAdded("Use").replaceOptionConsumer(this::getMenuOptionForUse).isWidgetVisible(WidgetId.BANK, WidgetId.DEPOSIT_BOX),
 
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "View", "Empty")
         ));
     }
 

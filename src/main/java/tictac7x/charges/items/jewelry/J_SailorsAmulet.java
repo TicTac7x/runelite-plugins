@@ -44,7 +44,7 @@ public class J_SailorsAmulet extends ChargedItem {
                 .increaseCharges(1),
 
             // Auto-charge
-            new OnAutoChargeMessage("Sailors' amulet", "Law rune", 10, this)
+            new OnChatMessageItemAutoCharged("Sailors' amulet", "Law rune", 10, this)
         ));
     }
 }

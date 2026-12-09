@@ -46,7 +46,7 @@ public abstract class _Trident extends ChargedItem {
             new OnGraphicChanged(attackGraphicId).isEquipped().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage(itemNameRegex, "Death rune", 1, this)
+            new OnChatMessageItemAutoCharged(itemNameRegex, "Death rune", 1, this)
         ));
     }
 }

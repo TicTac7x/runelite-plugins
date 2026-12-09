@@ -37,7 +37,7 @@ public class W_WarpedSceptre extends ChargedItem {
             new OnChatMessage("Your warped sceptre has run out of charges!").setFixedCharges(0),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Warped sceptre", "Chaos rune", 0.5, this)
+            new OnChatMessageItemAutoCharged("Warped sceptre", "Chaos rune", 0.5, this)
         ));
     }
 }

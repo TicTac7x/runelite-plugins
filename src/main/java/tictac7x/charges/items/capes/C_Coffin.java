@@ -10,7 +10,7 @@ import net.runelite.api.gameval.*;
 
 import java.util.*;
 
-public class C_Coffin extends ChargedItemWithStorageEmptyable {
+public class C_Coffin extends ChargedItemWithStorage {
     public C_Coffin(Provider provider) {
         super(TicTac7xChargesImprovedConfig.coffin, ItemID.SHADES_COFFIN_GOLD, provider);
         this.storage = storage.storableItems(
@@ -64,7 +64,16 @@ public class C_Coffin extends ChargedItemWithStorageEmptyable {
 
             // Use shades on coffin and vice versa.
             new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseChargedItemOnStorageItem(storage.getStorableItems()),
-            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseStorageItemOnChargedItem(storage.getStorableItems())
+            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseStorageItemOnChargedItem(storage.getStorableItems()),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Hide destroy
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Empty", "Configure")
         ));
     }
 }

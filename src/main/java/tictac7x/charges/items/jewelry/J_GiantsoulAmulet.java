@@ -31,7 +31,7 @@ public class J_GiantsoulAmulet extends ChargedItem {
             new OnMenuEntryAdded("Rub").replaceOption("Teleport"),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Giantsoul amulet", "Big bones", 1, this)
+            new OnChatMessageItemAutoCharged("Giantsoul amulet", "Big bones", 1, this)
         ));
     }
 }

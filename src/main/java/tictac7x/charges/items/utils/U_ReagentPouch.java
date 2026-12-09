@@ -14,7 +14,7 @@ import tictac7x.charges.store.ids.*;
 import java.util.*;
 
 import static tictac7x.charges.TicTac7xChargesImprovedPlugin.*;
-public class U_ReagentPouch extends ChargedItemWithStorageEmptyable {
+public class U_ReagentPouch extends ChargedItemWithStorage {
     public U_ReagentPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.reagent_pouch, ItemID.MM_SECONDARY_POUCH, provider);
         storage.emptyIsNegative().setMaximumIndividualQuantity(26).storableItems(
@@ -129,7 +129,13 @@ public class U_ReagentPouch extends ChargedItemWithStorageEmptyable {
             new OnMenuEntryAdded("Fill").replaceOption(TicTac7xChargesImprovedPlugin.menuOptionFillFromInventory).isWidgetVisible(WidgetId.BANK, WidgetId.DEPOSIT_BOX),
 
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

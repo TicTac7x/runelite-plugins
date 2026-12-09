@@ -31,7 +31,7 @@ public class J_CowbellAmulet extends ChargedItem {
             new OnAnimationChanged(13811).onMenuOption("Teleport").decreaseCharges(1),
 
             // Auto-charge
-            new OnAutoChargeMessage("Cowbell amulet", "Air rune", 1, this)
+            new OnChatMessageItemAutoCharged("Cowbell amulet", "Air rune", 1, this)
         ));
     }
 }

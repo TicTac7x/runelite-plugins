@@ -5,7 +5,6 @@ import tictac7x.charges.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import net.runelite.api.gameval.*;
 
 import java.util.*;
 
@@ -32,7 +31,7 @@ public class J_RingOfShadows extends ChargedItem {
             new OnAnimationChanged(AnimationID.MAHJARRAT_HUMAN_DISAPPEAR_01_NOHELD_QUICK).decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Ring of shadows", "Blood rune", 1, this)
+            new OnChatMessageItemAutoCharged("Ring of shadows", "Blood rune", 1, this)
         ));
     }
 }

@@ -41,7 +41,7 @@ public class A_CrystalLegs extends ChargedItem {
             new OnHitsplatApplied(SELF, HitsplatGroup.SUCCESSFUL).isEquipped().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Crystal legs", "Crystal shard", 100, this)
+            new OnChatMessageItemAutoCharged("Crystal legs", "Crystal shard", 100, this)
         ));
     }
 }

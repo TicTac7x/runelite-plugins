@@ -34,7 +34,7 @@ public class W_TumekensShadow extends ChargedItem {
             new OnGraphicChanged(2125).decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Tumeken's shadow", "Soul rune", 0.5, this)
+            new OnChatMessageItemAutoCharged("Tumeken's shadow", "Soul rune", 0.5, this)
         ));
     }
 }

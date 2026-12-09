@@ -42,7 +42,7 @@ public class U_BoneCrusher extends ChargedItemWithStatus {
             new OnXpDrop(Skill.PRAYER).isActivated().decreaseCharges(1),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Bonecrusher( necklace)?", "Ecto-token", 25, this),
+            new OnChatMessageItemAutoCharged("Bonecrusher( necklace)?", "Ecto-token", 25, this),
 
             // Hide destroy.
             new OnMenuEntryAdded("Destroy").hide()

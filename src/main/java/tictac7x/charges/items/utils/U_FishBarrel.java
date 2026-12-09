@@ -14,7 +14,7 @@ import java.util.*;
 import java.util.List;
 import java.util.regex.*;
 
-public class U_FishBarrel extends ChargedItemWithStorageEmptyable {
+public class U_FishBarrel extends ChargedItemWithStorage {
     private Optional<StorageItem> lastCaughtFish = Optional.empty();
 
     public U_FishBarrel(Provider provider) {
@@ -148,7 +148,10 @@ public class U_FishBarrel extends ChargedItemWithStorageEmptyable {
             new OnChatMessage("You empty the barrel.").onMenuOption(TicTac7xChargesImprovedPlugin.menuOptionEmptyToBank).emptyStorage(),
 
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied()
         ));
     }
 }

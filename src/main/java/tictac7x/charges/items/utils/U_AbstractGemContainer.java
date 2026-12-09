@@ -14,7 +14,7 @@ import tictac7x.charges.store.Provider;
 import java.util.*;
 import java.util.stream.*;
 
-public abstract class U_AbstractGemContainer extends ChargedItemWithStorageEmptyable {
+public abstract class U_AbstractGemContainer extends ChargedItemWithStorage {
     private final String containerNameRegex;
 
     protected U_AbstractGemContainer(
@@ -124,7 +124,13 @@ public abstract class U_AbstractGemContainer extends ChargedItemWithStorageEmpty
             new OnMenuEntryAdded("Destroy").hide(),
 
             // Config menu
-            new OnConfigMenuOpened(provider, getConfigKey())
+            new OnConfigMenuOpened(provider, getConfigKey()),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
 
         // Telegrab - only add trigger if this container holds that gem type.

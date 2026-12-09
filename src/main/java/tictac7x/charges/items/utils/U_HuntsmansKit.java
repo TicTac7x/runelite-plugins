@@ -76,13 +76,16 @@ public class U_HuntsmansKit extends ChargedItemWithStorage {
             new OnMenuEntryAdded("Use").replaceOptionConsumer(() -> getMenuOptionForUse()).isWidgetVisible(WidgetId.BANK, WidgetId.DEPOSIT_BOX),
 
             // Hide destroy option.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "View", "Empty")
         ));
     }
 
     private String getMenuOptionForUse() {
         return storage.isStorableItemInInventory()
-                ? TicTac7xChargesImprovedPlugin.menuOptionFillFromInventory
-                : TicTac7xChargesImprovedPlugin.menuOptionEmptyToInventory;
+            ? TicTac7xChargesImprovedPlugin.menuOptionFillFromInventory
+            : TicTac7xChargesImprovedPlugin.menuOptionEmptyToInventory;
     }
 }

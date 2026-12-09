@@ -3,8 +3,8 @@ package tictac7x.charges.item.triggers;
 import tictac7x.charges.TicTac7xChargesImprovedPlugin;
 import tictac7x.charges.item.*;
 
-public class OnAutoChargeMessage extends OnChatMessage {
-    public OnAutoChargeMessage(String itemName, String usedItemName, double multiplier, ChargedItem chargedItem) {
+public class OnChatMessageItemAutoCharged extends OnChatMessage {
+    public OnChatMessageItemAutoCharged(String itemName, String usedItemName, double multiplier, ChargedItem chargedItem) {
         super("The banker charges your " + itemName + " using (?<amount>.+?)x " + usedItemName + ".*");
 
         this.matcherConsumer(m -> {
@@ -12,7 +12,7 @@ public class OnAutoChargeMessage extends OnChatMessage {
         });
     }
 
-    public OnAutoChargeMessage(String itemName, String usedItemName, double multiplier, ChargedItemWithStorage chargedItemWithStorage, int storageItemId) {
+    public OnChatMessageItemAutoCharged(String itemName, String usedItemName, double multiplier, ChargedItemWithStorage chargedItemWithStorage, int storageItemId) {
         super("The banker charges your " + itemName + " using (?<amount>.+?)x " + usedItemName + ".*");
 
         this.matcherConsumer(m -> {

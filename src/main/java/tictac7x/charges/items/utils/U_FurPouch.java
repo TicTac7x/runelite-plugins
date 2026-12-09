@@ -13,7 +13,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_FurPouch extends ChargedItemWithStorageEmptyable {
+public class U_FurPouch extends ChargedItemWithStorage {
     public U_FurPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.fur_pouch, ItemID.HG_FURPOUCH_SMALL, provider);
         this.storage = storage.storableItems(
@@ -52,8 +52,17 @@ public class U_FurPouch extends ChargedItemWithStorageEmptyable {
         };
 
         this.triggers.addAll(List.of(
+            // Check not in sync with storage contents
+            new OnChatMessage("Your fur pouch is currently holding (?<quantity>.+) fur.").matcherConsumer(m -> {
+                int quantity = Integer.parseInt(m.group("quantity"));
+                if (quantity == 0) {
+                    storage.clear();
+                } else if (storage.getCharges() != quantity) {
+                    storage.setUnknown();
+                }
+            }),
+
             // Empty.
-            new OnChatMessage("Your fur pouch is currently holding 0 fur.").emptyStorage(),
             new OnChatMessage("Your fur pouch is empty.").emptyStorage(),
 
             // Fill from inventory.
@@ -151,7 +160,13 @@ public class U_FurPouch extends ChargedItemWithStorageEmptyable {
                         break;
                     }
                 }
-            })
+            }),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu options order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
         ));
     }
 }

@@ -1,17 +1,13 @@
 package tictac7x.charges.items.weapons.venator;
 
 import net.runelite.api.gameval.*;
-import net.runelite.api.widgets.*;
 import tictac7x.charges.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.storage.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import tictac7x.charges.store.ids.*;
 
-import java.awt.*;
 import java.util.List;
-import java.util.regex.*;
 
 public abstract class _VenatorBow extends ChargedItemWithStorage {
     public _VenatorBow(String configKey, int itemId, int itemIdUncharged, String itemName, Provider provider) {
@@ -51,7 +47,7 @@ public abstract class _VenatorBow extends ChargedItemWithStorage {
             }),
 
             // Auto-charge.
-            new OnAutoChargeMessage(itemName, "Ancient essence", 1, this, ItemID.ANCIENT_ESSENCE)
+            new OnChatMessageItemAutoCharged(itemName, "Ancient essence", 1, this, ItemID.ANCIENT_ESSENCE)
         ));
     }
 }

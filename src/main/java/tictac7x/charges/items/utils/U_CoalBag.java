@@ -12,7 +12,7 @@ import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
-public class U_CoalBag extends ChargedItemWithStorageEmptyable {
+public class U_CoalBag extends ChargedItemWithStorage {
     public U_CoalBag(Provider provider) {
         super(TicTac7xChargesImprovedConfig.coal_bag, ItemID.COAL_BAG, provider);
         this.storage = storage
@@ -75,8 +75,17 @@ public class U_CoalBag extends ChargedItemWithStorageEmptyable {
                 storage.removeAndPrioritizeInventory(ItemID.COAL, 8);
             }),
 
+            // Pick up.
+            new OnItemPickup(storage.getStorableItems()).isByOne().requiredItem(ItemID.COAL_BAG_OPEN).pickUpToStorage(),
+
             // Hide destroy.
-            new OnMenuEntryAdded("Destroy").hide()
+            new OnMenuEntryAdded("Destroy").hide(),
+
+            // Containers emptied
+            new OnChatMessageContainersEmptied(),
+
+            // Unified menu order
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Close")
         ));
     }
 }

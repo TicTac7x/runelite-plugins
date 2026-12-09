@@ -29,7 +29,7 @@ public class W_BryophytasStaff extends ChargedItem {
             new OnChatMessage("Your Bryophyta's staff now has (?<charges>.+) charges?.").setDynamicallyCharges(),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Bryophyta's staff", "Nature rune", 1, this),
+            new OnChatMessageItemAutoCharged("Bryophyta's staff", "Nature rune", 1, this),
 
             // Regular spellbook.
             new OnXpDrop(Skill.MAGIC).isEquipped().onMenuOption("Cast").onMenuTarget(

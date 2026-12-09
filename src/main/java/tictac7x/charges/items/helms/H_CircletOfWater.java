@@ -31,7 +31,7 @@ public class H_CircletOfWater extends ChargedItem {
             new OnChatMessage("You add .+ charges? to your circlet. It now has (?<charges>.+) charges?.").setDynamicallyCharges(),
 
             // Auto-charge.
-            new OnAutoChargeMessage("Circlet of water", "Water rune", 0.2, this)
+            new OnChatMessageItemAutoCharged("Circlet of water", "Water rune", 0.2, this)
         ));
     }
 }
