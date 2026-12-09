@@ -67,7 +67,9 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	public static String pluginVersion = "v0.6.20";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Heavy bonesack added."
+		"<colHIGHLIGHT>* Heavy bonesack added.<br>" +
+		"<colHIGHLIGHT>* Revenant weapons added.<br>" +
+		"<colHIGHLIGHT>* Unified menu options orders for containers."
 	;
 
 	@Inject
