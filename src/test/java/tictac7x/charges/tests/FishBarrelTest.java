@@ -14,7 +14,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 
-public class FishBarrelTest extends BaseTest {
+public class FishBarrelTest extends _BaseTest {
     @Test
     public void FishBarrel() {
         U_FishBarrel fishBarrel = new U_FishBarrel(provider);

@@ -11,7 +11,7 @@ import java.util.List;
 
 import static org.junit.Assert.*;
 
-public class VenatorBowsTest extends BaseTest {
+public class VenatorBowsTest extends _BaseTest {
     @Test
     public void VenatorBow() {
         W_VenatorBow venatorBow = new W_VenatorBow(provider);

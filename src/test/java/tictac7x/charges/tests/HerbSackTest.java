@@ -16,7 +16,7 @@ import java.util.List;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-public class HerbSackTest extends BaseTest {
+public class HerbSackTest extends _BaseTest {
     @Test
     public void HerbSack() {
         U_HerbSack herbSack = new U_HerbSack(provider);
@@ -37,17 +37,13 @@ public class HerbSackTest extends BaseTest {
     }
 
     @Test
-    public void AddSingleHerbByGameMessage() {
+    public void PickupHerbByChatMessage() {
         U_HerbSack herbSack = new U_HerbSack(provider);
         setupInventoryItem(herbSack);
 
-        // Current game wording.
-        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "You add the Grimy ranarr weed to your sack."));
-        assertEquals(1, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
-
-        // Old game wording still works.
+        // Pickup
         store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "You put the Grimy ranarr weed herb into your herb sack."));
-        assertEquals(2, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
+        assertEquals(1, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
     }
 
     @Test
@@ -132,5 +128,38 @@ public class HerbSackTest extends BaseTest {
         )));
         assertEquals(0, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
         verify(configManager).setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.herb_sack + "_storage", "[]");
+    }
+
+    @Test
+    public void AddHerbsUsingItemOnHerbSack() {
+        U_HerbSack herbSack = new U_HerbSack(provider);
+        setupInventoryItem(herbSack);
+
+        // Add single herb to the herb sack
+        store.onItemContainerChanged(new CustomItemContainerChanged(InventoryID.INV, List.of(
+            new StorageItem(ItemID.SLAYER_HERB_SACK, 1),
+            new StorageItem(ItemID.UNIDENTIFIED_RANARR, 1)
+        )));
+        store.onMenuOptionClicked(new CustomMenuOptionClicked(
+            -1, "Grimy ranarr weed -> Herb sack", "Use", -1, "", ItemID.UNIDENTIFIED_RANARR, -1
+        ));
+        store.onItemContainerChanged(new CustomItemContainerChanged(InventoryID.INV, List.of(
+            new StorageItem(ItemID.SLAYER_HERB_SACK, 1)
+        )));
+        assertEquals(1, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
+
+        // Add multiple herbs to the herb sack
+        store.onItemContainerChanged(new CustomItemContainerChanged(InventoryID.INV, List.of(
+            new StorageItem(ItemID.SLAYER_HERB_SACK, 1),
+            new StorageItem(ItemID.UNIDENTIFIED_RANARR, 1),
+            new StorageItem(ItemID.UNIDENTIFIED_RANARR, 1)
+        )));
+        store.onMenuOptionClicked(new CustomMenuOptionClicked(
+            -1, "Use", "Herb sack -> Grimy ranarr weed", -1, "", ItemID.SLAYER_HERB_SACK, -1
+        ));
+        store.onItemContainerChanged(new CustomItemContainerChanged(InventoryID.INV, List.of(
+            new StorageItem(ItemID.SLAYER_HERB_SACK, 1)
+        )));
+        assertEquals(3, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
     }
 }

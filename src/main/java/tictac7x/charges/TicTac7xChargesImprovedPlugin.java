@@ -64,12 +64,10 @@ import java.util.concurrent.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.20";
+	public static String pluginVersion = "v0.6.21";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Heavy bonesack added.<br>" +
-		"<colHIGHLIGHT>* Revenant weapons added.<br>" +
-		"<colHIGHLIGHT>* Unified menu options orders for containers."
+		"<colHIGHLIGHT>* Herb sack improvements."
 	;
 
 	@Inject

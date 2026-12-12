@@ -7,7 +7,7 @@ import tictac7x.charges.items.utils.U_ArchivistsFolio;
 
 import static org.junit.Assert.*;
 
-public class ArchivistsFolioTest extends BaseTest {
+public class ArchivistsFolioTest extends _BaseTest {
     @Test
     public void ArchivistsFolio() {
         U_ArchivistsFolio folio = new U_ArchivistsFolio(provider);

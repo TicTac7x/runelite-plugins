@@ -6,7 +6,7 @@ import tictac7x.charges.items.capes.*;
 
 import static org.junit.Assert.*;
 
-public class LogBasketTest extends BaseTest {
+public class LogBasketTest extends _BaseTest {
     @Test
     public void LogBasket() {
         C_LogBasket logBasket = new C_LogBasket(provider);

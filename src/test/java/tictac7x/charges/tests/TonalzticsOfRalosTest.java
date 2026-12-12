@@ -16,7 +16,7 @@ import java.util.List;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-public class TonalzticsOfRalosTest extends BaseTest {
+public class TonalzticsOfRalosTest extends _BaseTest {
     @Test
     public void TonalzticsOfRalos() {
         W_TonalzticsOfRalos tonalztics = new W_TonalzticsOfRalos(provider);
