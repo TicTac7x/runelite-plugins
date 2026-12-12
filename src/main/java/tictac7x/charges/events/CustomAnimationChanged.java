@@ -3,6 +3,7 @@ package tictac7x.charges.events;
 import net.runelite.api.*;
 import net.runelite.api.events.*;
 import net.runelite.client.chat.*;
+import tictac7x.charges.*;
 
 public class CustomAnimationChanged {
     public Actor actor;
@@ -12,10 +13,6 @@ public class CustomAnimationChanged {
     }
 
     public void showDebugIds(ChatMessageManager chatMessageManager) {
-        chatMessageManager.queue(QueuedMessage.builder()
-            .type(ChatMessageType.CONSOLE)
-            .runeLiteFormattedMessage("[Item Charges Improved] Animation ID: " + actor.getAnimation())
-            .build()
-        );
+        TicTac7xChargesImprovedPlugin.sendChatMessage(chatMessageManager, "[Item Charges Improved] Animation ID: " + actor.getAnimation());
     }
 }

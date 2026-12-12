@@ -829,12 +829,29 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		return String.valueOf(charges);
 	}
 
+	public static void sendChatMessage(ChatMessageManager chatMessageManager, String message) {
+		chatMessageManager.queue(QueuedMessage.builder()
+			.type(ChatMessageType.CONSOLE)
+			.runeLiteFormattedMessage(message)
+			.build()
+		);
+	}
+
 	/**
 	 * Percentage of ranged ammunition that the equipped Ava's device recovers.
 	 */
 	public static int getRangedAmmoRecoveryRate(Provider provider) {
-		if (provider.store.equipmentContainsItem(ItemID.ANMA_30_REWARD)) {
-			return 60;
+		if (provider.store.equipmentContainsItem(
+			ItemID.AVAS_ASSEMBLER,
+			ItemID.AVAS_ASSEMBLER_TROUVER,
+			ItemID.AVAS_ASSEMBLER_MASORI,
+			ItemID.AVAS_ASSEMBLER_MASORI_TROUVER,
+			ItemID.SKILLCAPE_MAX_ASSEMBLER,
+			ItemID.SKILLCAPE_MAX_ASSEMBLER_TROUVER,
+			ItemID.SKILLCAPE_MAX_ASSEMBLER_MASORI,
+			ItemID.SKILLCAPE_MAX_ASSEMBLER_MASORI_TROUVER
+		)) {
+			return 80;
 		}
 
 		// Accumulator, accumulator max cape, and the ranging cape (which has the accumulator
@@ -848,17 +865,8 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			return 72;
 		}
 
-		if (provider.store.equipmentContainsItem(
-			ItemID.AVAS_ASSEMBLER,
-			ItemID.AVAS_ASSEMBLER_TROUVER,
-			ItemID.AVAS_ASSEMBLER_MASORI,
-			ItemID.AVAS_ASSEMBLER_MASORI_TROUVER,
-			ItemID.SKILLCAPE_MAX_ASSEMBLER,
-			ItemID.SKILLCAPE_MAX_ASSEMBLER_TROUVER,
-			ItemID.SKILLCAPE_MAX_ASSEMBLER_MASORI,
-			ItemID.SKILLCAPE_MAX_ASSEMBLER_MASORI_TROUVER
-		)) {
-			return 80;
+		if (provider.store.equipmentContainsItem(ItemID.ANMA_30_REWARD)) {
+			return 60;
 		}
 
 		return 0;

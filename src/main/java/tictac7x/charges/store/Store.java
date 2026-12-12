@@ -37,7 +37,6 @@ public class Store {
     private int inCombatTicksRemainingDamageDoneToMe = 0;
 
     private ChargedItemBase[] chargedItems = new ChargedItemBase[]{};
-    private boolean loggedIn = false;
     private int lastChatMessagesTick = 0;
     private List<String> lastChatMessages = new ArrayList<>();
 
@@ -178,7 +177,10 @@ public class Store {
             updateChargedItemsPrimaryId(event.getContainerId() == InventoryID.BANK);
         }
 
-        getInventoryAndEquipmentChargedItems().forEach(chargedItem -> listenerOnItemContainerChanged.trigger(event, chargedItem));
+        getInventoryAndEquipmentChargedItems().forEach(chargedItem -> {
+            chargedItem.announceEstimate();
+            listenerOnItemContainerChanged.trigger(event, chargedItem);
+        });
     }
 
     private void updateChargedItemsPrimaryId(boolean checkBank) {
@@ -246,10 +248,6 @@ public class Store {
                 inventoryItemId.isPresent() ? inventoryItemId.get() :
                 bankItemId.isPresent() ? bankItemId.get() :
                 chargedItem.itemId;
-
-            if (chargedItem.inInventoryOrEquipment()) {
-                chargedItem.onInventoryOrEquipmentUpdated();
-            }
         }
     }
 
@@ -743,11 +741,7 @@ public class Store {
         configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.date, date);
 
         if (provider.config.showDailyReset()) {
-            provider.chatMessageManager.queue(QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage("<colHIGHLIGHT>Daily item charges have been reset.")
-                .build()
-            );
+            TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>Daily item charges have been reset.");
         }
 
         Arrays.stream(chargedItems).forEach(chargedItem -> {
@@ -792,19 +786,7 @@ public class Store {
     }
 
     public void onGameStateChanged(GameStateChanged event) {
-        if (event.getGameState() == GameState.LOGIN_SCREEN) {
-            loggedIn = false;
-            return;
-        }
-
         if (event.getGameState() != GameState.LOGGED_IN) return;
-
-        // LOGGED_IN is also fired after every map region load and after a world hop.
-        // Only the first one after the login screen is a new login.
-        if (!loggedIn) {
-            loggedIn = true;
-            Arrays.stream(chargedItems).forEach(ChargedItemBase::onLogin);
-        }
 
         checkForChargesReset();
 
@@ -814,11 +796,7 @@ public class Store {
 
             // Send message about plugin updates for once.
             if (provider.config.showUpdatesMessage()) {
-                provider.chatMessageManager.queue(QueuedMessage.builder()
-                    .type(ChatMessageType.CONSOLE)
-                    .runeLiteFormattedMessage(TicTac7xChargesImprovedPlugin.pluginMessage)
-                    .build()
-                );
+                TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, TicTac7xChargesImprovedPlugin.pluginMessage);
             }
         }
     }
@@ -833,12 +811,9 @@ public class Store {
 
     public void onConfigChanged(ConfigChanged event) {
         if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group) && event.getKey().equals(TicTac7xChargesImprovedConfig.debug_ids)) {
-            provider.chatMessageManager.queue(QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage(provider.config.showDebugIds()
-                    ? "<colHIGHLIGHT>[Item Charges Improved] Debug information is now enabled."
-                    : "<colHIGHLIGHT>[Item Charges Improved] Debug information is now disabled."
-                ).build()
+            TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, provider.config.showDebugIds()
+                ? "<colHIGHLIGHT>[Item Charges Improved] Debug information is now enabled."
+                : "<colHIGHLIGHT>[Item Charges Improved] Debug information is now disabled."
             );
         }
     }

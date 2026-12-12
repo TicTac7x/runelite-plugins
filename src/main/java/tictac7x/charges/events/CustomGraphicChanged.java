@@ -2,6 +2,7 @@ package tictac7x.charges.events;
 
 import net.runelite.api.*;
 import net.runelite.client.chat.*;
+import tictac7x.charges.*;
 
 import java.util.*;
 
@@ -20,11 +21,7 @@ public class CustomGraphicChanged {
 
     public void showDebugIds(ChatMessageManager chatMessageManager) {
         for (int graphicId : graphicIds) {
-            chatMessageManager.queue(QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage("[Item Charges Improved] Graphic ID: " + graphicId)
-                .build()
-            );
+            TicTac7xChargesImprovedPlugin.sendChatMessage(chatMessageManager, "[Item Charges Improved] Graphic ID: " + graphicId);
         }
     }
 
