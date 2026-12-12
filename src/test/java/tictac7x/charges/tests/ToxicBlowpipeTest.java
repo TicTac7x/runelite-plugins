@@ -1,7 +1,6 @@
 package tictac7x.charges.tests;
 
-import net.runelite.api.ChatMessageType;
-import net.runelite.api.ItemComposition;
+import net.runelite.api.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import org.junit.*;
@@ -68,6 +67,50 @@ public class ToxicBlowpipeTest extends BaseTest {
         assertEquals(8, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
         assertEquals(10, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
         assertEquals("8", blowpipe.getTotalChargesString());
+    }
+
+    @Test
+    public void expectedUseAccumulatesAndMarksEstimate() {
+        lenient().when(config.showEstimateMarker()).thenReturn(true);
+        lenient().when(config.showEstimateReminder()).thenReturn(true);
+
+        W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
+        store.setChargedItems(new ChargedItemBase[]{blowpipe});
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+
+        blowpipe.storage.put(ItemID.SNAKEBOSS_SCALE, 30);
+        blowpipe.storage.put(ItemID.AMETHYST_DART, 20);
+        blowpipe.markExact();
+        assertFalse(blowpipe.isEstimate());
+        assertEquals("20", blowpipe.getTotalChargesString());
+
+        // 2/3 of attacks use a scale: nothing after one, one after two, two after three.
+        blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(30, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+        assertTrue(blowpipe.isEstimate());
+        assertEquals("~20", blowpipe.getTotalChargesString());
+        blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(29, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+        blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(28, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+
+        // 20 % dart use with an assembler: one dart per five shots.
+        for (int i = 0; i < 4; i++) blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(20, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+        blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(19, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+
+        // The reminder goes out once per session, on a container update while estimated.
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+        verify(chatMessageManager, times(1)).queue(any());
+
+        // A sync clears the estimate and the partial use.
+        blowpipe.markExact();
+        assertFalse(blowpipe.isEstimate());
+        assertEquals("19", blowpipe.getTotalChargesString());
+        blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(28, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
     }
 
     @Test

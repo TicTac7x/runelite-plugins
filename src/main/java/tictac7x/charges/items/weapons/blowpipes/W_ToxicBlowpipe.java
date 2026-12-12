@@ -1,10 +1,8 @@
 package tictac7x.charges.items.weapons.blowpipes;
 
-import net.runelite.api.ChatMessageType;
 import net.runelite.api.Player;
 import net.runelite.api.gameval.*;
 import net.runelite.api.widgets.*;
-import net.runelite.client.chat.*;
 import tictac7x.charges.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.storage.*;
@@ -22,19 +20,6 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
     private int lastAnimation = -1;
     private int lastAnimationFrame = -1;
 
-    // Expected (not yet applied) consumption since the last whole unit was removed.
-    // Darts are tracked in percent (100 = one dart), scales in thirds (3 = one scale),
-    // so the estimate follows the game's average usage instead of rolling its own dice.
-    private int dartsOwedPercent = 0;
-    private int scalesOwedThirds = 0;
-
-    // Whether the stored contents are known to match the game exactly. True after a Check or
-    // an Uncharge, and stays true while darts or scales are loaded on top of an exact state.
-    // Firing makes it an estimate until the next Check. Persisted so a logout does not forget it.
-    private final String exactConfigKey;
-    private boolean exact;
-    private boolean remindedThisLogin = false;
-
     public W_ToxicBlowpipe(Provider provider) {
         this(provider, TicTac7xChargesImprovedConfig.toxic_blowpipe, ItemID.TOXIC_BLOWPIPE_LOADED, new TriggerItem[]{
             new TriggerItem(ItemID.TOXIC_BLOWPIPE),
@@ -45,8 +30,6 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
         super(configKey, itemId, provider);
 
         this.items = items;
-        this.exactConfigKey = configKey + "_exact";
-        this.exact = "true".equals(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, exactConfigKey));
 
         this.storage.storableItems(
             new StorableItem(ItemID.SNAKEBOSS_SCALE),
@@ -65,7 +48,7 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
             new OnChatMessage("Darts: None\\. Scales: (?<scales>.+) \\(.*\\).").matcherConsumer(m -> {
                 StorageItem scales = new StorageItem(ItemID.SNAKEBOSS_SCALE, TicTac7xChargesImprovedPlugin.getNumberFromCommaString(m.group("scales")));
                 storage.clearAndPut(scales);
-                onChecked();
+                markExact();
             }),
 
             // Check with darts. The game prints this same line on its own whenever darts or
@@ -77,7 +60,7 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
                 if (darts.isPresent()) {
                     storage.put(darts);
                 }
-                onChecked();
+                markExact();
             }).onItemClick(),
 
             // Ran out of scales: "Your Toxic blowpipe is out of charges!"
@@ -94,9 +77,10 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
                 if (m.group("what").contains("darts")) {
                     removeAllDarts();
                 }
-                resetOwed();
-                if (getRemainingCharges() == 0 && storage.isEmpty()) {
-                    setExact(true);
+                if (storage.isEmpty()) {
+                    markExact();
+                } else {
+                    resetOwed();
                 }
             }),
 
@@ -116,8 +100,7 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
                 ) {
                     provider.store.addConsumerToNextTickQueue(() -> {
                         storage.clear();
-                        resetOwed();
-                        setExact(true);
+                        markExact();
                     });
                 }
             }),
@@ -147,69 +130,16 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
     }
 
     private void onAttack() {
-        setExact(false);
-
         // 2/3 chance to use a scale.
-        scalesOwedThirds += 2;
-        if (scalesOwedThirds >= 3) {
-            scalesOwedThirds -= 3;
-            storage.remove(ItemID.SNAKEBOSS_SCALE, 1);
-        }
+        removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
 
         // Ava's devices save a percentage of darts.
-        dartsOwedPercent += 100 - TicTac7xChargesImprovedPlugin.getRangedAmmoRecoveryRate(provider);
-        if (dartsOwedPercent >= 100) {
-            dartsOwedPercent -= 100;
-            for (StorageItem item : storage.getStorage().getItems()) {
-                if (item.itemId != ItemID.SNAKEBOSS_SCALE) {
-                    storage.remove(item.itemId, 1);
-                }
+        int dartUseChance = 100 - TicTac7xChargesImprovedPlugin.getRangedAmmoRecoveryRate(provider);
+        for (StorageItem item : storage.getStorage().getItems()) {
+            if (item.itemId != ItemID.SNAKEBOSS_SCALE) {
+                removeExpected(item.itemId, dartUseChance, 100);
             }
         }
-    }
-
-    private void resetOwed() {
-        dartsOwedPercent = 0;
-        scalesOwedThirds = 0;
-    }
-
-    private void onChecked() {
-        resetOwed();
-        setExact(true);
-    }
-
-    private void setExact(boolean exact) {
-        if (this.exact == exact) return;
-        this.exact = exact;
-        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, exactConfigKey, String.valueOf(exact));
-    }
-
-    @Override
-    public void onLogin() {
-        remindedThisLogin = false;
-    }
-
-    @Override
-    public void onInventoryOrEquipmentUpdated() {
-        if (remindedThisLogin || exact || !provider.config.showBlowpipeCheckReminder()) {
-            return;
-        }
-
-        // Nothing to be wrong about yet.
-        if (getRemainingCharges() == 0) {
-            return;
-        }
-
-        remindedThisLogin = true;
-        provider.chatMessageManager.queue(QueuedMessage.builder()
-            .type(ChatMessageType.CONSOLE)
-            .runeLiteFormattedMessage("<colHIGHLIGHT>[Item Charges Improved] " + getItemName() + " charges are an estimate since it was last checked. Check it to sync them with the game.")
-            .build()
-        );
-    }
-
-    private boolean isEstimateMarked() {
-        return provider.config.showBlowpipeEstimateMarker() && !exact && getRemainingCharges() > 0;
     }
 
     private void removeAllDarts() {
@@ -246,14 +176,13 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
     }
 
     @Override
-    public String getChargesString(int itemId) {
-        return this.getTotalChargesString();
+    public int getCharges(int itemId) {
+        return getRemainingCharges();
     }
 
     @Override
-    public String getTotalChargesString() {
-        String charges = TicTac7xChargesImprovedPlugin.getChargesMinified(getRemainingCharges());
-        return isEstimateMarked() ? "~" + charges : charges;
+    public int getTotalCharges() {
+        return getRemainingCharges();
     }
 
     @Override

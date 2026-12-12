@@ -26,15 +26,15 @@ public abstract class ChargedItemBase {
     public boolean inInventory = false;
     public boolean inEquipment = false;
 
-    /**
-     * Called once per fresh login (not on world hop).
-     */
-    public void onLogin() {}
-
-    /**
-     * Called whenever inventory or equipment was re-evaluated and the item is present in either.
-     */
-    public void onInventoryOrEquipmentUpdated() {}
+    // Estimated charges.
+    // Some items use their charges randomly (ammo saved by Ava's device, a chance to not use a
+    // scale). Instead of rolling dice, the expected use is accumulated per key and a whole unit
+    // is consumed once a full one is owed. From then on the charges are an estimate until the
+    // item is synced with the game again (markExact).
+    private final Map<Integer, Integer> owed = new HashMap<>();
+    // Empty: this item has never estimated. true: synced with the game. false: estimated since the last sync.
+    private Optional<Boolean> exact;
+    private boolean estimateAnnounced = false;
 
     public ChargedItemBase(
         String configKey,
@@ -45,6 +45,66 @@ public abstract class ChargedItemBase {
 
         this.itemId = itemId;
         this.configKey = configKey;
+        this.exact = Optional.ofNullable(
+            provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact)
+        ).map(Boolean::parseBoolean);
+    }
+
+    /**
+     * Accumulate the expected use of one action that has a numerator/denominator chance to use
+     * a charge (2/3 of attacks use a scale, 20/100 of shots lose a dart with an assembler) and
+     * return how many whole units are owed now. Marks the charges as an estimate.
+     */
+    protected int owe(int key, int numerator, int denominator) {
+        if (numerator <= 0) return 0;
+
+        int total = owed.getOrDefault(key, 0) + numerator;
+        owed.put(key, total % denominator);
+        setExact(false);
+
+        return total / denominator;
+    }
+
+    /**
+     * Drop partially owed use without claiming the charges are exact.
+     */
+    protected void resetOwed() {
+        owed.clear();
+    }
+
+    /**
+     * The charges are known to match the game, for example after a Check message.
+     */
+    public void markExact() {
+        owed.clear();
+        setExact(true);
+    }
+
+    private void setExact(boolean value) {
+        if (exact.isPresent() && exact.get() == value) return;
+
+        exact = Optional.of(value);
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact, String.valueOf(value));
+    }
+
+    public boolean isEstimate() {
+        return exact.isPresent() && !exact.get();
+    }
+
+    protected String markEstimate(String charges) {
+        return isEstimate() && provider.config.showEstimateMarker() && getTotalCharges() > 0
+            ? "~" + charges
+            : charges;
+    }
+
+    /**
+     * Once per session, when the item is in the inventory or equipment with estimated charges.
+     */
+    public void announceEstimate() {
+        if (estimateAnnounced || !isEstimate() || getTotalCharges() <= 0 || !provider.config.showEstimateReminder()) return;
+
+        estimateAnnounced = true;
+        TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>[Item Charges Improved] " + getItemName() + " charges are an estimate since they were last synced with the game. Check the item to sync them.");
     }
 
     public abstract int getCharges(int itemId);
@@ -52,7 +112,7 @@ public abstract class ChargedItemBase {
     public abstract int getTotalCharges();
 
     public String getChargesString(int itemId) {
-        return TicTac7xChargesImprovedPlugin.getChargesMinified(getCharges(itemId));
+        return markEstimate(TicTac7xChargesImprovedPlugin.getChargesMinified(getCharges(itemId)));
     }
 
     public String getLongChargesString(int itemId) {
@@ -68,7 +128,7 @@ public abstract class ChargedItemBase {
     }
 
     public String getTotalChargesString() {
-        return TicTac7xChargesImprovedPlugin.getChargesMinified(getTotalCharges());
+        return markEstimate(TicTac7xChargesImprovedPlugin.getChargesMinified(getTotalCharges()));
     }
 
     public String getConfigKey() {
