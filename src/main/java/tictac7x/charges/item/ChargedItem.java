@@ -80,6 +80,17 @@ public class ChargedItem extends ChargedItemBase {
         setCharges(this.getChargesFromConfig() - charges);
     }
 
+    /**
+     * Decrease charges by the expected use of one action that has a numerator/denominator
+     * chance to use a charge. See ChargedItemBase#owe.
+     */
+    public void decreaseChargesExpected(int numerator, int denominator) {
+        int charges = owe(0, numerator, denominator);
+        if (charges > 0) {
+            decreaseCharges(charges);
+        }
+    }
+
     public void increaseCharges(int charges) {
         setCharges(this.getChargesFromConfig() + charges);
     }

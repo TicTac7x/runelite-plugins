@@ -42,6 +42,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String _overlay = "_overlay";
     String _storage = "_storage";
     String _display = "_display";
+    String _exact = "_exact";
 
     // Armor sets
     String crystal_body = "crystal_body";
@@ -307,11 +308,27 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default CombatTimeDegradableStyle combatTimeDegradableStyle() { return CombatTimeDegradableStyle.CHARGES; }
 
         @ConfigItem(
+            keyName = "show_estimate_marker",
+            name = "Mark estimated charges",
+            description = "Some items use their charges randomly in game, for example darts saved by an Ava's device. Their charges are estimated from the average use and shown with ~ in front until the item is checked and synced with the game",
+            section = general,
+            position = 10
+        ) default boolean showEstimateMarker() { return true; }
+
+        @ConfigItem(
+            keyName = "show_estimate_reminder",
+            name = "Estimated charges reminder",
+            description = "Show a message in chatbox once per session when an item with estimated charges is in the inventory or equipment, as a reminder to check it",
+            section = general,
+            position = 11
+        ) default boolean showEstimateReminder() { return true; }
+
+        @ConfigItem(
             keyName = "show_daily_reset",
             name = "Show daily reset message",
             description = "Show message in chatbox when items daily charges have been reset",
             section = general,
-            position = 10
+            position = 12
         ) default boolean showDailyReset() { return false; }
 
         @ConfigItem(
@@ -319,7 +336,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             name = "Show updates message",
             description = "Show message in chatbox about plugin updates",
             section = general,
-            position = 11
+            position = 13
         ) default boolean showUpdatesMessage() { return true; }
 
         @Alpha
@@ -327,7 +344,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_default",
             name = "Default",
             description = "Color of default charges",
-            position = 12,
+            position = 14,
             section = general
         ) default Color getColorDefault() { return Color.white; }
 
@@ -336,7 +353,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_unknown",
             name = "Unknown",
             description = "Color of unknown charges",
-            position = 13,
+            position = 15,
             section = general
         ) default Color getColorUnknown() { return Color.gray; }
 
@@ -345,7 +362,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_empty",
             name = "Empty",
             description = "Color of empty charges",
-            position = 14,
+            position = 16,
             section = general
         ) default Color getColorEmpty() { return Color.red; }
 
@@ -354,9 +371,10 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_activated",
             name = "Activated",
             description = "Color of activated charges",
-            position = 15,
+            position = 17,
             section = general
         ) default Color getColorActivated() { return Color.green; }
+
 
     @ConfigSection(
         name = "Potions",
