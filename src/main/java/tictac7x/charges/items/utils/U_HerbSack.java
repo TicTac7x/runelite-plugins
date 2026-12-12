@@ -52,8 +52,9 @@ public class U_HerbSack extends ChargedItemWithStorage {
             // Check or empty.
             new OnChatMessage("The herb sack is empty.").emptyStorage(),
 
-            // Pickup.
-            new OnChatMessage("You put the Grimy (?<herb>.+) herb into your herb sack.").matcherConsumer(m -> {
+            // Use a single herb on the sack. Old wording: "You put the Grimy ranarr weed herb into your herb sack."
+            // Current wording: "You add the Grimy ranarr weed to your sack."
+            new OnChatMessage("You (?:put|add) the Grimy (?<herb>.+?)(?: herb)? (?:into|to) your (?:herb )?sack\\.").matcherConsumer(m -> {
                 storage.add(getStorageItemFromName(m.group("herb"), 1));
             }),
 
