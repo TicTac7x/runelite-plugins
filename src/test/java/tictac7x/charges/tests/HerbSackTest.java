@@ -1,5 +1,6 @@
 package tictac7x.charges.tests;
 
+import net.runelite.api.*;
 import net.runelite.api.events.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
@@ -33,6 +34,20 @@ public class HerbSackTest extends BaseTest {
         when(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.herb_sack + TicTac7xChargesImprovedConfig._display)).thenReturn(StorageDisplay.INDIVIDUAL);
         assertEquals(30, herbSack.getTotalCharges());
         assertEquals(config.getColorEmpty(), herbSack.getTotalTextColor());
+    }
+
+    @Test
+    public void AddSingleHerbByGameMessage() {
+        U_HerbSack herbSack = new U_HerbSack(provider);
+        setupInventoryItem(herbSack);
+
+        // Current game wording.
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "You add the Grimy ranarr weed to your sack."));
+        assertEquals(1, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
+
+        // Old game wording still works.
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "You put the Grimy ranarr weed herb into your herb sack."));
+        assertEquals(2, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
     }
 
     @Test
