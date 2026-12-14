@@ -32,8 +32,8 @@ public abstract class ChargedItemBase {
     // is consumed once a full one is owed. From then on the charges are an estimate until the
     // item is synced with the game again (markExact).
     private final Map<Integer, Integer> owed = new HashMap<>();
-    // Empty: this item has never estimated. true: synced with the game. false: estimated since the last sync.
-    private Optional<Boolean> exact;
+    // false while the charges are an estimate, i.e. expected use has been applied since the last sync with the game.
+    private boolean exact;
     private boolean estimateAnnounced = false;
 
     public ChargedItemBase(
@@ -45,31 +45,31 @@ public abstract class ChargedItemBase {
 
         this.itemId = itemId;
         this.configKey = configKey;
-        this.exact = Optional.ofNullable(
-            provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact)
-        ).map(Boolean::parseBoolean);
+        String exactConfig = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact);
+        this.exact = exactConfig == null || Boolean.parseBoolean(exactConfig);
     }
 
     /**
-     * Accumulate the expected use of one action that has a numerator/denominator chance to use
-     * a charge (2/3 of attacks use a scale, 20/100 of shots lose a dart with an assembler) and
-     * return how many whole units are owed now. Marks the charges as an estimate.
+     * Accumulate the expected use of one action that has a useChance out of chanceOutOf chance
+     * to use the item (2 out of 3 attacks use a scale, 20 out of 100 shots lose a dart with an
+     * assembler) and return how many whole units are owed now. Marks the charges as an estimate.
      */
-    protected int owe(int key, int numerator, int denominator) {
-        if (numerator <= 0) return 0;
+    protected int owe(int itemId, int useChance, int chanceOutOf) {
+        if (useChance <= 0) return 0;
 
-        int total = owed.getOrDefault(key, 0) + numerator;
-        owed.put(key, total % denominator);
+        int total = owed.getOrDefault(itemId, 0) + useChance;
+        owed.put(itemId, total % chanceOutOf);
         setExact(false);
 
-        return total / denominator;
+        return total / chanceOutOf;
     }
 
     /**
-     * Drop partially owed use without claiming the charges are exact.
+     * Drop the partially owed use of one item, for example when the game says it ran out,
+     * without claiming the charges are exact.
      */
-    protected void resetOwed() {
-        owed.clear();
+    protected void resetOwed(int itemId) {
+        owed.remove(itemId);
     }
 
     /**
@@ -81,14 +81,14 @@ public abstract class ChargedItemBase {
     }
 
     private void setExact(boolean value) {
-        if (exact.isPresent() && exact.get() == value) return;
+        if (exact == value) return;
 
-        exact = Optional.of(value);
+        exact = value;
         provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact, String.valueOf(value));
     }
 
     public boolean isEstimate() {
-        return exact.isPresent() && !exact.get();
+        return !exact;
     }
 
     protected String markEstimate(String charges) {

@@ -81,11 +81,11 @@ public class ChargedItem extends ChargedItemBase {
     }
 
     /**
-     * Decrease charges by the expected use of one action that has a numerator/denominator
-     * chance to use a charge. See ChargedItemBase#owe.
+     * Decrease charges by the expected use of one action that has a useChance out of
+     * chanceOutOf chance to use a charge. See ChargedItemBase#owe.
      */
-    public void decreaseChargesExpected(int numerator, int denominator) {
-        int charges = owe(0, numerator, denominator);
+    public void decreaseChargesExpected(int useChance, int chanceOutOf) {
+        int charges = owe(itemId, useChance, chanceOutOf);
         if (charges > 0) {
             decreaseCharges(charges);
         }

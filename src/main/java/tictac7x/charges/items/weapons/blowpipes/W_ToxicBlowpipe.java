@@ -66,28 +66,26 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
             // Ran out of scales: "Your Toxic blowpipe is out of charges!"
             new OnChatMessage("Your .*blowpipe is out of charges!").consumer(() -> {
                 storage.remove(ItemID.SNAKEBOSS_SCALE);
-                resetOwed();
+                resetOwed(ItemID.SNAKEBOSS_SCALE);
             }),
 
             // Ran out of darts: "Your blowpipe has run out of darts." The game is authoritative here, so sync the estimate to it.
             new OnChatMessage("Your blowpipe has run out of (?<what>scales and darts|scales|darts)\\.").matcherConsumer(m -> {
                 if (m.group("what").contains("scales")) {
                     storage.remove(ItemID.SNAKEBOSS_SCALE);
+                    resetOwed(ItemID.SNAKEBOSS_SCALE);
                 }
                 if (m.group("what").contains("darts")) {
                     removeAllDarts();
                 }
                 if (storage.isEmpty()) {
                     markExact();
-                } else {
-                    resetOwed();
                 }
             }),
 
             // Unload (empty only darts)
             new OnMenuOptionClicked("Unload").onItemClick().runConsumerOnNextGameTick(() -> {
-                storage.clearAndPut(storage.getStorage().getItem(ItemID.SNAKEBOSS_SCALE));
-                resetOwed();
+                removeAllDarts();
             }),
 
             // Uncharge (empty darts and scales)
@@ -146,6 +144,7 @@ public class W_ToxicBlowpipe extends ChargedItemWithStorage {
         for (StorageItem item : storage.getStorage().getItems()) {
             if (item.itemId != ItemID.SNAKEBOSS_SCALE) {
                 storage.remove(item.itemId);
+                resetOwed(item.itemId);
             }
         }
     }

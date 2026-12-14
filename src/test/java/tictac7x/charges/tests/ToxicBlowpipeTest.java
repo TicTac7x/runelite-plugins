@@ -14,7 +14,7 @@ import java.util.*;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-public class ToxicBlowpipeTest extends BaseTest {
+public class ToxicBlowpipeTest extends _BaseTest {
     private void mockName(int itemId, String name) {
         ItemComposition composition = mock(ItemComposition.class);
         lenient().when(composition.getName()).thenReturn(name);

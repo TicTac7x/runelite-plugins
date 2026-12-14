@@ -47,11 +47,11 @@ public class ChargedItemWithStorage extends ChargedItemBase {
     }
 
     /**
-     * Remove a storage item by the expected use of one action that has a numerator/denominator
-     * chance to use it. See ChargedItemBase#owe.
+     * Remove a storage item by the expected use of one action that has a useChance out of
+     * chanceOutOf chance to use it. See ChargedItemBase#owe.
      */
-    public void removeExpected(int storageItemId, int numerator, int denominator) {
-        int quantity = owe(storageItemId, numerator, denominator);
+    public void removeExpected(int storageItemId, int useChance, int chanceOutOf) {
+        int quantity = owe(storageItemId, useChance, chanceOutOf);
         if (quantity > 0) {
             storage.remove(storageItemId, quantity);
         }
