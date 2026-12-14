@@ -114,6 +114,35 @@ public class ToxicBlowpipeTest extends _BaseTest {
     }
 
     @Test
+    public void runningOutOfScalesKeepsThePartialDartUse() {
+        W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
+        store.setChargedItems(new ChargedItemBase[]{blowpipe});
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+
+        blowpipe.storage.put(ItemID.SNAKEBOSS_SCALE, 1);
+        blowpipe.storage.put(ItemID.AMETHYST_DART, 10);
+        blowpipe.markExact();
+
+        // Four shots at 20 %: 80 % of a dart owed, none removed yet.
+        for (int i = 0; i < 4; i++) blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(10, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+
+        // Scales run out. Only the scales' partial use may be dropped.
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "Your Toxic blowpipe is out of charges!"));
+        assertEquals(0, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+        assertEquals("0", blowpipe.getTotalChargesString());
+
+        // The fifth shot still completes the owed dart.
+        blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(9, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+
+        // Running out of darts clears the dart use but a Check-level sync is only claimed when everything is empty.
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "Your blowpipe has run out of darts."));
+        assertEquals(0, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+        assertFalse(blowpipe.isEstimate());
+    }
+
+    @Test
     public void chargesAreTheScarcerOfDartsAndScales() {
         W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
         store.setChargedItems(new ChargedItemBase[]{blowpipe});
