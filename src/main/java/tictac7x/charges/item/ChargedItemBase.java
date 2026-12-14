@@ -26,6 +26,16 @@ public abstract class ChargedItemBase {
     public boolean inInventory = false;
     public boolean inEquipment = false;
 
+    // Estimated charges.
+    // Some items use their charges randomly (ammo saved by Ava's device, a chance to not use a
+    // scale). Instead of rolling dice, the expected use is accumulated per key and a whole unit
+    // is consumed once a full one is owed. From then on the charges are an estimate until the
+    // item is synced with the game again (markExact).
+    private final Map<Integer, Integer> owed = new HashMap<>();
+    // false while the charges are an estimate, i.e. expected use has been applied since the last sync with the game.
+    private boolean exact;
+    private boolean estimateAnnounced = false;
+
     public ChargedItemBase(
         String configKey,
         int itemId,
@@ -35,6 +45,66 @@ public abstract class ChargedItemBase {
 
         this.itemId = itemId;
         this.configKey = configKey;
+        String exactConfig = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact);
+        this.exact = exactConfig == null || Boolean.parseBoolean(exactConfig);
+    }
+
+    /**
+     * Accumulate the expected use of one action that has a useChance out of chanceOutOf chance
+     * to use the item (2 out of 3 attacks use a scale, 20 out of 100 shots lose a dart with an
+     * assembler) and return how many whole units are owed now. Marks the charges as an estimate.
+     */
+    protected int owe(int itemId, int useChance, int chanceOutOf) {
+        if (useChance <= 0) return 0;
+
+        int total = owed.getOrDefault(itemId, 0) + useChance;
+        owed.put(itemId, total % chanceOutOf);
+        setExact(false);
+
+        return total / chanceOutOf;
+    }
+
+    /**
+     * Drop the partially owed use of one item, for example when the game says it ran out,
+     * without claiming the charges are exact.
+     */
+    protected void resetOwed(int itemId) {
+        owed.remove(itemId);
+    }
+
+    /**
+     * The charges are known to match the game, for example after a Check message.
+     */
+    public void markExact() {
+        owed.clear();
+        setExact(true);
+    }
+
+    private void setExact(boolean value) {
+        if (exact == value) return;
+
+        exact = value;
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact, String.valueOf(value));
+    }
+
+    public boolean isEstimate() {
+        return !exact;
+    }
+
+    protected String markEstimate(String charges) {
+        return isEstimate() && provider.config.showEstimateMarker() && getTotalCharges() > 0
+            ? "~" + charges
+            : charges;
+    }
+
+    /**
+     * Once per session, when the item is in the inventory or equipment with estimated charges.
+     */
+    public void announceEstimate() {
+        if (estimateAnnounced || !isEstimate() || getTotalCharges() <= 0 || !provider.config.showEstimateReminder()) return;
+
+        estimateAnnounced = true;
+        TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>[Item Charges Improved] " + getItemName() + " charges are an estimate since they were last synced with the game. Check the item to sync them.");
     }
 
     public abstract int getCharges(int itemId);
@@ -42,7 +112,7 @@ public abstract class ChargedItemBase {
     public abstract int getTotalCharges();
 
     public String getChargesString(int itemId) {
-        return TicTac7xChargesImprovedPlugin.getChargesMinified(getCharges(itemId));
+        return markEstimate(TicTac7xChargesImprovedPlugin.getChargesMinified(getCharges(itemId)));
     }
 
     public String getLongChargesString(int itemId) {
@@ -58,7 +128,7 @@ public abstract class ChargedItemBase {
     }
 
     public String getTotalChargesString() {
-        return TicTac7xChargesImprovedPlugin.getChargesMinified(getTotalCharges());
+        return markEstimate(TicTac7xChargesImprovedPlugin.getChargesMinified(getTotalCharges()));
     }
 
     public String getConfigKey() {

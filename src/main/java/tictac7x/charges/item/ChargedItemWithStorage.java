@@ -46,6 +46,17 @@ public class ChargedItemWithStorage extends ChargedItemBase {
         return this.storage.getStorage();
     }
 
+    /**
+     * Remove a storage item by the expected use of one action that has a useChance out of
+     * chanceOutOf chance to use it. See ChargedItemBase#owe.
+     */
+    public void removeExpected(int storageItemId, int useChance, int chanceOutOf) {
+        int quantity = owe(storageItemId, useChance, chanceOutOf);
+        if (quantity > 0) {
+            storage.remove(storageItemId, quantity);
+        }
+    }
+
     public Optional<StorageItem> getStorageItemFromName(String name, int quantity) {
         return storage.getStorageItemFromName(name, quantity);
     }

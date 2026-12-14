@@ -48,14 +48,21 @@ public class _Blowpipe extends ChargedItemWithStorage {
             new OnChatMessage("Darts: (?<type>.+) x (?<amount>.+).").matcherConsumer(m -> {
                 Optional<StorageItem> darts = getStorageItemFromName(m.group("type"), TicTac7xChargesImprovedPlugin.getNumberFromCommaString(m.group("amount")));
                 storage.clearAndPut(darts);
+                markExact();
             }).onItemClick(),
+
+            // Ran out of darts. The game is authoritative here, so sync the estimate to it.
+            new OnChatMessage("Your blowpipe has run out of (scales and )?darts\\.").consumer(() -> {
+                storage.clear();
+                markExact();
+            }),
 
             // Attack
             new OnHitsplatApplied(HitsplatTarget.ENEMY, HitsplatGroup.ALL).isEquipped().hasAnimationId(attackAnimationId).consumer(() -> {
+                // Ava's devices save a percentage of darts.
+                int dartUseChance = 100 - TicTac7xChargesImprovedPlugin.getRangedAmmoRecoveryRate(provider);
                 for (StorageItem item : storage.getStorage().getItems()) {
-                    if (TicTac7xChargesImprovedPlugin.guessIfRangedAmmoRetrievalWasSuccessful(provider)) {
-                        storage.remove(item.itemId, 1);
-                    }
+                    removeExpected(item.itemId, dartUseChance, 100);
                 }
             })
         ));
