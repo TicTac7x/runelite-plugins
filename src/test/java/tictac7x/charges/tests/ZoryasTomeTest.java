@@ -7,7 +7,7 @@ import tictac7x.charges.items.weapons.W_ZoryasTome;
 
 import static org.junit.Assert.*;
 
-public class ZoryasTomeTest extends BaseTest {
+public class ZoryasTomeTest extends _BaseTest {
     @Test
     public void ZoryasTome() {
         W_ZoryasTome tome = new W_ZoryasTome(provider);

@@ -8,7 +8,7 @@ import tictac7x.charges.items.utils.*;
 
 import static org.junit.Assert.*;
 
-public class SeedBoxTest extends BaseTest {
+public class SeedBoxTest extends _BaseTest {
     @Test
     public void SeedBox() {
         U_SeedBox seedBox = new U_SeedBox(provider);

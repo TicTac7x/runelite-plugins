@@ -1,18 +1,14 @@
 package tictac7x.charges.tests;
 
 import net.runelite.api.*;
-import net.runelite.api.events.*;
 import net.runelite.api.gameval.ItemID;
 import org.junit.*;
 import tictac7x.charges.events.*;
-import tictac7x.charges.item.storage.*;
 import tictac7x.charges.items.utils.*;
-
-import java.util.*;
 
 import static org.junit.Assert.*;
 
-public class GemSackTest extends BaseTest {
+public class GemSackTest extends _BaseTest {
     @Test
     public void GemSack() {
         U_GemSack gemSack = new U_GemSack(provider);

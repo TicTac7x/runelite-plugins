@@ -177,7 +177,10 @@ public class Store {
             updateChargedItemsPrimaryId(event.getContainerId() == InventoryID.BANK);
         }
 
-        getInventoryAndEquipmentChargedItems().forEach(chargedItem -> listenerOnItemContainerChanged.trigger(event, chargedItem));
+        getInventoryAndEquipmentChargedItems().forEach(chargedItem -> {
+            chargedItem.announceEstimate();
+            listenerOnItemContainerChanged.trigger(event, chargedItem);
+        });
     }
 
     private void updateChargedItemsPrimaryId(boolean checkBank) {
@@ -267,7 +270,7 @@ public class Store {
             // RuneLite specific action.
             event.actionName.equals("RUNELITE") ||
             // Use
-            event.option.equals("Use") && !event.target.contains(" -> ")
+            event.option.equals("Use") && !event.target.contains(" -> ") && event.actionId != 57
         ) return;
 
         checkBankWithdraw(event);
@@ -738,11 +741,7 @@ public class Store {
         configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.date, date);
 
         if (provider.config.showDailyReset()) {
-            provider.chatMessageManager.queue(QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage("<colHIGHLIGHT>Daily item charges have been reset.")
-                .build()
-            );
+            TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>Daily item charges have been reset.");
         }
 
         Arrays.stream(chargedItems).forEach(chargedItem -> {
@@ -797,11 +796,7 @@ public class Store {
 
             // Send message about plugin updates for once.
             if (provider.config.showUpdatesMessage()) {
-                provider.chatMessageManager.queue(QueuedMessage.builder()
-                    .type(ChatMessageType.CONSOLE)
-                    .runeLiteFormattedMessage(TicTac7xChargesImprovedPlugin.pluginMessage)
-                    .build()
-                );
+                TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, TicTac7xChargesImprovedPlugin.pluginMessage);
             }
         }
     }
@@ -816,12 +811,9 @@ public class Store {
 
     public void onConfigChanged(ConfigChanged event) {
         if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group) && event.getKey().equals(TicTac7xChargesImprovedConfig.debug_ids)) {
-            provider.chatMessageManager.queue(QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage(provider.config.showDebugIds()
-                    ? "<colHIGHLIGHT>[Item Charges Improved] Debug information is now enabled."
-                    : "<colHIGHLIGHT>[Item Charges Improved] Debug information is now disabled."
-                ).build()
+            TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, provider.config.showDebugIds()
+                ? "<colHIGHLIGHT>[Item Charges Improved] Debug information is now enabled."
+                : "<colHIGHLIGHT>[Item Charges Improved] Debug information is now disabled."
             );
         }
     }
@@ -829,6 +821,16 @@ public class Store {
     public boolean hasChatMessage(String message) {
         for (String lastChatMessage : lastChatMessages) {
             if (lastChatMessage.equals(message)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean inventoryContainsItem(List<Integer> itemIds) {
+        for (int itemId : itemIds) {
+            if (inventoryContainsItem(itemId)) {
                 return true;
             }
         }

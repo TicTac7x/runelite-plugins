@@ -7,7 +7,7 @@ import tictac7x.charges.items.weapons.W_Obligator;
 
 import static org.junit.Assert.*;
 
-public class ObligatorTest extends BaseTest {
+public class ObligatorTest extends _BaseTest {
     @Test
     public void Obligator() {
         W_Obligator obligator = new W_Obligator(provider);

@@ -7,14 +7,13 @@ import net.runelite.api.gameval.ItemID;
 import org.junit.*;
 import tictac7x.charges.events.*;
 import tictac7x.charges.item.storage.*;
-import tictac7x.charges.items.jewelry.*;
 import tictac7x.charges.items.utils.*;
 
 import java.util.*;
 
 import static org.junit.Assert.*;
 
-public class FurPouchTest extends BaseTest {
+public class FurPouchTest extends _BaseTest {
     @Test
     public void FurPouch() {
         U_FurPouch furPouch = new U_FurPouch(provider);

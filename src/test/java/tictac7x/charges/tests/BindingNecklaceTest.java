@@ -2,18 +2,16 @@ package tictac7x.charges.tests;
 
 import net.runelite.api.*;
 import net.runelite.api.events.*;
-import net.runelite.api.gameval.*;
 import net.runelite.api.gameval.InventoryID;
 import org.junit.*;
 import tictac7x.charges.events.*;
-import tictac7x.charges.items.capes.*;
 import tictac7x.charges.items.jewelry.*;
 
 import java.util.*;
 
 import static org.junit.Assert.*;
 
-public class BindingNecklaceTest extends BaseTest {
+public class BindingNecklaceTest extends _BaseTest {
     @Test
     public void BindingNecklace() {
         J_BindingNecklace bindingNecklace = new J_BindingNecklace(provider);

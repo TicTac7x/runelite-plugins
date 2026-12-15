@@ -31,35 +31,41 @@ public class U_HerbSack extends ChargedItemWithStorage {
         };
 
         storage = storage.setMaximumIndividualQuantity(maxIndividualQuantity).storableItems(
-            new StorableItem(ItemID.UNIDENTIFIED_GUAM).checkName("Guam leaf"),
-            new StorableItem(ItemID.UNIDENTIFIED_MARENTILL).checkName("Marrentill"),
-            new StorableItem(ItemID.UNIDENTIFIED_TARROMIN).checkName("Tarromin"),
-            new StorableItem(ItemID.UNIDENTIFIED_HARRALANDER).checkName("Harralander"),
-            new StorableItem(ItemID.UNIDENTIFIED_RANARR).checkName("Ranarr weed"),
-            new StorableItem(ItemID.UNIDENTIFIED_TOADFLAX).checkName("Toadflax"),
-            new StorableItem(ItemID.UNIDENTIFIED_IRIT).checkName("Irit leaf"),
-            new StorableItem(ItemID.UNIDENTIFIED_AVANTOE).checkName("Avantoe"),
-            new StorableItem(ItemID.UNIDENTIFIED_KWUARM).checkName("Kwuarm"),
-            new StorableItem(ItemID.UNIDENTIFIED_SNAPDRAGON).checkName("Snapdragon"),
-            new StorableItem(ItemID.UNIDENTIFIED_HUASCA).checkName("Huasca"),
-            new StorableItem(ItemID.UNIDENTIFIED_CADANTINE).checkName("Cadantine"),
-            new StorableItem(ItemID.UNIDENTIFIED_LANTADYME).checkName("Lantadyme"),
-            new StorableItem(ItemID.UNIDENTIFIED_DWARF_WEED).checkName("Dwarf weed"),
-            new StorableItem(ItemID.UNIDENTIFIED_TORSTOL).checkName("Torstol")
+            new StorableItem(ItemID.UNIDENTIFIED_GUAM),
+            new StorableItem(ItemID.UNIDENTIFIED_MARENTILL),
+            new StorableItem(ItemID.UNIDENTIFIED_TARROMIN),
+            new StorableItem(ItemID.UNIDENTIFIED_HARRALANDER),
+            new StorableItem(ItemID.UNIDENTIFIED_RANARR),
+            new StorableItem(ItemID.UNIDENTIFIED_TOADFLAX),
+            new StorableItem(ItemID.UNIDENTIFIED_IRIT),
+            new StorableItem(ItemID.UNIDENTIFIED_AVANTOE),
+            new StorableItem(ItemID.UNIDENTIFIED_KWUARM),
+            new StorableItem(ItemID.UNIDENTIFIED_SNAPDRAGON),
+            new StorableItem(ItemID.UNIDENTIFIED_HUASCA),
+            new StorableItem(ItemID.UNIDENTIFIED_CADANTINE),
+            new StorableItem(ItemID.UNIDENTIFIED_LANTADYME),
+            new StorableItem(ItemID.UNIDENTIFIED_DWARF_WEED),
+            new StorableItem(ItemID.UNIDENTIFIED_TORSTOL)
         );
 
         this.triggers.addAll(List.of(
             // Check or empty.
             new OnChatMessage("The herb sack is empty.").emptyStorage(),
 
-            // Pickup.
-            new OnChatMessage("You put the Grimy (?<herb>.+) herb into your herb sack.").matcherConsumer(m -> {
+            // Pickup
+            new OnChatMessage("You put the (?<herb>.+) herb into your herb sack.").matcherConsumer(m -> {
                 storage.add(getStorageItemFromName(m.group("herb"), 1));
             }),
 
+            // Use herb on container
+            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseChargedItemOnStorageItem(storage.getStorableItems()),
+
+            // Use container on herb
+            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseStorageItemOnChargedItem(storage.getStorableItems()),
+
             // Check.
             new OnChatMessage("You look in your herb sack and see:").emptyStorage(),
-            new OnChatMessage("(?<quantity>.+) x Grimy (?<herb>.+)").matcherConsumer(m -> {
+            new OnChatMessage("(?<quantity>.+) x (?<herb>.+)").matcherConsumer(m -> {
                 storage.put(getStorageItemFromName(m.group("herb"), Integer.parseInt(m.group("quantity"))));
             }),
 

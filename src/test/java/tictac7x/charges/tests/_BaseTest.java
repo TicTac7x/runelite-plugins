@@ -29,7 +29,7 @@ import java.util.List;
 import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
-public abstract class BaseTest {
+public abstract class _BaseTest {
     @Mock
     Client client;
 
@@ -111,12 +111,18 @@ public abstract class BaseTest {
                 case ItemID.RANARR_SEED:
                     name = "Ranarr seed";
                     break;
+                case ItemID.SLAYER_HERB_SACK:
+                    name = "Herb sack";
+                    break;
+                case ItemID.UNIDENTIFIED_RANARR:
+                    name = "Grimy ranarr weed";
+                    break;
                 default:
                     name = "unsupported";
                     break;
             }
 
-            when(composition.getName()).thenReturn(name);
+            lenient().when(composition.getName()).thenReturn(name);
             return composition;
         });
     }

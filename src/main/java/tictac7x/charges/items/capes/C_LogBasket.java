@@ -26,30 +26,30 @@ public class C_LogBasket extends ChargedItemWithStorage {
     private Optional<Integer> lastLogUsedFromBasketForBeehive = Optional.empty();
 
     private List<StorableLog> storableLogs = List.of(
-        new StorableLog(ItemID.LOGS, "Logs", true).displayName("Regular logs").checkName("some logs", "x Logs"),
-        new StorableLog(ItemID.ACHEY_TREE_LOGS, "Achey tree logs", true).checkName("Achey tree logs"),
-        new StorableLog(ItemID.OAK_LOGS, "Oak logs", true).checkName("Oak logs"),
-        new StorableLog(ItemID.WILLOW_LOGS, "Willow logs", true).checkName("Willow logs"),
-        new StorableLog(ItemID.TEAK_LOGS, "Teak logs", true).checkName("Teak logs"),
-        new StorableLog(ItemID.JATOBA_LOGS, "Jatoba logs", true).checkName("Jatoba logs"),
-        new StorableLog(ItemID.JUNIPER_LOGS, "Juniper logs", true).checkName("Juniper logs"),
-        new StorableLog(ItemID.MAPLE_LOGS, "Maple logs", true).checkName("Maple logs"),
-        new StorableLog(ItemID.HOLLOW_BARK, "Bark", true).checkName("Bark"),
-        new StorableLog(ItemID.MAHOGANY_LOGS, "Mahogany logs", true).checkName("Mahogany logs"),
-        new StorableLog(ItemID.ARCTIC_PINE_LOG, "Arctic pine logs", true).checkName("Arctic pine logs"),
-        new StorableLog(ItemID.YEW_LOGS, "Yew logs", true).checkName("Yew logs"),
-        new StorableLog(ItemID.BLISTERWOOD_LOGS, "Blisterwood logs", true).checkName("Blisterwood logs"),
-        new StorableLog(ItemID.CAMPHOR_LOGS, "Camphor logs", true).checkName("Camphor logs"),
-        new StorableLog(ItemID.MAGIC_LOGS, "Magic logs", true).checkName("Magic logs"),
-        new StorableLog(ItemID.IRONWOOD_LOGS, "Ironwood logs", true).checkName("Ironwood logs"),
-        new StorableLog(ItemID.REDWOOD_LOGS, "Redwood logs", true).checkName("Redwood logs"),
-        new StorableLog(ItemID.ROSEWOOD_LOGS, "Rosewood logs", true).checkName("Rosewood logs")
+        new StorableLog(ItemID.LOGS, "Logs", 1, 1, 1).displayName("Regular logs").checkName("some logs", "x Logs"),
+        new StorableLog(ItemID.ACHEY_TREE_LOGS, "Achey tree logs", 2, 2, 2).checkName("Achey tree logs"),
+        new StorableLog(ItemID.OAK_LOGS, "Oak logs", 3, 3, 3).checkName("Oak logs"),
+        new StorableLog(ItemID.WILLOW_LOGS, "Willow logs", 4, 4, 4).checkName("Willow logs"),
+        new StorableLog(ItemID.TEAK_LOGS, "Teak logs", 5, 5, 5).checkName("Teak logs"),
+        new StorableLog(ItemID.JATOBA_LOGS, "Jatoba logs", 18, 12, 15).checkName("Jatoba logs"),
+        new StorableLog(ItemID.JUNIPER_LOGS, "Juniper logs", 6, -1, 14).checkName("Juniper logs"),
+        new StorableLog(ItemID.MAPLE_LOGS, "Maple logs", 7, 6, 6).checkName("Maple logs"),
+        new StorableLog(ItemID.HOLLOW_BARK, "Bark", 8, 7, 7).checkName("Bark"),
+        new StorableLog(ItemID.MAHOGANY_LOGS, "Mahogany logs", 9, 8, 8).checkName("Mahogany logs"),
+        new StorableLog(ItemID.ARCTIC_PINE_LOG, "Arctic pine logs", 10, -1, 12).checkName("Arctic pine logs"),
+        new StorableLog(ItemID.YEW_LOGS, "Yew logs", 11, 9, 9).checkName("Yew logs"),
+        new StorableLog(ItemID.BLISTERWOOD_LOGS, "Blisterwood logs", 12, 11, 13).checkName("Blisterwood logs"),
+        new StorableLog(ItemID.CAMPHOR_LOGS, "Camphor logs", 15, 13, 16).checkName("Camphor logs"),
+        new StorableLog(ItemID.MAGIC_LOGS, "Magic logs", 13, 10, 10).checkName("Magic logs"),
+        new StorableLog(ItemID.IRONWOOD_LOGS, "Ironwood logs", 16, 14, 17).checkName("Ironwood logs"),
+        new StorableLog(ItemID.REDWOOD_LOGS, "Redwood logs", 14, -1, 11).checkName("Redwood logs"),
+        new StorableLog(ItemID.ROSEWOOD_LOGS, "Rosewood logs", 17, 15, 18).checkName("Rosewood logs")
     );
 
-    public C_LogBasket(String configKey, int itemId, int openItemId, Storage storage, Provider provider) {
-        super(configKey, itemId, provider);
+    public C_LogBasket(String configKey, int closedItemId, int openItemId, Storage storage, Provider provider) {
+        super(configKey, closedItemId, provider);
         this.storage = storage;
-        setup(itemId, openItemId);
+        setup(closedItemId, openItemId);
     }
 
     public C_LogBasket(Provider provider) {
@@ -71,6 +71,7 @@ public class C_LogBasket extends ChargedItemWithStorage {
             // Check while empty or empty to inventory or bank.
             new OnChatMessage("(Your basket is empty.|The basket is empty.|You empty your basket.|You empty your basket into the bank.)").onItemClick().consumer(() -> {
                 emptyStorage();
+                markExact();
             }),
 
             // Check.
@@ -85,13 +86,13 @@ public class C_LogBasket extends ChargedItemWithStorage {
                 }
 
                 infernalQuantityTracker = getTotalCharges();
+                markExact();
             }).onItemClick(),
 
             // Miscellania support.
             new OnChatMessage("You get some maple logs and give them to Lumberjack Leif.").requiredItem(openItemId).addToStorage(ItemID.MAPLE_LOGS, 0),
             new OnChatMessage("You get some teak logs and give them to Carpenter Kjallak.").requiredItem(openItemId).addToStorage(ItemID.TEAK_LOGS, 0),
             new OnChatMessage("You get some mahogany logs and give them to Carpenter Kjallak.").requiredItem(openItemId).addToStorage(ItemID.MAHOGANY_LOGS, 0),
-
 
             // Achey tree.
             new OnChatMessage("You get some logs.").onMenuTarget("Achey Tree").consumer(() -> {
@@ -143,7 +144,7 @@ public class C_LogBasket extends ChargedItemWithStorage {
             }),
 
             // Beehives.
-            new OnXpDrop(Skill.WOODCUTTING).onMenuOption("Use").onMenuTarget(storableLogs.stream().map(storableLog -> storableLog.itemName).collect(Collectors.toList())).consumer(this::buildBeehive),
+            new OnXpDrop(Skill.WOODCUTTING).requiredItem(openItemId).onMenuOption("Use").onMenuTarget(storableLogs.stream().map(storableLog -> storableLog.itemName).collect(Collectors.toList())).consumer(this::buildBeehive),
             new OnChatMessage("Well done, you've completed a beehive. The bees can now be safely rehomed.").consumer(() -> {
                 if (lastLogUsedFromBasketForBeehive.isPresent()) {
                     storage.add(lastLogUsedFromBasketForBeehive.get(), 1);
@@ -166,7 +167,14 @@ public class C_LogBasket extends ChargedItemWithStorage {
             }).requiredItem(openItemId),
 
             // Containers emptied
-            new OnChatMessageContainersEmptied()
+            new OnChatMessageContainersEmptied(),
+
+            // Pitfall
+            new OnScriptPreFired(6678).onMenuOption("Trap").onMenuTarget("Pit").requiredItem(openItemId).consumer(this::buildTrapfall),
+
+            // Deadfall
+            new OnChatMessage("You begin setting up a trap.").onMenuOption("Set-trap").onMenuTarget("Boulder").requiredItem(openItemId).consumer(this::buildDeadfall),
+            new OnChatMessage("You need some logs and a knife to set a deadfall trap").requiredItem(openItemId, ItemID.KNIFE).emptyStorage()
         ));
     }
 
@@ -188,12 +196,54 @@ public class C_LogBasket extends ChargedItemWithStorage {
         return false;
     }
 
-    private void buildBeehive() {
-        for (int logsId : storableLogs.stream().filter(storableLog -> storableLog.beehiveBuildable).map(storableLog -> storableLog.itemId).collect(Collectors.toList())) {
-            if (provider.store.inventoryContainsItem(logsId)) {
-                lastLogUsedFromBasketForBeehive = Optional.empty();
+    private void buildTrapfall() {
+        List<Integer> logsIds = storableLogs.stream()
+            .filter(log -> log.trapfallPriority > 0)
+            .sorted(Comparator.comparingInt(log -> log.trapfallPriority))
+            .map(storableLog -> storableLog.itemId)
+            .collect(Collectors.toList());
+
+        if (provider.store.inventoryContainsItem(logsIds)) return;
+
+        for (int logsId : logsIds) {
+            if (storage.hasItem(logsId)) {
+                storage.remove(logsId, 1);
                 return;
-            } else if (storage.hasItem(logsId)) {
+            }
+        }
+    }
+
+    private void buildDeadfall() {
+        List<Integer> logsIds = storableLogs.stream()
+            .filter(log -> log.deadfallPriority > 0)
+            .sorted(Comparator.comparingInt(log -> log.deadfallPriority))
+            .map(storableLog -> storableLog.itemId)
+            .collect(Collectors.toList());
+
+        if (provider.store.inventoryContainsItem(logsIds)) return;
+
+        for (int logsId : logsIds) {
+            if (storage.hasItem(logsId)) {
+                removeExpected(logsId, 25, 100);
+                return;
+            }
+        }
+    }
+
+    private void buildBeehive() {
+        List<Integer> logsIds = storableLogs.stream()
+            .filter(log -> log.beehivePriority > 0)
+            .sorted(Comparator.comparingInt(log -> log.beehivePriority))
+            .map(storableLog -> storableLog.itemId)
+            .collect(Collectors.toList());
+
+        if (provider.store.inventoryContainsItem(logsIds)) {
+            lastLogUsedFromBasketForBeehive = Optional.empty();
+            return;
+        }
+
+        for (int logsId : logsIds) {
+            if (storage.hasItem(logsId)) {
                 storage.remove(logsId, 1);
                 lastLogUsedFromBasketForBeehive = Optional.of(logsId);
                 return;
@@ -218,12 +268,16 @@ public class C_LogBasket extends ChargedItemWithStorage {
 
 class StorableLog extends StorableItem {
     public String itemName;
-    public boolean beehiveBuildable;
+    public final int beehivePriority;
+    public final int trapfallPriority;
+    public final int deadfallPriority;
 
-    StorableLog(int itemId, String itemName, boolean beehiveBuildable) {
+    StorableLog(int itemId, String itemName, int beehivePriority, int trapfallPriority, int deadfallPriority) {
         super(itemId);
         this.itemName = itemName;
-        this.beehiveBuildable = beehiveBuildable;
+        this.beehivePriority = beehivePriority;
+        this.trapfallPriority = trapfallPriority;
+        this.deadfallPriority = deadfallPriority;
     }
 
     @Override
