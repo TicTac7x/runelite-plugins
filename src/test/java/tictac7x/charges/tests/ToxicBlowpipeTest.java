@@ -4,6 +4,7 @@ import net.runelite.api.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import org.junit.*;
+import tictac7x.charges.*;
 import tictac7x.charges.events.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.storage.*;
@@ -140,6 +141,76 @@ public class ToxicBlowpipeTest extends _BaseTest {
         store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "Your blowpipe has run out of darts."));
         assertEquals(0, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
         assertFalse(blowpipe.isEstimate());
+    }
+
+    @Test
+    public void partialUseSurvivesAClientRestart() {
+        W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
+        store.setChargedItems(new ChargedItemBase[]{blowpipe});
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+
+        blowpipe.storage.put(ItemID.SNAKEBOSS_SCALE, 30);
+        blowpipe.storage.put(ItemID.AMETHYST_DART, 20);
+        blowpipe.markExact();
+        assertNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
+
+        // Four shots at 20 % and one attack's worth of scales: 80 % of a dart and 2/3 of a scale owed.
+        for (int i = 0; i < 4; i++) blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(20, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
+        assertEquals(30, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+        assertNotNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
+
+        // Restart: a fresh instance continues from the saved state instead of starting at zero.
+        // (The storage itself loads on the client thread, which the tests call directly.)
+        W_ToxicBlowpipe restarted = new W_ToxicBlowpipe(provider);
+        restarted.storage.loadStorage();
+        store.setChargedItems(new ChargedItemBase[]{restarted});
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+        assertTrue(restarted.isEstimate());
+        assertEquals(20, restarted.getStorage().count(ItemID.AMETHYST_DART));
+
+        restarted.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(19, restarted.getStorage().count(ItemID.AMETHYST_DART));
+        restarted.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        assertEquals(29, restarted.getStorage().count(ItemID.SNAKEBOSS_SCALE));
+
+        // Running out of scales drops only the scales' share from the saved state.
+        store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "Your Toxic blowpipe is out of charges!"));
+        restarted.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        W_ToxicBlowpipe afterRunOut = new W_ToxicBlowpipe(provider);
+        afterRunOut.storage.loadStorage();
+        assertTrue(afterRunOut.isEstimate());
+        for (int i = 0; i < 4; i++) afterRunOut.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(19, afterRunOut.getStorage().count(ItemID.AMETHYST_DART));
+        afterRunOut.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(18, afterRunOut.getStorage().count(ItemID.AMETHYST_DART));
+
+        // A sync clears the saved state, and a fresh instance starts clean.
+        afterRunOut.markExact();
+        assertNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
+        W_ToxicBlowpipe synced = new W_ToxicBlowpipe(provider);
+        synced.storage.loadStorage();
+        assertFalse(synced.isEstimate());
+        for (int i = 0; i < 4; i++) synced.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(18, synced.getStorage().count(ItemID.AMETHYST_DART));
+    }
+
+    @Test
+    public void staleOwedIsIgnoredWhenChargesAreExact() {
+        // Charges marked exact but a leftover owed entry in the config: the entry must not be used.
+        configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._exact, "true");
+        configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed, "{\"" + ItemID.AMETHYST_DART + "\":80}");
+
+        W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
+        store.setChargedItems(new ChargedItemBase[]{blowpipe});
+        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
+        blowpipe.storage.put(ItemID.SNAKEBOSS_SCALE, 30);
+        blowpipe.storage.put(ItemID.AMETHYST_DART, 20);
+
+        assertFalse(blowpipe.isEstimate());
+        blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
+        assertEquals(20, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
     }
 
     @Test

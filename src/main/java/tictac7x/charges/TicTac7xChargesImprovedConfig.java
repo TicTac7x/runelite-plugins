@@ -43,6 +43,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String _storage = "_storage";
     String _display = "_display";
     String _exact = "_exact";
+    String _owed = "_owed";
 
     // Armor sets
     String crystal_body = "crystal_body";
