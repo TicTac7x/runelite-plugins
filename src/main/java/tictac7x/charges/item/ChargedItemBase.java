@@ -1,5 +1,6 @@
 package tictac7x.charges.item;
 
+import com.google.gson.*;
 import net.runelite.client.ui.*;
 import net.runelite.client.util.*;
 import tictac7x.charges.*;
@@ -30,7 +31,8 @@ public abstract class ChargedItemBase {
     // Some items use their charges randomly (ammo saved by Ava's device, a chance to not use a
     // scale). Instead of rolling dice, the expected use is accumulated per key and a whole unit
     // is consumed once a full one is owed. From then on the charges are an estimate until the
-    // item is synced with the game again (markExact).
+    // item is synced with the game again (markExact). Persisted so a client restart does not
+    // drop the partial use.
     private final Map<Integer, Integer> owed = new HashMap<>();
     // false while the charges are an estimate, i.e. expected use has been applied since the last sync with the game.
     private boolean exact;
@@ -47,6 +49,7 @@ public abstract class ChargedItemBase {
         this.configKey = configKey;
         Optional<String> exactConfig = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact));
         this.exact = exactConfig.isEmpty() || Boolean.parseBoolean(exactConfig.get());
+        loadOwed();
     }
 
     /**
@@ -59,6 +62,7 @@ public abstract class ChargedItemBase {
 
         int total = owed.getOrDefault(itemId, 0) + useChance;
         owed.put(itemId, total % chanceOutOf);
+        saveOwed();
         setExact(false);
 
         return total / chanceOutOf;
@@ -73,15 +77,55 @@ public abstract class ChargedItemBase {
      * without claiming the charges are exact.
      */
     protected void resetOwed(int itemId) {
-        owed.remove(itemId);
+        if (owed.remove(itemId) != null) {
+            saveOwed();
+        }
     }
 
     /**
      * The charges are known to match the game, for example after a Check message.
      */
     public void markExact() {
-        owed.clear();
+        if (!owed.isEmpty()) {
+            owed.clear();
+            saveOwed();
+        }
         setExact(true);
+    }
+
+    private void loadOwed() {
+        owed.clear();
+        // Nothing can be owed while the charges are exact.
+        if (exact) return;
+
+        try {
+            String json = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._owed);
+            if (json == null) return;
+
+            for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(json).getAsJsonObject().entrySet()) {
+                int value = entry.getValue().getAsInt();
+                if (value > 0) {
+                    owed.put(Integer.parseInt(entry.getKey()), value);
+                }
+            }
+        } catch (Exception ignored) {
+            owed.clear();
+        }
+    }
+
+    private void saveOwed() {
+        String key = configKey + TicTac7xChargesImprovedConfig._owed;
+
+        if (owed.isEmpty()) {
+            provider.configManager.unsetConfiguration(TicTac7xChargesImprovedConfig.group, key);
+            return;
+        }
+
+        JsonObject json = new JsonObject();
+        for (Map.Entry<Integer, Integer> entry : owed.entrySet()) {
+            json.addProperty(String.valueOf(entry.getKey()), entry.getValue());
+        }
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, key, provider.gson.toJson(json));
     }
 
     private void setExact(boolean value) {

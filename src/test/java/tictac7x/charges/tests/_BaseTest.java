@@ -89,6 +89,26 @@ public abstract class _BaseTest {
             anyString(),
             anyInt()
         );
+        lenient().doAnswer(invocation -> {
+            String key = invocation.getArgument(1);
+            String value = invocation.getArgument(2);
+
+            settings.put(key, value);
+            return null;
+        }).when(configManager).setConfiguration(
+            eq(TicTac7xChargesImprovedConfig.group),
+            anyString(),
+            anyString()
+        );
+        lenient().doAnswer(invocation -> {
+            String key = invocation.getArgument(1);
+
+            settings.remove(key);
+            return null;
+        }).when(configManager).unsetConfiguration(
+            eq(TicTac7xChargesImprovedConfig.group),
+            anyString()
+        );
         lenient().when(configManager.getConfiguration(eq(TicTac7xChargesImprovedConfig.group), anyString()))
         .thenAnswer(invocation -> {
             String key = invocation.getArgument(1);
