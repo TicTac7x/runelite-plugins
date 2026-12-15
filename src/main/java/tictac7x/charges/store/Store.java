@@ -270,7 +270,7 @@ public class Store {
             // RuneLite specific action.
             event.actionName.equals("RUNELITE") ||
             // Use
-            event.option.equals("Use") && !event.target.contains(" -> ")
+            event.option.equals("Use") && !event.target.contains(" -> ") && event.actionId != 57
         ) return;
 
         checkBankWithdraw(event);
@@ -821,6 +821,16 @@ public class Store {
     public boolean hasChatMessage(String message) {
         for (String lastChatMessage : lastChatMessages) {
             if (lastChatMessage.equals(message)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean inventoryContainsItem(List<Integer> itemIds) {
+        for (int itemId : itemIds) {
+            if (inventoryContainsItem(itemId)) {
                 return true;
             }
         }

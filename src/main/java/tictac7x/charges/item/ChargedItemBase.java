@@ -45,8 +45,8 @@ public abstract class ChargedItemBase {
 
         this.itemId = itemId;
         this.configKey = configKey;
-        String exactConfig = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact);
-        this.exact = exactConfig == null || Boolean.parseBoolean(exactConfig);
+        Optional<String> exactConfig = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact));
+        this.exact = exactConfig.isEmpty() || Boolean.parseBoolean(exactConfig.get());
     }
 
     /**
@@ -62,6 +62,10 @@ public abstract class ChargedItemBase {
         setExact(false);
 
         return total / chanceOutOf;
+    }
+
+    public boolean owes(int itemId) {
+        return owed.containsKey(itemId);
     }
 
     /**

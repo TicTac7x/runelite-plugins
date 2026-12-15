@@ -41,12 +41,14 @@ public abstract class ListenerBase {
         // Empty storage.
         if (trigger.emptyStorage.isPresent() && (chargedItem instanceof ChargedItemWithStorage)) {
             ((ChargedItemWithStorage) chargedItem).storage.clear();
+            chargedItem.markExact();
             triggerUsed = true;
         }
 
         // Empty storage to bank.
         if (trigger.emptyStorageToBank.isPresent() && (chargedItem instanceof ChargedItemWithStorage)) {
             ((ChargedItemWithStorage) chargedItem).storage.emptyToBank();
+            chargedItem.markExact();
             triggerUsed = true;
         }
 

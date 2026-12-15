@@ -34,6 +34,8 @@ public class ChargedItemWithStorage extends ChargedItemBase {
             if (storageItem.isPresent() && storageItem.get().getQuantity() > 0) {
                 // Name
                 tooltip += (storableItem.displayName.isPresent() ? storableItem.displayName.get() : provider.itemManager.getItemComposition(storageItem.get().itemId).getName()) + ": ";
+                // Not exact
+                tooltip += owes(storageItem.get().itemId) ? ColorUtil.wrapWithColorTag("~", JagexColors.MENU_TARGET) : "";
                 // Quantity
                 tooltip += ColorUtil.wrapWithColorTag(String.valueOf(storageItem.get().getQuantity()), JagexColors.MENU_TARGET) + "</br>";
             }
