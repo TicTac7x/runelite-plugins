@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 public class ChargedItemOverlayTest {
     @Test
     public void shouldHideGroupStorageOverlayWhenEnabled() {
-        int parentId = InterfaceID.Bank.GIM_STORAGE;
+        int parentId = InterfaceID.Bankmain.GIM_STORAGE;
 
         assertTrue(ChargedItemOverlay.shouldHideGroupStorageOverlay(parentId, true));
     }
@@ -22,7 +22,7 @@ public class ChargedItemOverlayTest {
 
     @Test
     public void shouldNotHideOverlaysOutsideGroupStorage() {
-        int parentId = InterfaceID.Bank.MAIN;
+        int parentId = InterfaceID.Bankmain.ITEMS_CONTAINER;
 
         assertFalse(ChargedItemOverlay.shouldHideGroupStorageOverlay(parentId, true));
     }
