@@ -15,7 +15,7 @@ public class ChargedItemOverlayTest {
 
     @Test
     public void shouldShowGroupStorageOverlayWhenDisabled() {
-        int parentId = WidgetID.GROUP_STORAGE_GROUP_ID << 16;
+        int parentId = InterfaceID.Bankmain.GIM_STORAGE;
 
         assertFalse(ChargedItemOverlay.shouldHideGroupStorageOverlay(parentId, false));
     }
