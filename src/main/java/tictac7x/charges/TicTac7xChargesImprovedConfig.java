@@ -375,6 +375,14 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             section = general
         ) default Color getColorActivated() { return Color.green; }
 
+        @ConfigItem(
+            keyName = "hide_group_storage_overlays",
+            name = "Hide overlays in Group Ironman storage",
+            description = "Hide item charges overlays in Group Ironman shared storage",
+            section = general,
+            position = 18
+        ) default boolean hideGroupStorageOverlays() { return true; }
+
 
     @ConfigSection(
         name = "Potions",
