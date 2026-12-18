@@ -47,7 +47,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem) {
         if (!provider.config.showOverlays()) return;
 
-        if (!shouldShowGroupStorageOverlay(widgetItem.getWidget().getParentId(), provider.config.showGroupStorageOverlays())) return;
+        if (!shouldShowGroupStorageOverlay(widgetItem.getWidget().getParentId(), provider.config)) return;
 
         Optional<ChargedItemBase> chargedItem = Optional.empty();
         Optional<TriggerItem> triggerItem = Optional.empty();
@@ -143,8 +143,8 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         }
     }
 
-    static boolean shouldShowGroupStorageOverlay(int parentId, boolean showGroupStorageOverlays) {
-        return showGroupStorageOverlays || parentId != InterfaceID.Bankmain.GIM_STORAGE;
+    static boolean shouldShowGroupStorageOverlay(int parentId, TicTac7xChargesImprovedConfig config) {
+        return config.showGroupStorageOverlays() || parentId != InterfaceID.Bankmain.GIM_STORAGE;
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
