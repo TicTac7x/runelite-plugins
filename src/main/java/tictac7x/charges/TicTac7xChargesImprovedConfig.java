@@ -268,12 +268,12 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean showOverlaysOnlyInBank() { return false; }
 
         @ConfigItem(
-            keyName = "hide_group_storage_overlays",
-            name = "Hide overlays in Group Ironman storage",
-            description = "Hide item charges overlays in Group Ironman shared storage",
+            keyName = "show_group_storage_overlays",
+            name = "Show overlays in Group Ironman storage",
+            description = "Show item charges overlays in Group Ironman shared storage",
             section = general,
             position = 5
-        ) default boolean hideGroupStorageOverlays() { return true; }
+        ) default boolean showGroupStorageOverlays() { return true; }
 
         @ConfigItem(
             keyName = "item_overlay_location",
