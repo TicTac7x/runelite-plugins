@@ -268,6 +268,14 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean showOverlaysOnlyInBank() { return false; }
 
         @ConfigItem(
+            keyName = "hide_group_storage_overlays",
+            name = "Hide overlays in Group Ironman storage",
+            description = "Hide item charges overlays in Group Ironman shared storage",
+            section = general,
+            position = 5
+        ) default boolean hideGroupStorageOverlays() { return true; }
+
+        @ConfigItem(
             keyName = "item_overlay_location",
             name = "Item overlay location",
             description = "Location of the charges for item overlays",
@@ -344,7 +352,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_default",
             name = "Default",
             description = "Color of default charges",
-            position = 14,
+            position = 15,
             section = general
         ) default Color getColorDefault() { return Color.white; }
 
@@ -353,7 +361,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_unknown",
             name = "Unknown",
             description = "Color of unknown charges",
-            position = 15,
+            position = 16,
             section = general
         ) default Color getColorUnknown() { return Color.gray; }
 
@@ -362,7 +370,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_empty",
             name = "Empty",
             description = "Color of empty charges",
-            position = 16,
+            position = 17,
             section = general
         ) default Color getColorEmpty() { return Color.red; }
 
@@ -371,17 +379,9 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             keyName = "colors_activated",
             name = "Activated",
             description = "Color of activated charges",
-            position = 17,
+            position = 18,
             section = general
         ) default Color getColorActivated() { return Color.green; }
-
-        @ConfigItem(
-            keyName = "hide_group_storage_overlays",
-            name = "Hide overlays in Group Ironman storage",
-            description = "Hide item charges overlays in Group Ironman shared storage",
-            section = general,
-            position = 18
-        ) default boolean hideGroupStorageOverlays() { return true; }
 
 
     @ConfigSection(
