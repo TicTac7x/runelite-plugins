@@ -10,20 +10,29 @@ public class ChargedItemOverlayTest {
     public void shouldShowGroupStorageOverlayWhenEnabled() {
         int parentId = InterfaceID.Bankmain.GIM_STORAGE;
 
-        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, true));
+        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
+            @Override
+            public boolean showGroupStorageOverlays() { return true; }
+        }));
     }
 
     @Test
     public void shouldNotShowGroupStorageOverlayWhenDisabled() {
         int parentId = InterfaceID.Bankmain.GIM_STORAGE;
 
-        assertFalse(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, false));
+        assertFalse(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
+            @Override
+            public boolean showGroupStorageOverlays() { return false; }
+        }));
     }
 
     @Test
     public void shouldShowOverlaysOutsideGroupStorage() {
         int parentId = InterfaceID.Bankmain.ITEMS_CONTAINER;
 
-        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, true));
+        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
+            @Override
+            public boolean showGroupStorageOverlays() { return false; }
+        }));
     }
 }
