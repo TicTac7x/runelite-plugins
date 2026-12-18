@@ -33,22 +33,24 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         showOnBank();
     }
 
-    private boolean isBankWidget(WidgetItem item_widget) {
+    private boolean isBankWidget(WidgetItem itemWidget) {
         return
-            item_widget.getWidget().getParentId() == 786442 ||
-            item_widget.getWidget().getParentId() == 786443 ||
-            item_widget.getWidget().getParentId() == 786444 ||
-            item_widget.getWidget().getParentId() == 786445
+            itemWidget.getWidget().getParentId() == 786442 ||
+            itemWidget.getWidget().getParentId() == 786443 ||
+            itemWidget.getWidget().getParentId() == 786444 ||
+            itemWidget.getWidget().getParentId() == 786445
         ;
     }
 
+    private boolean isGimStorage(WidgetItem widgetItem) {
+        return widgetItem.getWidget().getParentId() == InterfaceID.Bankmain.GIM_STORAGE;
+    }
 
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem) {
-        if (widgetItem == null) return;
+        if (graphics == null || widgetItem == null) return;
         if (!provider.config.showOverlays()) return;
-
-        if (!shouldShowGroupStorageOverlay(widgetItem)) return;
+        if (isGimStorage(widgetItem) && !provider.config.showGroupStorageOverlays()) return;
 
         Optional<ChargedItemBase> chargedItem = Optional.empty();
         Optional<TriggerItem> triggerItem = Optional.empty();
@@ -142,11 +144,6 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         if (!tooltip.isEmpty()) {
             provider.tooltipManager.addFront(new Tooltip(tooltip));
         }
-    }
-
-    boolean shouldShowGroupStorageOverlay(WidgetItem widgetItem) {
-        return widgetItem.getWidget().getParentId() != InterfaceID.Bankmain.GIM_STORAGE
-            || provider.config.showGroupStorageOverlays();
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
