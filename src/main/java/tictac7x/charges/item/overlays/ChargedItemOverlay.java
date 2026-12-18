@@ -144,7 +144,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
     }
 
     static boolean shouldHideGroupStorageOverlay(int parentId, boolean hideGroupStorageOverlays) {
-        return hideGroupStorageOverlays && parentId == InterfaceID.Bank.GIM_STORAGE;
+        return hideGroupStorageOverlays && parentId == InterfaceID.Bankmain.GIM_STORAGE;
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
