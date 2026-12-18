@@ -145,7 +145,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
     }
 
     boolean shouldShowGroupStorageOverlay(WidgetItem widgetItem) {
-        return provider.config.showGroupStorageOverlays() || widgetItem.getWidget().getParentId() != InterfaceID.Bankmain.GIM_STORAGE;
+        return widgetItem.getWidget().getParentId() != InterfaceID.Bankmain.GIM_STORAGE || provider.config.showGroupStorageOverlays();
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
