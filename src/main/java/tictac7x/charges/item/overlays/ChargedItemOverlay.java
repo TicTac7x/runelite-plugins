@@ -46,6 +46,8 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem) {
         if (!provider.config.showOverlays()) return;
 
+        if (shouldHideGroupStorageOverlay(widgetItem.getWidget().getParentId(), provider.config.hideGroupStorageOverlays())) return;
+
         Optional<ChargedItemBase> chargedItem = Optional.empty();
         Optional<TriggerItem> triggerItem = Optional.empty();
 
@@ -138,6 +140,10 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         if (!tooltip.isEmpty()) {
             provider.tooltipManager.addFront(new Tooltip(tooltip));
         }
+    }
+
+    static boolean shouldHideGroupStorageOverlay(int parentId, boolean hideGroupStorageOverlays) {
+        return hideGroupStorageOverlays && parentId >>> 16 == WidgetID.GROUP_STORAGE_GROUP_ID;
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
