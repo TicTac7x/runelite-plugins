@@ -1,6 +1,7 @@
 package tictac7x.charges.item.overlays;
 
 import net.runelite.api.widgets.*;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.ui.*;
 import net.runelite.client.ui.overlay.*;
 import net.runelite.client.ui.overlay.components.TextComponent;
@@ -143,7 +144,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
     }
 
     static boolean shouldHideGroupStorageOverlay(int parentId, boolean hideGroupStorageOverlays) {
-        return hideGroupStorageOverlays && parentId >>> 16 == WidgetID.GROUP_STORAGE_GROUP_ID;
+        return hideGroupStorageOverlays && parentId == InterfaceID.Bank.GIM_STORAGE;
     }
 
     private boolean isChargedItemOverlayEnabled(ChargedItemBase chargedItem) {
