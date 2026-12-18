@@ -2,37 +2,36 @@ package tictac7x.charges.item.overlays;
 
 import net.runelite.api.gameval.InterfaceID;
 import org.junit.Test;
+import tictac7x.charges.TicTac7xChargesImprovedConfig;
+import tictac7x.charges.store.Provider;
 
 import static org.junit.Assert.*;
 
 public class ChargedItemOverlayTest {
     @Test
     public void shouldShowGroupStorageOverlayWhenEnabled() {
-        int parentId = InterfaceID.Bankmain.GIM_STORAGE;
-
-        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
-            @Override
-            public boolean showGroupStorageOverlays() { return true; }
-        }));
+        assertTrue(createOverlay(true).shouldShowGroupStorageOverlay(InterfaceID.Bankmain.GIM_STORAGE));
     }
 
     @Test
     public void shouldNotShowGroupStorageOverlayWhenDisabled() {
-        int parentId = InterfaceID.Bankmain.GIM_STORAGE;
-
-        assertFalse(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
-            @Override
-            public boolean showGroupStorageOverlays() { return false; }
-        }));
+        assertFalse(createOverlay(false).shouldShowGroupStorageOverlay(InterfaceID.Bankmain.GIM_STORAGE));
     }
 
     @Test
     public void shouldShowOverlaysOutsideGroupStorage() {
-        int parentId = InterfaceID.Bankmain.ITEMS_CONTAINER;
+        assertTrue(createOverlay(false).shouldShowGroupStorageOverlay(InterfaceID.Bankmain.ITEMS_CONTAINER));
+    }
 
-        assertTrue(ChargedItemOverlay.shouldShowGroupStorageOverlay(parentId, new TicTac7xChargesImprovedConfig() {
+    private ChargedItemOverlay createOverlay(boolean showGroupStorageOverlays) {
+        TicTac7xChargesImprovedConfig config = new TicTac7xChargesImprovedConfig() {
             @Override
-            public boolean showGroupStorageOverlays() { return false; }
-        }));
+            public boolean showGroupStorageOverlays() {
+                return showGroupStorageOverlays;
+            }
+        };
+
+        Provider provider = new Provider(null, null, null, null, null, null, null, null, null, null, config, null, null);
+        return new ChargedItemOverlay(provider, new ChargedItemBase[0]);
     }
 }
