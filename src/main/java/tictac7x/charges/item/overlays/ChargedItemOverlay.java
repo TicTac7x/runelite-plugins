@@ -33,12 +33,12 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         showOnBank();
     }
 
-    private boolean isBankWidget(WidgetItem itemWidget) {
+    private boolean isBankWidget(WidgetItem widgetItem) {
         return
-            itemWidget.getWidget().getParentId() == 786442 ||
-            itemWidget.getWidget().getParentId() == 786443 ||
-            itemWidget.getWidget().getParentId() == 786444 ||
-            itemWidget.getWidget().getParentId() == 786445
+            widgetItem.getWidget().getParentId() == 786442 ||
+            widgetItem.getWidget().getParentId() == 786443 ||
+            widgetItem.getWidget().getParentId() == 786444 ||
+            widgetItem.getWidget().getParentId() == 786445
         ;
     }
 
