@@ -1,11 +1,10 @@
 package tictac7x.charges.tests;
 
-import net.runelite.api.Widget;
 import net.runelite.api.gameval.InterfaceID;
-import net.runelite.api.widgets.WidgetItem;
+import net.runelite.api.widgets.*;
 import org.junit.Test;
 import tictac7x.charges.TicTac7xChargesImprovedConfig;
-import tictac7x.charges.item.overlays.ChargedItemBase;
+import tictac7x.charges.item.ChargedItemBase;
 import tictac7x.charges.item.overlays.ChargedItemOverlay;
 import tictac7x.charges.store.Provider;
 
