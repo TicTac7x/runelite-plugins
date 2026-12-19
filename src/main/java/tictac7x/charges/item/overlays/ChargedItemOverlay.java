@@ -1,6 +1,7 @@
 package tictac7x.charges.item.overlays;
 
 import net.runelite.api.widgets.*;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.ui.*;
 import net.runelite.client.ui.overlay.*;
 import net.runelite.client.ui.overlay.components.TextComponent;
@@ -32,19 +33,24 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         showOnBank();
     }
 
-    private boolean isBankWidget(WidgetItem item_widget) {
+    private boolean isBankWidget(WidgetItem widgetItem) {
         return
-            item_widget.getWidget().getParentId() == 786442 ||
-            item_widget.getWidget().getParentId() == 786443 ||
-            item_widget.getWidget().getParentId() == 786444 ||
-            item_widget.getWidget().getParentId() == 786445
+            widgetItem.getWidget().getParentId() == 786442 ||
+            widgetItem.getWidget().getParentId() == 786443 ||
+            widgetItem.getWidget().getParentId() == 786444 ||
+            widgetItem.getWidget().getParentId() == 786445
         ;
     }
 
+    private boolean isGimStorage(WidgetItem widgetItem) {
+        return widgetItem.getWidget().getParentId() == InterfaceID.Bankmain.GIM_STORAGE;
+    }
 
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem) {
+        if (graphics == null || widgetItem == null) return;
         if (!provider.config.showOverlays()) return;
+        if (isGimStorage(widgetItem) && !provider.config.showGroupStorageOverlays()) return;
 
         Optional<ChargedItemBase> chargedItem = Optional.empty();
         Optional<TriggerItem> triggerItem = Optional.empty();
