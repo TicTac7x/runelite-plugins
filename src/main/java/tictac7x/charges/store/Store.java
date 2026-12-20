@@ -36,7 +36,7 @@ public class Store {
     private int inCombatTicksRemainingDamageDoneToOthers = 0;
     private int inCombatTicksRemainingDamageDoneToMe = 0;
 
-    private ChargedItemBase[] chargedItems = new ChargedItemBase[]{};
+    private Collection<ChargedItemBase> chargedItems = new ArrayList<>();
     private int lastChatMessagesTick = 0;
     private List<String> lastChatMessages = new ArrayList<>();
 
@@ -112,7 +112,7 @@ public class Store {
         return lastChatMessages;
     }
 
-    public void setChargedItems(ChargedItemBase[] chargedItems) {
+    public void setChargedItems(Collection<ChargedItemBase> chargedItems) {
         this.chargedItems = chargedItems;
     }
 
@@ -129,7 +129,7 @@ public class Store {
     }
 
     private Stream<ChargedItemBase> getInventoryAndEquipmentChargedItems() {
-        return Arrays.stream(chargedItems).filter(ChargedItemBase::inInventoryOrEquipment);
+        return chargedItems.stream().filter(ChargedItemBase::inInventoryOrEquipment);
     }
 
     public void onStatChanged(StatChanged eventOriginal) {
@@ -637,7 +637,7 @@ public class Store {
         lastChatMessages.add(event.message);
 
         if (event.message.contains("The banker charges")) {
-            Arrays.stream(chargedItems).forEach(chargedItem -> listenerOnChatMessage.trigger(event, chargedItem));
+            chargedItems.forEach(chargedItem -> listenerOnChatMessage.trigger(event, chargedItem));
         } else {
             getInventoryAndEquipmentChargedItems().forEach(chargedItem -> listenerOnChatMessage.trigger(event, chargedItem));
         }
@@ -737,7 +737,7 @@ public class Store {
             );
         }
 
-        Arrays.stream(chargedItems).forEach(chargedItem -> {
+        chargedItems.forEach(chargedItem -> {
             listenerOnResetDaily.trigger(chargedItem);
         });
     }

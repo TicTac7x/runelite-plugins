@@ -130,7 +130,7 @@ public abstract class BaseTest {
     }
 
     private void setupItem(ChargedItemBase chargedItem, int inventoryId) {
-        store.setChargedItems(new ChargedItemBase[]{chargedItem});
+        store.setChargedItems(Collections.singletonList(chargedItem));
         store.onItemContainerChanged(new CustomItemContainerChanged(inventoryId, List.of(new StorageItem(chargedItem.itemId, 1))));
     }
 }

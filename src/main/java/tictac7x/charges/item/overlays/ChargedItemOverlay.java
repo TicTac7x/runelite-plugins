@@ -18,11 +18,11 @@ import static tictac7x.charges.TicTac7xChargesImprovedPlugin.INFINITE_SYMBOL;
 
 public class ChargedItemOverlay extends WidgetItemOverlay {
     private Provider provider;
-    private ChargedItemBase[] chargedItems;
+    private Collection<ChargedItemBase> chargedItems;
 
     public ChargedItemOverlay(
         Provider provider,
-        ChargedItemBase[] chargedItems
+        Collection<ChargedItemBase> chargedItems
     ) {
         this.provider = provider;
         this.chargedItems = chargedItems;

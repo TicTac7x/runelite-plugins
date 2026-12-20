@@ -2,6 +2,27 @@
 
 Show charges of various items that are in inventory or equipped
 
+## Plugin messages
+
+Other plugins can request current item charges by posting a `PluginMessage` with namespace `tictac7x-charges` and name `charges`. The mutable data map must contain `itemIds`, either an `int[]` or a `Collection<Integer>`.
+
+The response adds two entries to the same data map:
+
+* `charges`: a map of item ID to charge count. Unknown or untracked items return `-1`; unlimited items return `-2`.
+* `storage`: a map of storage item ID to its contained item IDs and quantities. Only requested items with storage have an entry.
+
+```java
+Map<String, Object> data = new HashMap<>();
+data.put("itemIds", new int[]{ItemID.TOXIC_BLOWPIPE_LOADED});
+
+eventBus.post(new PluginMessage("tictac7x-charges", "charges", data));
+
+Map<Integer, Integer> charges = (Map<Integer, Integer>) data.get("charges");
+Map<Integer, Map<Integer, Integer>> storage = (Map<Integer, Map<Integer, Integer>>) data.get("storage");
+```
+
+See [PluginMessageProvider](src/main/java/tictac7x/charges/PluginMessageProvider.java) for the implementation.
+
 ## Missing items
 
 If some item is missing, and you would like to see it added, create an issue here in github.

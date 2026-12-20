@@ -126,8 +126,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	private ChargedItemOverlay overlayChargedItems;
 
-	private ChargedItemBase[] chargedItems;
-	private Map<Integer, ChargedItemBase> chargedItemsByItemId = Collections.emptyMap();
+	private Map<Integer, ChargedItemBase> chargedItemsByItemId = new LinkedHashMap<>();
 	private List<InfoBox> chargedItemsInfoboxes = new ArrayList<>();
 
 
@@ -143,372 +142,366 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		provider = new Provider(client, clientThread, pluginManager, configManager, itemManager, infoBoxManager, chatMessageManager, tooltipManager, notifier, this, config, store, gson);
 		store.addProvider(provider);
 
-		chargedItems = new ChargedItemBase[]{
-			// Crystal armor set
-			new A_CrystalBody(provider),
-			new A_CrystalHelm(provider),
-			new A_CrystalLegs(provider),
+		// Register charged items.
 
-			// Boots
-			new B_FremennikSeaBoots(provider),
+		// Crystal armor set
+		addChargedItem(new A_CrystalBody(provider));
+		addChargedItem(new A_CrystalHelm(provider));
+		addChargedItem(new A_CrystalLegs(provider));
 
-			// Capes
-			new C_ArdougneCloak(provider),
-			new C_Coffin(provider),
-			new C_ForestryBasket(provider),
-			new C_ForestryKit(provider),
-			new C_LogBasket(provider),
-			new C_MagicCape(provider),
+		// Boots
+		addChargedItem(new B_FremennikSeaBoots(provider));
 
-			// Foods
-			new F_Apples(provider),
-			new F_Bananas(provider),
-			new F_Cabbages(provider),
-			new F_Onions(provider),
-			new F_Oranges(provider),
-			new F_Potatoes(provider),
-			new F_Strawberries(provider),
-			new F_Tomatoes(provider),
+		// Capes
+		addChargedItem(new C_ArdougneCloak(provider));
+		addChargedItem(new C_Coffin(provider));
+		addChargedItem(new C_ForestryBasket(provider));
+		addChargedItem(new C_ForestryKit(provider));
+		addChargedItem(new C_LogBasket(provider));
+		addChargedItem(new C_MagicCape(provider));
 
-			// Helms
-			new H_CircletOfWater(provider),
-			new H_KandarinHeadgear(provider),
-            new H_SerpentineHelm(provider),
-            new H_MagmaHelm(provider),
-            new H_TanzaniteHelm(provider),
+		// Foods
+		addChargedItem(new F_Apples(provider));
+		addChargedItem(new F_Bananas(provider));
+		addChargedItem(new F_Cabbages(provider));
+		addChargedItem(new F_Onions(provider));
+		addChargedItem(new F_Oranges(provider));
+		addChargedItem(new F_Potatoes(provider));
+		addChargedItem(new F_Strawberries(provider));
+		addChargedItem(new F_Tomatoes(provider));
 
-			// Jewelery
-			new J_AbyssalBracelet(provider),
-			new J_AlchemistsAmulet(provider),
-			new J_AmuletOfBloodFury(provider),
-			new J_AmuletOfBounty(provider),
-			new J_AmuletOfChemistry(provider),
-			new J_AmuletOfGlory(provider),
-			new J_BindingNecklace(provider),
-			new J_BraceletOfClay(provider),
-			new J_BraceletOfSlaughter(provider),
-			new J_BurningAmulet(provider),
-			new J_Camulet(provider),
-			new J_CastleWarsBracelet(provider),
-			new J_DesertAmulet(provider),
-			new J_DigsitePendant(provider),
-			new J_EfaritaysAid(provider),
-			new J_EscapeCrystal(provider),
-			new J_ExpeditiousBracelet(provider),
-			new J_FlamtaerBracelet(provider),
-			new J_GamesNecklace(provider),
-			new J_GiantsoulAmulet(provider),
-			new J_InoculationBracelet(provider),
-			new J_NecklaceOfPassage(provider),
-			new J_PhoenixNecklace(provider),
-			new J_DodgyNecklace(provider),
-			new J_PendantOfAtes(provider),
-			new J_CombatBracelet(provider),
-			new J_CowbellAmulet(provider),
-			new J_CelestialRing(provider),
-			new J_RingOfDueling(provider),
-			new J_RingOfForging(provider),
-			new J_RingOfWealth(provider),
-			new J_RingOfTheElements(provider),
-			new J_RingOfEndurance(provider),
-			new J_ExplorersRing(provider),
-			new J_RingOfPursuit(provider),
-			new J_RingOfRecoil(provider),
-			new J_RingOfReturning(provider),
-			new J_RingOfShadows(provider),
-			new J_SlayerRing(provider),
-			new J_RingOfSuffering(provider),
-			new J_SkillsNecklace(provider),
-			new J_XericsTalisman(provider),
-			new J_SailorsAmulet(provider),
+		// Helms
+		addChargedItem(new H_CircletOfWater(provider));
+		addChargedItem(new H_KandarinHeadgear(provider));
+		addChargedItem(new H_SerpentineHelm(provider));
+		addChargedItem(new H_MagmaHelm(provider));
+		addChargedItem(new H_TanzaniteHelm(provider));
 
-			// Legs
-			new L_MorytaniaLegs(provider),
+		// Jewelery
+		addChargedItem(new J_AbyssalBracelet(provider));
+		addChargedItem(new J_AlchemistsAmulet(provider));
+		addChargedItem(new J_AmuletOfBloodFury(provider));
+		addChargedItem(new J_AmuletOfBounty(provider));
+		addChargedItem(new J_AmuletOfChemistry(provider));
+		addChargedItem(new J_AmuletOfGlory(provider));
+		addChargedItem(new J_BindingNecklace(provider));
+		addChargedItem(new J_BraceletOfClay(provider));
+		addChargedItem(new J_BraceletOfSlaughter(provider));
+		addChargedItem(new J_BurningAmulet(provider));
+		addChargedItem(new J_Camulet(provider));
+		addChargedItem(new J_CastleWarsBracelet(provider));
+		addChargedItem(new J_DesertAmulet(provider));
+		addChargedItem(new J_DigsitePendant(provider));
+		addChargedItem(new J_EfaritaysAid(provider));
+		addChargedItem(new J_EscapeCrystal(provider));
+		addChargedItem(new J_ExpeditiousBracelet(provider));
+		addChargedItem(new J_FlamtaerBracelet(provider));
+		addChargedItem(new J_GamesNecklace(provider));
+		addChargedItem(new J_GiantsoulAmulet(provider));
+		addChargedItem(new J_InoculationBracelet(provider));
+		addChargedItem(new J_NecklaceOfPassage(provider));
+		addChargedItem(new J_PhoenixNecklace(provider));
+		addChargedItem(new J_DodgyNecklace(provider));
+		addChargedItem(new J_PendantOfAtes(provider));
+		addChargedItem(new J_CombatBracelet(provider));
+		addChargedItem(new J_CowbellAmulet(provider));
+		addChargedItem(new J_CelestialRing(provider));
+		addChargedItem(new J_RingOfDueling(provider));
+		addChargedItem(new J_RingOfForging(provider));
+		addChargedItem(new J_RingOfWealth(provider));
+		addChargedItem(new J_RingOfTheElements(provider));
+		addChargedItem(new J_RingOfEndurance(provider));
+		addChargedItem(new J_ExplorersRing(provider));
+		addChargedItem(new J_RingOfPursuit(provider));
+		addChargedItem(new J_RingOfRecoil(provider));
+		addChargedItem(new J_RingOfReturning(provider));
+		addChargedItem(new J_RingOfShadows(provider));
+		addChargedItem(new J_SlayerRing(provider));
+		addChargedItem(new J_RingOfSuffering(provider));
+		addChargedItem(new J_SkillsNecklace(provider));
+		addChargedItem(new J_XericsTalisman(provider));
+		addChargedItem(new J_SailorsAmulet(provider));
 
-			// Potions
-			new P_Absorption(provider),
-			new P_Agility(provider),
-			new P_AgilityMix(provider),
-			new P_AncientBrew(provider),
-			new P_AncientBrewMix(provider),
-			new P_Antidote(provider),
-			new P_AntidoteMix(provider),
-			new P_AntidotePlusPlus(provider),
-			new P_Antifire(provider),
-			new P_AntifireMix(provider),
-			new P_Antipoison(provider),
-			new P_AntipoisonMix(provider),
-			new P_Antivenom(provider),
-			new P_AntivenomPlus(provider),
-			new P_ArmadylBrew(provider),
-			new P_Attack(provider),
-			new P_AttackMix(provider),
-			new P_Bastion(provider),
-			new P_Battlemage(provider),
-			new P_BlackWarlockMix(provider),
-			new P_BlightedSuperRestore(provider),
-			new P_Combat(provider),
-			new P_CombatMix(provider),
-			new P_Defence(provider),
-			new P_DefenceMix(provider),
-			new P_DivineBastion(provider),
-			new P_DivineBattlemage(provider),
-			new P_DivineMagic(provider),
-			new P_DivineRanging(provider),
-			new P_DivineSuperAttack(provider),
-			new P_DivineSuperCombat(provider),
-			new P_DivineSuperDefence(provider),
-			new P_DivineSuperStrength(provider),
-			new P_Egniol(provider),
-			new P_Energy(provider),
-			new P_EnergyMix(provider),
-			new P_ExtendedAntifire(provider),
-			new P_ExtendedAntifireMix(provider),
-			new P_ExtendedAntivenom(provider),
-			new P_ExtendedStamina(provider),
-			new P_ExtendedSuperAntifire(provider),
-			new P_ExtendedSuperAntifireMix(provider),
-			new P_ExtremeEnergy(provider),
-			new P_Fishing(provider),
-			new P_FishingMix(provider),
-			new P_ForgottenBrew(provider),
-			new P_Goading(provider),
-			new P_GuthixBalance(provider),
-			new P_GuthixRest(provider),
-			new P_HaemostaticDressing(provider),
-			new P_Hunter(provider),
-			new P_HuntingMix(provider),
-			new P_Magic(provider),
-			new P_MagicEssence(provider),
-			new P_MagicEssenceMix(provider),
-			new P_MagicMix(provider),
-			new P_MenaphiteRemedy(provider),
-			new P_Moonlight(provider),
-			new P_MoonlightMothMix(provider),
-			new P_Overload(provider),
-			new P_Prayer(provider),
-			new P_PrayerMix(provider),
-			new P_PrayerRegeneration(provider),
-			new P_Ranging(provider),
-			new P_RangingMix(provider),
-			new P_RelycimsBalm(provider),
-			new P_RelycimsMix(provider),
-			new P_Restore(provider),
-			new P_RestoreMix(provider),
-			new P_RubyHarvestMix(provider),
-			new P_SanfewSerum(provider),
-			new P_SapphireGlacialisMix(provider),
-			new P_SaradominBrew(provider),
-			new P_Serum_207(provider),
-			new P_Serum_208(provider),
-			new P_SnowyKnightMix(provider),
-			new P_Stamina(provider),
-			new P_StaminaMix(provider),
-			new P_Strength(provider),
-			new P_StrengthMix(provider),
-			new P_SunlightMothMix(provider),
-			new P_SuperAntifire(provider),
-			new P_SuperAntifireMix(provider),
-			new P_SuperAntipoison(provider),
-			new P_SuperAntipoisonMix(provider),
-			new P_SuperAttack(provider),
-			new P_SuperAttackMix(provider),
-			new P_SuperCombat(provider),
-			new P_SuperCompost(provider),
-			new P_SuperDefence(provider),
-			new P_SuperDefenceMix(provider),
-			new P_SuperEnergy(provider),
-			new P_SuperEnergyMix(provider),
-			new P_SuperFishing(provider),
-			new P_SuperHunting(provider),
-			new P_SuperMagic(provider),
-			new P_SuperRanging(provider),
-			new P_SuperRestore(provider),
-			new P_SuperRestoreMix(provider),
-			new P_SuperStrength(provider),
-			new P_SuperStrengthMix(provider),
-			new P_Surge(provider),
-			new P_ZamorakBrew(provider),
-			new P_ZamorakMix(provider),
-			// COX potions
-			new P_Elder(provider),
-			new P_ElderMinus(provider),
-			new P_ElderPlus(provider),
-			new P_Kodai(provider),
-			new P_KodaiMinus(provider),
-			new P_KodaiPlus(provider),
-			new tictac7x.charges.items.potions.cox.P_Overload(provider),
-			new P_OverloadMinus(provider),
-			new P_OverloadPlus(provider),
-			new P_PrayerEnhance(provider),
-			new P_PrayerEnhanceMinus(provider),
-			new P_PrayerEnhancePlus(provider),
-			new P_Revitalisation(provider),
-			new P_RevitalisationMinus(provider),
-			new P_RevitalisationPlus(provider),
-			new P_Twisted(provider),
-			new P_TwistedMinus(provider),
-			new P_TwistedPlus(provider),
-			new P_XericsAid(provider),
-			new P_XericsAidMinus(provider),
-			new P_XericsAidPlus(provider),
-			// TOA potions
-			new P_Ambrosia(provider),
-			new P_BlessedCrystalScarab(provider),
-			new P_LiquidAdrenaline(provider),
-			new P_Nectar(provider),
-			new P_SilkDressing(provider),
-			new P_SmellingSalts(provider),
-			new P_TearsOfElidinis(provider),
+		// Legs
+		addChargedItem(new L_MorytaniaLegs(provider));
 
-			// Shields
-			new S_Chronicle(provider),
-			new S_CrystalShield(provider),
-			new S_DragonfireShield(provider),
-			new S_FaladorShield(provider),
-			new S_GhommalsHilt(provider),
-			new S_KharedstMemoirs(provider),
-			new S_TomeOfEarth(provider),
-			new S_TomeOfFire(provider),
-			new S_TomeOfWater(provider),
+		// Potions
+		addChargedItem(new P_Absorption(provider));
+		addChargedItem(new P_Agility(provider));
+		addChargedItem(new P_AgilityMix(provider));
+		addChargedItem(new P_AncientBrew(provider));
+		addChargedItem(new P_AncientBrewMix(provider));
+		addChargedItem(new P_Antidote(provider));
+		addChargedItem(new P_AntidoteMix(provider));
+		addChargedItem(new P_AntidotePlusPlus(provider));
+		addChargedItem(new P_Antifire(provider));
+		addChargedItem(new P_AntifireMix(provider));
+		addChargedItem(new P_Antipoison(provider));
+		addChargedItem(new P_AntipoisonMix(provider));
+		addChargedItem(new P_Antivenom(provider));
+		addChargedItem(new P_AntivenomPlus(provider));
+		addChargedItem(new P_ArmadylBrew(provider));
+		addChargedItem(new P_Attack(provider));
+		addChargedItem(new P_AttackMix(provider));
+		addChargedItem(new P_Bastion(provider));
+		addChargedItem(new P_Battlemage(provider));
+		addChargedItem(new P_BlackWarlockMix(provider));
+		addChargedItem(new P_BlightedSuperRestore(provider));
+		addChargedItem(new P_Combat(provider));
+		addChargedItem(new P_CombatMix(provider));
+		addChargedItem(new P_Defence(provider));
+		addChargedItem(new P_DefenceMix(provider));
+		addChargedItem(new P_DivineBastion(provider));
+		addChargedItem(new P_DivineBattlemage(provider));
+		addChargedItem(new P_DivineMagic(provider));
+		addChargedItem(new P_DivineRanging(provider));
+		addChargedItem(new P_DivineSuperAttack(provider));
+		addChargedItem(new P_DivineSuperCombat(provider));
+		addChargedItem(new P_DivineSuperDefence(provider));
+		addChargedItem(new P_DivineSuperStrength(provider));
+		addChargedItem(new P_Egniol(provider));
+		addChargedItem(new P_Energy(provider));
+		addChargedItem(new P_EnergyMix(provider));
+		addChargedItem(new P_ExtendedAntifire(provider));
+		addChargedItem(new P_ExtendedAntifireMix(provider));
+		addChargedItem(new P_ExtendedAntivenom(provider));
+		addChargedItem(new P_ExtendedStamina(provider));
+		addChargedItem(new P_ExtendedSuperAntifire(provider));
+		addChargedItem(new P_ExtendedSuperAntifireMix(provider));
+		addChargedItem(new P_ExtremeEnergy(provider));
+		addChargedItem(new P_Fishing(provider));
+		addChargedItem(new P_FishingMix(provider));
+		addChargedItem(new P_ForgottenBrew(provider));
+		addChargedItem(new P_Goading(provider));
+		addChargedItem(new P_GuthixBalance(provider));
+		addChargedItem(new P_GuthixRest(provider));
+		addChargedItem(new P_HaemostaticDressing(provider));
+		addChargedItem(new P_Hunter(provider));
+		addChargedItem(new P_HuntingMix(provider));
+		addChargedItem(new P_Magic(provider));
+		addChargedItem(new P_MagicEssence(provider));
+		addChargedItem(new P_MagicEssenceMix(provider));
+		addChargedItem(new P_MagicMix(provider));
+		addChargedItem(new P_MenaphiteRemedy(provider));
+		addChargedItem(new P_Moonlight(provider));
+		addChargedItem(new P_MoonlightMothMix(provider));
+		addChargedItem(new P_Overload(provider));
+		addChargedItem(new P_Prayer(provider));
+		addChargedItem(new P_PrayerMix(provider));
+		addChargedItem(new P_PrayerRegeneration(provider));
+		addChargedItem(new P_Ranging(provider));
+		addChargedItem(new P_RangingMix(provider));
+		addChargedItem(new P_RelycimsBalm(provider));
+		addChargedItem(new P_RelycimsMix(provider));
+		addChargedItem(new P_Restore(provider));
+		addChargedItem(new P_RestoreMix(provider));
+		addChargedItem(new P_RubyHarvestMix(provider));
+		addChargedItem(new P_SanfewSerum(provider));
+		addChargedItem(new P_SapphireGlacialisMix(provider));
+		addChargedItem(new P_SaradominBrew(provider));
+		addChargedItem(new P_Serum_207(provider));
+		addChargedItem(new P_Serum_208(provider));
+		addChargedItem(new P_SnowyKnightMix(provider));
+		addChargedItem(new P_Stamina(provider));
+		addChargedItem(new P_StaminaMix(provider));
+		addChargedItem(new P_Strength(provider));
+		addChargedItem(new P_StrengthMix(provider));
+		addChargedItem(new P_SunlightMothMix(provider));
+		addChargedItem(new P_SuperAntifire(provider));
+		addChargedItem(new P_SuperAntifireMix(provider));
+		addChargedItem(new P_SuperAntipoison(provider));
+		addChargedItem(new P_SuperAntipoisonMix(provider));
+		addChargedItem(new P_SuperAttack(provider));
+		addChargedItem(new P_SuperAttackMix(provider));
+		addChargedItem(new P_SuperCombat(provider));
+		addChargedItem(new P_SuperCompost(provider));
+		addChargedItem(new P_SuperDefence(provider));
+		addChargedItem(new P_SuperDefenceMix(provider));
+		addChargedItem(new P_SuperEnergy(provider));
+		addChargedItem(new P_SuperEnergyMix(provider));
+		addChargedItem(new P_SuperFishing(provider));
+		addChargedItem(new P_SuperHunting(provider));
+		addChargedItem(new P_SuperMagic(provider));
+		addChargedItem(new P_SuperRanging(provider));
+		addChargedItem(new P_SuperRestore(provider));
+		addChargedItem(new P_SuperRestoreMix(provider));
+		addChargedItem(new P_SuperStrength(provider));
+		addChargedItem(new P_SuperStrengthMix(provider));
+		addChargedItem(new P_Surge(provider));
+		addChargedItem(new P_ZamorakBrew(provider));
+		addChargedItem(new P_ZamorakMix(provider));
+		// COX potions
+		addChargedItem(new P_Elder(provider));
+		addChargedItem(new P_ElderMinus(provider));
+		addChargedItem(new P_ElderPlus(provider));
+		addChargedItem(new P_Kodai(provider));
+		addChargedItem(new P_KodaiMinus(provider));
+		addChargedItem(new P_KodaiPlus(provider));
+		addChargedItem(new tictac7x.charges.items.potions.cox.P_Overload(provider));
+		addChargedItem(new P_OverloadMinus(provider));
+		addChargedItem(new P_OverloadPlus(provider));
+		addChargedItem(new P_PrayerEnhance(provider));
+		addChargedItem(new P_PrayerEnhanceMinus(provider));
+		addChargedItem(new P_PrayerEnhancePlus(provider));
+		addChargedItem(new P_Revitalisation(provider));
+		addChargedItem(new P_RevitalisationMinus(provider));
+		addChargedItem(new P_RevitalisationPlus(provider));
+		addChargedItem(new P_Twisted(provider));
+		addChargedItem(new P_TwistedMinus(provider));
+		addChargedItem(new P_TwistedPlus(provider));
+		addChargedItem(new P_XericsAid(provider));
+		addChargedItem(new P_XericsAidMinus(provider));
+		addChargedItem(new P_XericsAidPlus(provider));
+		// TOA potions
+		addChargedItem(new P_Ambrosia(provider));
+		addChargedItem(new P_BlessedCrystalScarab(provider));
+		addChargedItem(new P_LiquidAdrenaline(provider));
+		addChargedItem(new P_Nectar(provider));
+		addChargedItem(new P_SilkDressing(provider));
+		addChargedItem(new P_SmellingSalts(provider));
+		addChargedItem(new P_TearsOfElidinis(provider));
 
-			// Utilities
-			new U_AshSanctifier(provider),
-			new U_BloodEssence(provider),
-			new U_BoneCrusher(provider),
-			new U_BottomlessCompostBucket(provider),
-			new U_BottomlessMilkBucket(provider),
-			new U_BowStringSpool(provider),
-			new U_ChuggingBarrel(provider),
-			new U_CoalBag(provider),
-			new U_CrystalSaw(provider),
-			new U_Ectophial(provider),
-			new U_ColossalPouch(provider),
-			new U_FishBarrel(provider),
-			new U_FlamtaerBag(provider),
-			new U_FungicideSpray(provider),
-			new U_FurPouch(provider),
-			new U_GemBag(provider),
-			new U_GemPouch(provider),
-			new U_GemSack(provider),
-			new U_GemSatchel(provider),
-			new U_GemTote(provider),
-			new U_GricollersCan(provider),
-			new U_HerbSack(provider),
-			new U_SilklinedHerbSack(provider),
-			new U_HuntsmansKit(provider),
-			new U_ImpInABox(provider),
-			new U_JarGenerator(provider),
-			new U_MasterScrollBook(provider),
-			new U_MeatPouch(provider),
-			new U_OgreBellows(provider),
-			new U_QuetzalWhistle(provider),
-			new U_PlankSack(provider),
-			new U_ReagentPouch(provider),
-			new U_RoyalSeedPod(provider),
-			new U_SeedBox(provider),
-			new U_SoulBearer(provider),
-			new U_StrangeOldLockpick(provider),
-			new U_TackleBox(provider),
-			new U_TeleportCrystal(provider),
-			new U_EternalTeleportCrystal(provider),
-			new U_WateringCan(provider),
-			new U_Waterskin(provider),
+		// Shields
+		addChargedItem(new S_Chronicle(provider));
+		addChargedItem(new S_CrystalShield(provider));
+		addChargedItem(new S_DragonfireShield(provider));
+		addChargedItem(new S_FaladorShield(provider));
+		addChargedItem(new S_GhommalsHilt(provider));
+		addChargedItem(new S_KharedstMemoirs(provider));
+		addChargedItem(new S_TomeOfEarth(provider));
+		addChargedItem(new S_TomeOfFire(provider));
+		addChargedItem(new S_TomeOfWater(provider));
 
-			// Weapons
-            new W_AbyssalTentacle(provider),
-			new W_Arclight(provider),
-			new W_BlazingBlowpipe(provider),
-			new W_BowOfFaerdhinen(provider),
-			new W_BryophytasStaff(provider),
-			new W_CamphorBlowpipe(provider),
-			new W_CrawsBow(provider),
-			new W_CrystalBow(provider),
-			new W_CrystalHalberd(provider),
-            new W_EchoVenatorBow(provider),
-			new W_EnchantedLyre(provider),
-			new W_EyeOfAyak(provider),
-			new W_InfernalAxe(provider),
-			new W_IronwoodBlowpipe(provider),
-			new W_IbansStaff(provider),
-			new W_PharaohsSceptre(provider),
-			new W_RosewoodBlowpipe(provider),
-			new W_SanguinestiStaff(provider),
-			new W_ScytheOfVitur(provider),
-			new W_SkullSceptre(provider),
-			new W_SlayerStaffE(provider),
-			new W_ToxicBlowpipe(provider),
-			new W_TridentOfTheSeas(provider),
-			new W_TridentOfTheSeasE(provider),
-			new W_TridentOfTheSeasO(provider),
-			new W_TridentOfTheSeasEO(provider),
-			new W_TridentOfTheSwamp(provider),
-			new W_TridentOfTheSwampE(provider),
-			new W_TridentOfTheSwampO(provider),
-			new W_TridentOfTheSwampEO(provider),
-			new W_TumekensShadow(provider),
-			new W_VenatorBow(provider),
-			new W_WarpedSceptre(provider),
-			new W_WebweaverBow(provider),
-			new W_WesternBanner(provider),
+		// Utilities
+		addChargedItem(new U_AshSanctifier(provider));
+		addChargedItem(new U_BloodEssence(provider));
+		addChargedItem(new U_BoneCrusher(provider));
+		addChargedItem(new U_BottomlessCompostBucket(provider));
+		addChargedItem(new U_BottomlessMilkBucket(provider));
+		addChargedItem(new U_BowStringSpool(provider));
+		addChargedItem(new U_ChuggingBarrel(provider));
+		addChargedItem(new U_CoalBag(provider));
+		addChargedItem(new U_CrystalSaw(provider));
+		addChargedItem(new U_Ectophial(provider));
+		addChargedItem(new U_ColossalPouch(provider));
+		addChargedItem(new U_FishBarrel(provider));
+		addChargedItem(new U_FlamtaerBag(provider));
+		addChargedItem(new U_FungicideSpray(provider));
+		addChargedItem(new U_FurPouch(provider));
+		addChargedItem(new U_GemBag(provider));
+		addChargedItem(new U_GemPouch(provider));
+		addChargedItem(new U_GemSack(provider));
+		addChargedItem(new U_GemSatchel(provider));
+		addChargedItem(new U_GemTote(provider));
+		addChargedItem(new U_GricollersCan(provider));
+		addChargedItem(new U_HerbSack(provider));
+		addChargedItem(new U_SilklinedHerbSack(provider));
+		addChargedItem(new U_HuntsmansKit(provider));
+		addChargedItem(new U_ImpInABox(provider));
+		addChargedItem(new U_JarGenerator(provider));
+		addChargedItem(new U_MasterScrollBook(provider));
+		addChargedItem(new U_MeatPouch(provider));
+		addChargedItem(new U_OgreBellows(provider));
+		addChargedItem(new U_QuetzalWhistle(provider));
+		addChargedItem(new U_PlankSack(provider));
+		addChargedItem(new U_ReagentPouch(provider));
+		addChargedItem(new U_RoyalSeedPod(provider));
+		addChargedItem(new U_SeedBox(provider));
+		addChargedItem(new U_SoulBearer(provider));
+		addChargedItem(new U_StrangeOldLockpick(provider));
+		addChargedItem(new U_TackleBox(provider));
+		addChargedItem(new U_TeleportCrystal(provider));
+		addChargedItem(new U_EternalTeleportCrystal(provider));
+		addChargedItem(new U_WateringCan(provider));
+		addChargedItem(new U_Waterskin(provider));
 
-			// Barrows armor sets
-			new AhrimsHood(provider),
-			new AhrimsRobetop(provider),
-			new AhrimsRobeskirt(provider),
-			new AhrimsStaff(provider),
+		// Weapons
+		addChargedItem(new W_AbyssalTentacle(provider));
+		addChargedItem(new W_Arclight(provider));
+		addChargedItem(new W_BlazingBlowpipe(provider));
+		addChargedItem(new W_BowOfFaerdhinen(provider));
+		addChargedItem(new W_BryophytasStaff(provider));
+		addChargedItem(new W_CamphorBlowpipe(provider));
+		addChargedItem(new W_CrawsBow(provider));
+		addChargedItem(new W_CrystalBow(provider));
+		addChargedItem(new W_CrystalHalberd(provider));
+		addChargedItem(new W_EchoVenatorBow(provider));
+		addChargedItem(new W_EnchantedLyre(provider));
+		addChargedItem(new W_EyeOfAyak(provider));
+		addChargedItem(new W_InfernalAxe(provider));
+		addChargedItem(new W_IronwoodBlowpipe(provider));
+		addChargedItem(new W_IbansStaff(provider));
+		addChargedItem(new W_PharaohsSceptre(provider));
+		addChargedItem(new W_RosewoodBlowpipe(provider));
+		addChargedItem(new W_SanguinestiStaff(provider));
+		addChargedItem(new W_ScytheOfVitur(provider));
+		addChargedItem(new W_SkullSceptre(provider));
+		addChargedItem(new W_SlayerStaffE(provider));
+		addChargedItem(new W_ToxicBlowpipe(provider));
+		addChargedItem(new W_TridentOfTheSeas(provider));
+		addChargedItem(new W_TridentOfTheSeasE(provider));
+		addChargedItem(new W_TridentOfTheSeasO(provider));
+		addChargedItem(new W_TridentOfTheSeasEO(provider));
+		addChargedItem(new W_TridentOfTheSwamp(provider));
+		addChargedItem(new W_TridentOfTheSwampE(provider));
+		addChargedItem(new W_TridentOfTheSwampO(provider));
+		addChargedItem(new W_TridentOfTheSwampEO(provider));
+		addChargedItem(new W_TumekensShadow(provider));
+		addChargedItem(new W_VenatorBow(provider));
+		addChargedItem(new W_WarpedSceptre(provider));
+		addChargedItem(new W_WebweaverBow(provider));
+		addChargedItem(new W_WesternBanner(provider));
 
-			new EchoAhrimsHood(provider),
-			new EchoAhrimsRobetop(provider),
-			new EchoAhrimsRobeskirt(provider),
-			new EchoAhrimsStaff(provider),
+		// Barrows armor sets
+		addChargedItem(new AhrimsHood(provider));
+		addChargedItem(new AhrimsRobetop(provider));
+		addChargedItem(new AhrimsRobeskirt(provider));
+		addChargedItem(new AhrimsStaff(provider));
 
-			new DharoksHelm(provider),
-			new DharoksPlatebody(provider),
-			new DharoksPlatelegs(provider),
-			new DharoksGreataxe(provider),
+		addChargedItem(new EchoAhrimsHood(provider));
+		addChargedItem(new EchoAhrimsRobetop(provider));
+		addChargedItem(new EchoAhrimsRobeskirt(provider));
+		addChargedItem(new EchoAhrimsStaff(provider));
 
-			new GuthansHelm(provider),
-			new GuthansPlatebody(provider),
-			new GuthansChainskirt(provider),
-			new GuthansWarspear(provider),
+		addChargedItem(new DharoksHelm(provider));
+		addChargedItem(new DharoksPlatebody(provider));
+		addChargedItem(new DharoksPlatelegs(provider));
+		addChargedItem(new DharoksGreataxe(provider));
 
-			new KarilsCoif(provider),
-			new KarilsLeathertop(provider),
-			new KarilsLeatherskirt(provider),
-			new KarilsCrossbow(provider),
+		addChargedItem(new GuthansHelm(provider));
+		addChargedItem(new GuthansPlatebody(provider));
+		addChargedItem(new GuthansChainskirt(provider));
+		addChargedItem(new GuthansWarspear(provider));
 
-			new ToragsHelm(provider),
-			new ToragsPlatebody(provider),
-			new ToragsPlatelegs(provider),
-			new ToragsHammers(provider),
+		addChargedItem(new KarilsCoif(provider));
+		addChargedItem(new KarilsLeathertop(provider));
+		addChargedItem(new KarilsLeatherskirt(provider));
+		addChargedItem(new KarilsCrossbow(provider));
 
-			new VeracsHelm(provider),
-			new VeracsBrassard(provider),
-			new VeracsPlateskirt(provider),
-			new VeracsFlail(provider),
+		addChargedItem(new ToragsHelm(provider));
+		addChargedItem(new ToragsPlatebody(provider));
+		addChargedItem(new ToragsPlatelegs(provider));
+		addChargedItem(new ToragsHammers(provider));
 
-			// Moons armor set.
-			new BloodMoonHelm(provider),
-			new BloodMoonChestplate(provider),
-			new BloodMoonTassets(provider),
-			new BlueMoonHelm(provider),
-			new BlueMoonChestplate(provider),
-			new BlueMoonTassets(provider),
-			new EclipseMoonHelm(provider),
-			new EclipseMoonChestplate(provider),
-			new EclipseMoonTassets(provider),
-		};
+		addChargedItem(new VeracsHelm(provider));
+		addChargedItem(new VeracsBrassard(provider));
+		addChargedItem(new VeracsPlateskirt(provider));
+		addChargedItem(new VeracsFlail(provider));
 
+		// Moons armor set.
+		addChargedItem(new BloodMoonHelm(provider));
+		addChargedItem(new BloodMoonChestplate(provider));
+		addChargedItem(new BloodMoonTassets(provider));
+		addChargedItem(new BlueMoonHelm(provider));
+		addChargedItem(new BlueMoonChestplate(provider));
+		addChargedItem(new BlueMoonTassets(provider));
+		addChargedItem(new EclipseMoonHelm(provider));
+		addChargedItem(new EclipseMoonChestplate(provider));
+		addChargedItem(new EclipseMoonTassets(provider));
+
+		Collection<ChargedItemBase> chargedItems = new LinkedHashSet<>(chargedItemsByItemId.values());
 		store.setChargedItems(chargedItems);
 
-		Map<Integer, ChargedItemBase> byItemId = new HashMap<>();
-		for (ChargedItemBase chargedItem : chargedItems) {
-			for (TriggerItem triggerItem : chargedItem.items) {
-				byItemId.putIfAbsent(triggerItem.itemId, chargedItem);
-			}
-		}
-		chargedItemsByItemId = byItemId;
 
 		// Items overlays.
 		overlayChargedItems = new ChargedItemOverlay(provider, chargedItems);
@@ -522,6 +515,12 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		}
 	}
 
+	private void addChargedItem(ChargedItemBase chargedItem) {
+		for (TriggerItem triggerItem : chargedItem.items) {
+			chargedItemsByItemId.putIfAbsent(triggerItem.itemId, chargedItem);
+		}
+	}
+
 	@Override
 	protected void shutDown() {
 		keyManager.unregisterKeyListener(this);
@@ -530,7 +529,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		overlayManager.remove(overlayChargedItems);
 		chargedItemsInfoboxes.forEach(chargedItemInfobox -> infoBoxManager.removeInfoBox(chargedItemInfobox));
 		chargedItemsInfoboxes.clear();
-		chargedItemsByItemId = Collections.emptyMap();
+		chargedItemsByItemId.clear();
 	}
 
 	@Subscribe
@@ -677,61 +676,9 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		store.onConfigChanged(event);
 	}
 
-	/**
-	 * Allows other plugins to read items' current charges via a {@link PluginMessage}. Post namespace
-	 * "tictac7x-charges", name "charges", with a mutable data map holding "itemIds" (an int[] or a
-	 * collection of Integer). Before {@code post} returns, this plugin adds to that map:
-	 * <ul>
-	 * <li>"charges": a Map&lt;Integer, Integer&gt; of each item id to its charges, -1 if unknown or not a
-	 * tracked item, -2 if unlimited.</li>
-	 * <li>"storage": a Map&lt;Integer, Map&lt;Integer, Integer&gt;&gt; of each item id that stores other items
-	 * (e.g. a toxic blowpipe's darts and Zulrah's scales) to their item ids and quantities.</li>
-	 * </ul>
-	 * <pre>{@code
-	 * Map<String, Object> data = new HashMap<>();
-	 * data.put("itemIds", new int[]{ItemID.TOXIC_BLOWPIPE_LOADED});
-	 * eventBus.post(new PluginMessage("tictac7x-charges", "charges", data));
-	 * Map<?, ?> charges = (Map<Integer, Integer>) data.get("charges");
-	 * Map<?, ?> storage = (Map<Integer, Map<Integer, Integer>>) data.get("storage");
-	 * }</pre>
-	 */
 	@Subscribe
 	public void onPluginMessage(PluginMessage event) {
-		if (!TicTac7xChargesImprovedConfig.group.equals(event.getNamespace()) || !"charges".equals(event.getName())) return;
-
-		Map<String, Object> data = event.getData();
-		Object requested = data.get("itemIds");
-		List<Integer> itemIds = new ArrayList<>();
-		if (requested instanceof int[]) {
-			for (int itemId : (int[]) requested) {
-				itemIds.add(itemId);
-			}
-		} else if (requested instanceof Collection) {
-			for (Object itemId : (Collection<?>) requested) {
-				if (itemId instanceof Integer) {
-					itemIds.add((Integer) itemId);
-				}
-			}
-		} else {
-			return;
-		}
-
-		Map<Integer, Integer> charges = new HashMap<>();
-		Map<Integer, Map<Integer, Integer>> storage = new HashMap<>();
-		for (int itemId : itemIds) {
-			ChargedItemBase chargedItem = chargedItemsByItemId.get(itemId);
-			charges.put(itemId, chargedItem == null ? ChargeId.UNKNOWN : chargedItem.getCharges(itemId));
-			if (chargedItem instanceof ChargedItemWithStorage) {
-				Map<Integer, Integer> stored = new HashMap<>();
-				for (StorageItem storageItem : ((ChargedItemWithStorage) chargedItem).getStorage().getItems()) {
-					stored.merge(storageItem.itemId, storageItem.getQuantity(), Integer::sum);
-				}
-				storage.put(itemId, stored);
-			}
-		}
-
-		data.put("charges", charges);
-		data.put("storage", storage);
+		new PluginMessageProvider(event, chargedItemsByItemId);
 	}
 
 	@Override
