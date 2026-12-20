@@ -22,7 +22,7 @@ public class U_RadasBlessing extends ChargedItem {
         this.triggers.addAll(List.of(
             new OnChatMessage("You have used (?<used>.+) of your (?<total>.+) Kourend Woodland teleports for today.").setDifferenceCharges(),
             new OnChatMessage("You have used (?<used>.+) of your (?<total>.+) Mount Karuulm teleports for today.").setDifferenceCharges(),
-            new OnChatMessage("You have already used your available (?:Kourend Woodland|Mount Karuulm) teleports for today. Try again tomorrow after the blessing has recharged.").setFixedCharges(0),
+            new OnChatMessage("You have already used your available (Kourend Woodland|Mount Karuulm) teleports for today. Try again tomorrow after the blessing has recharged.").setFixedCharges(0),
 
             new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_EASY).setFixedCharges(3),
             new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_MEDIUM).setFixedCharges(5),
