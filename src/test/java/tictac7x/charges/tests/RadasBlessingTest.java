@@ -12,10 +12,13 @@ import tictac7x.charges.item.storage.*;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.when;
 
 public class RadasBlessingTest extends _BaseTest {
     @Test
     public void shouldTrackDailyTeleportsForEachBlessingTier() {
+        when(config.getStorageBank()).thenReturn("");
+
         U_RadasBlessing blessing = new U_RadasBlessing(provider);
         store.setChargedItems(new ChargedItemBase[]{blessing});
 
