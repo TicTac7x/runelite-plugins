@@ -409,6 +409,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new U_SoulBearer(provider),
 			new U_StrangeOldLockpick(provider),
 			new U_TackleBox(provider),
+			new U_RadasBlessing(provider),
 			new U_TeleportCrystal(provider),
 			new U_EternalTeleportCrystal(provider),
 			new U_WateringCan(provider),
