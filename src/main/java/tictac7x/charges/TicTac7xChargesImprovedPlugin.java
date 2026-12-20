@@ -402,6 +402,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new U_MeatPouch(provider),
 			new U_OgreBellows(provider),
 			new U_QuetzalWhistle(provider),
+			new U_RadasBlessing(provider),
 			new U_PlankSack(provider),
 			new U_ReagentPouch(provider),
 			new U_RoyalSeedPod(provider),

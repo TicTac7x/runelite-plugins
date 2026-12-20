@@ -175,6 +175,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
     String ogre_bellows = "ogre_bellows";
     String plank_sack = "plank_sack";
     String quetzal_whistle = "quetzal_whistle";
+    String radas_blessing = "radas_blessing";
     String reagent_pouch = "reagent_pouch";
     String royal_seed_pod = "royal_seed_pod";
     String seed_box = "seed_box";
@@ -1178,6 +1179,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = infoboxes
         ) default boolean quetzalWhistleInfobox() { return true; }
+
+        @ConfigItem(
+            keyName = radas_blessing + _infobox,
+            name = "Rada's blessing",
+            description = "",
+            section = infoboxes
+        ) default boolean radasBlessingInfobox() { return true; }
 
         @ConfigItem(
             keyName = seed_box + _infobox,
@@ -2447,6 +2455,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean quetzalWhistleOverlay() { return true; }
 
         @ConfigItem(
+            keyName = radas_blessing + _overlay,
+            name = "Rada's blessing",
+            description = "",
+            section = overlays
+        ) default boolean radasBlessingOverlay() { return true; }
+
+        @ConfigItem(
             keyName = sanguinesti_staff + _overlay,
             name = "Sanguinesti staff",
             description = "",
@@ -3100,6 +3115,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = ardougne_cloak,
             section = debug
         ) default int getArdougneCloakCharges() { return ChargeId.UNKNOWN; }
+
+        @ConfigItem(
+            keyName = radas_blessing,
+            name = radas_blessing,
+            description = radas_blessing,
+            section = debug
+        ) default int getRadasBlessingCharges() { return ChargeId.UNKNOWN; }
 
         @ConfigItem(
             keyName = magic_cape,
