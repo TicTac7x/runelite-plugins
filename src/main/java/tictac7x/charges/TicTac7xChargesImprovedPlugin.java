@@ -64,12 +64,12 @@ import java.util.concurrent.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.21";
+	public static String pluginVersion = "v0.6.22";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Blowpipe improvements for more precise tracking.<br>" +
-		"<colHIGHLIGHT>* Log basket pitfalls and deadfalls support.<br>" +
-		"<colHIGHLIGHT>* Herb sack improvements."
+		"<colHIGHLIGHT>* Rada's blessing charge tracking.<br>" +
+		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
+		"<colHIGHLIGHT>* Blowpipe, log basket and herb sack improvements."
 	;
 
 	@Inject
