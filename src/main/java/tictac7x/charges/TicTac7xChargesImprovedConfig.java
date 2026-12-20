@@ -509,6 +509,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         ) default boolean masterScrollBookInfobox() { return true; }
 
         @ConfigItem(
+            keyName = radas_blessing + _infobox,
+            name = "Rada's blessing",
+            description = "",
+            section = infoboxes
+        ) default boolean radasBlessingInfobox() { return true; }
+
+        @ConfigItem(
             keyName = reagent_pouch + _infobox,
             name = "Reagent pouch",
             description = "",
@@ -1627,6 +1634,13 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             description = "",
             section = overlays
         ) default boolean masterScrollBookOverlay() { return true; }
+
+        @ConfigItem(
+            keyName = radas_blessing + _overlay,
+            name = "Rada's blessing",
+            description = "",
+            section = overlays
+        ) default boolean radasBlessingOverlay() { return true; }
 
         @ConfigItem(
             keyName = reagent_pouch + _overlay,
