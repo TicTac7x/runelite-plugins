@@ -13,9 +13,9 @@ public class U_RadasBlessing extends ChargedItem {
         super(TicTac7xChargesImprovedConfig.radas_blessing, ItemID.ZEAH_BLESSING_EASY, provider);
 
         this.items = new TriggerItem[]{
-            new TriggerItem(ItemID.ZEAH_BLESSING_EASY),
-            new TriggerItem(ItemID.ZEAH_BLESSING_MEDIUM),
-            new TriggerItem(ItemID.ZEAH_BLESSING_HARD),
+            new TriggerItem(ItemID.ZEAH_BLESSING_EASY).maxCharges(3),
+            new TriggerItem(ItemID.ZEAH_BLESSING_MEDIUM).maxCharges(5),
+            new TriggerItem(ItemID.ZEAH_BLESSING_HARD).maxCharges(3),
         };
 
         this.triggers.addAll(List.of(
