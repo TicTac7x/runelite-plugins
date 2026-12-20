@@ -16,6 +16,7 @@ public class U_RadasBlessing extends ChargedItem {
             new TriggerItem(ItemID.ZEAH_BLESSING_EASY).maxCharges(3),
             new TriggerItem(ItemID.ZEAH_BLESSING_MEDIUM).maxCharges(5),
             new TriggerItem(ItemID.ZEAH_BLESSING_HARD).maxCharges(3),
+            new TriggerItem(ItemID.ZEAH_BLESSING_ELITE).unlimitedCharges(),
         };
 
         this.triggers.addAll(List.of(
@@ -23,9 +24,9 @@ public class U_RadasBlessing extends ChargedItem {
             new OnChatMessage("You have used (?<used>.+) of your (?<total>.+) Mount Karuulm teleports for today.").setDifferenceCharges(),
             new OnChatMessage("You have already used your available (?:Kourend Woodland|Mount Karuulm) teleports for today. Try again tomorrow after the blessing has recharged.").stringConsumer(message -> setCharges(0)),
 
-            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_EASY).consumer(() -> setCharges(3)),
-            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_MEDIUM).consumer(() -> setCharges(5)),
-            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_HARD).consumer(() -> setCharges(3))
+            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_EASY).setFixedCharges(3),
+            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_MEDIUM).setFixedCharges(5),
+            new OnResetDaily().specificItem(ItemID.ZEAH_BLESSING_HARD).setFixedCharges(3)
         ));
     }
 }
