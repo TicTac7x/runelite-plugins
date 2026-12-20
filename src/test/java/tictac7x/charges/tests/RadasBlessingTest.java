@@ -4,6 +4,7 @@ import net.runelite.api.ChatMessageType;
 import net.runelite.api.gameval.*;
 import org.junit.Test;
 import tictac7x.charges.events.CustomChatMessage;
+import tictac7x.charges.events.CustomItemContainerChanged;
 import tictac7x.charges.item.ChargedItemBase;
 import tictac7x.charges.items.utils.U_RadasBlessing;
 import tictac7x.charges.item.storage.*;
