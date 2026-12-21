@@ -13,7 +13,7 @@ import java.util.*;
  * Provides item charge and storage information to other plugins through PluginMessage.
  *
  * Expects a message with namespace "tictac7x-charges", name "charges", and an "itemIds"
- * value containing an int[], a collection of integers, or a comma-separated string.
+ * value containing an integer, an int[], a collection of integers, or a comma-separated string.
  *
  * Adds two entries to the message data:
  * - "charges": Map of item IDs to their charges. Unknown items return -1; unlimited items return -2.
@@ -48,7 +48,9 @@ public class PluginMessageProvider {
         Object requested = data.get("itemIds");
         List<Integer> itemIds = new ArrayList<>();
 
-        if (requested instanceof int[]) {
+        if (requested instanceof Integer) {
+            itemIds.add((Integer) requested);
+        } else if (requested instanceof int[]) {
             for (int itemId : (int[]) requested) {
                 itemIds.add(itemId);
             }

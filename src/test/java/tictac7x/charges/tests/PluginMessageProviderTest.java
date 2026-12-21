@@ -94,13 +94,25 @@ public class PluginMessageProviderTest extends _BaseTest {
     }
 
     @Test
-    public void ignoresUnsupportedItemIdsType() {
+    public void provideSingleInteger() {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow()});
         Map<String, Object> data = data(ItemID.CRYSTAL_BOW);
 
         provider.provide(event(data));
 
         assertEquals(ItemID.CRYSTAL_BOW, data.get("itemIds"));
+        assertEquals(Map.of(ItemID.CRYSTAL_BOW, 25), data.get("charges"));
+        assertEquals(Collections.emptyMap(), data.get("storage"));
+    }
+
+    @Test
+    public void ignoresUnsupportedItemIdsType() {
+        PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow()});
+        Map<String, Object> data = data((long) ItemID.CRYSTAL_BOW);
+
+        provider.provide(event(data));
+
+        assertEquals((long) ItemID.CRYSTAL_BOW, data.get("itemIds"));
         assertFalse(data.containsKey("charges"));
         assertFalse(data.containsKey("storage"));
     }
