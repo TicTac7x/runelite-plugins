@@ -76,7 +76,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
             !isChargedItemOverlayEnabled(chargedItem.get()) ||
 
             // Infinity charges hidden.
-            !provider.config.showUnlimited() && chargedItem.get().getChargesString(itemId).equals(INFINITE_SYMBOL) ||
+            !provider.config.showUnlimited() && chargedItem.get().getChargesString(itemId, true).equals(INFINITE_SYMBOL) ||
             !provider.config.showUnlimited() && triggerItem.get().fixedCharges.isPresent() && triggerItem.get().fixedCharges.get().equals(ChargeId.UNLIMITED) ||
 
             // Hide overlays in bank.
@@ -87,7 +87,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         ) return;
 
         // Get default charges from charged item.
-        String charges = chargedItem.get().getChargesString(itemId);
+        String charges = chargedItem.get().getChargesString(itemId, true);
         Color color = chargedItem.get().getTextColor(itemId);
 
         graphics.setFont(FontManager.getRunescapeSmallFont());
@@ -119,7 +119,7 @@ public class ChargedItemOverlay extends WidgetItemOverlay {
         charges_component.setColor(color);
 
         // Override for bank items.
-        if (isBankWidget(widgetItem) && !chargedItem.get().getChargesString(itemId).equals("?")) {
+        if (isBankWidget(widgetItem) && !chargedItem.get().getChargesString(itemId, true).equals("?")) {
             charges_component.setColor(provider.config.getColorDefault());
         }
 
