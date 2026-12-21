@@ -1,5 +1,6 @@
 package tictac7x.charges.tests;
 
+import net.runelite.api.gameval.ItemID;
 import net.runelite.client.events.PluginMessage;
 import org.junit.Test;
 import tictac7x.charges.TicTac7xChargesImprovedConfig;
@@ -17,74 +18,78 @@ import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 public class PluginMessageProviderTest {
-    private static final int ITEM_ID = 100;
-    private static final int SECOND_ITEM_ID = 101;
-
     @Test
     public void provideIntArray() {
-        ChargedItemBase chargedItem = chargedItem(ITEM_ID);
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem});
-        Map<String, Object> data = data(new int[]{ITEM_ID, 999});
+        ChargedItemBase crystalBow = crystalBow();
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{crystalBow});
+        Map<String, Object> data = data(new int[]{ItemID.CRYSTAL_BOW, ItemID.COINS_995});
 
         provider.provide(event(data));
 
-        assertEquals(Map.of(ITEM_ID, 25, 999, ChargeId.UNKNOWN), data.get("charges"));
+        assertEquals(Map.of(ItemID.CRYSTAL_BOW, 25, ItemID.COINS_995, ChargeId.UNKNOWN), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
     }
 
     @Test
     public void provideIntegerCollection() {
-        ChargedItemBase chargedItem = chargedItem(ITEM_ID, SECOND_ITEM_ID);
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem});
-        Map<String, Object> data = data(Arrays.asList(ITEM_ID, "invalid", SECOND_ITEM_ID));
+        ChargedItemBase crystalBow = crystalBow();
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{crystalBow});
+        Map<String, Object> data = data(Arrays.asList(ItemID.CRYSTAL_BOW, "invalid", ItemID.CRYSTAL_BOW_2500));
 
         provider.provide(event(data));
 
-        assertEquals(Map.of(ITEM_ID, 25, SECOND_ITEM_ID, 25), data.get("charges"));
+        assertEquals(Map.of(ItemID.CRYSTAL_BOW, 25, ItemID.CRYSTAL_BOW_2500, 25), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
     }
 
     @Test
     public void provideCommaSeparatedString() {
-        ChargedItemBase chargedItem = chargedItem(ITEM_ID, SECOND_ITEM_ID);
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem});
-        Map<String, Object> data = data(" " + ITEM_ID + ", invalid, " + SECOND_ITEM_ID + ", , 999 ");
+        ChargedItemBase crystalBow = crystalBow();
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{crystalBow});
+        Map<String, Object> data = data(" " + ItemID.CRYSTAL_BOW + ", invalid, " + ItemID.CRYSTAL_BOW_2500 + ", , " + ItemID.COINS_995);
 
         provider.provide(event(data));
 
-        assertEquals(Map.of(ITEM_ID, 25, SECOND_ITEM_ID, 25, 999, ChargeId.UNKNOWN), data.get("charges"));
+        assertEquals(Map.of(
+            ItemID.CRYSTAL_BOW, 25,
+            ItemID.CRYSTAL_BOW_2500, 25,
+            ItemID.COINS_995, ChargeId.UNKNOWN
+        ), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
     }
 
     @Test
     public void provideStorageContents() {
-        ChargedItemWithStorage chargedItem = mock(ChargedItemWithStorage.class);
-        chargedItem.items = new TriggerItem[]{new TriggerItem(ITEM_ID)};
-        when(chargedItem.getCharges(ITEM_ID)).thenReturn(7);
+        ChargedItemWithStorage herbSack = mock(ChargedItemWithStorage.class);
+        herbSack.items = new TriggerItem[]{new TriggerItem(ItemID.SLAYER_HERB_SACK)};
+        when(herbSack.getCharges(ItemID.SLAYER_HERB_SACK)).thenReturn(7);
 
         StorageItems storageItems = new StorageItems();
-        storageItems.put(new StorageItem(200, 3));
-        storageItems.put(new StorageItem(201, 5));
-        when(chargedItem.getStorage()).thenReturn(storageItems);
+        storageItems.put(new StorageItem(ItemID.UNIDENTIFIED_GUAM, 3));
+        storageItems.put(new StorageItem(ItemID.UNIDENTIFIED_MARENTILL, 5));
+        when(herbSack.getStorage()).thenReturn(storageItems);
 
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem});
-        Map<String, Object> data = data(new int[]{ITEM_ID});
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{herbSack});
+        Map<String, Object> data = data(new int[]{ItemID.SLAYER_HERB_SACK});
 
         provider.provide(event(data));
 
-        assertEquals(Map.of(ITEM_ID, 7), data.get("charges"));
-        assertEquals(Map.of(ITEM_ID, Map.of(200, 3, 201, 5)), data.get("storage"));
+        assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, 7), data.get("charges"));
+        assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, Map.of(
+            ItemID.UNIDENTIFIED_GUAM, 3,
+            ItemID.UNIDENTIFIED_MARENTILL, 5
+        )), data.get("storage"));
     }
 
     @Test
     public void ignoresMessagesThatDoNotMatch() {
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem(ITEM_ID)});
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{crystalBow()});
 
-        Map<String, Object> wrongNamespace = data(new int[]{ITEM_ID});
+        Map<String, Object> wrongNamespace = data(new int[]{ItemID.CRYSTAL_BOW});
         provider.provide(new PluginMessage("other-plugin", "charges", wrongNamespace));
         assertFalse(wrongNamespace.containsKey("charges"));
 
-        Map<String, Object> wrongName = data(new int[]{ITEM_ID});
+        Map<String, Object> wrongName = data(new int[]{ItemID.CRYSTAL_BOW});
         provider.provide(new PluginMessage(TicTac7xChargesImprovedConfig.group, "other", wrongName));
         assertFalse(wrongName.containsKey("charges"));
 
@@ -95,23 +100,24 @@ public class PluginMessageProviderTest {
 
     @Test
     public void ignoresUnsupportedItemIdsType() {
-        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{chargedItem(ITEM_ID)});
-        Map<String, Object> data = data(ITEM_ID);
+        PluginMessageProvider provider = new PluginMessageProvider(new ChargedItemBase[]{crystalBow()});
+        Map<String, Object> data = data(ItemID.CRYSTAL_BOW);
 
         provider.provide(event(data));
 
-        assertEquals(ITEM_ID, data.get("itemIds"));
+        assertEquals(ItemID.CRYSTAL_BOW, data.get("itemIds"));
         assertFalse(data.containsKey("charges"));
         assertFalse(data.containsKey("storage"));
     }
 
-    private ChargedItemBase chargedItem(int... itemIds) {
-        ChargedItemBase chargedItem = mock(ChargedItemBase.class);
-        chargedItem.items = Arrays.stream(itemIds)
-            .mapToObj(TriggerItem::new)
-            .toArray(TriggerItem[]::new);
-        when(chargedItem.getCharges(anyInt())).thenReturn(25);
-        return chargedItem;
+    private ChargedItemBase crystalBow() {
+        ChargedItemBase crystalBow = mock(ChargedItemBase.class);
+        crystalBow.items = new TriggerItem[]{
+            new TriggerItem(ItemID.CRYSTAL_BOW),
+            new TriggerItem(ItemID.CRYSTAL_BOW_2500)
+        };
+        when(crystalBow.getCharges(anyInt())).thenReturn(25);
+        return crystalBow;
     }
 
     private Map<String, Object> data(Object itemIds) {
