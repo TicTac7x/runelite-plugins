@@ -18,14 +18,14 @@ public class PluginMessageProviderTest extends _BaseTest {
     public void provideIntArray() {
         W_CrystalBow crystalBow = crystalBow();
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow});
-        Map<String, Object> data = data(new int[]{ItemID.CRYSTAL_BOW, ItemID.CRYSTAL_BOW_2500, ItemID.COINS_995});
+        Map<String, Object> data = data(new int[]{ItemID.CRYSTAL_BOW, ItemID.CRYSTAL_BOW_2500, ItemID.COINS});
 
         provider.provide(event(data));
 
         assertEquals(Map.of(
             ItemID.CRYSTAL_BOW, 25,
             ItemID.CRYSTAL_BOW_2500, 2500,
-            ItemID.COINS_995, ChargeId.UNKNOWN
+            ItemID.COINS, ChargeId.UNKNOWN
         ), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
     }
@@ -46,14 +46,14 @@ public class PluginMessageProviderTest extends _BaseTest {
     public void provideCommaSeparatedString() {
         W_CrystalBow crystalBow = crystalBow();
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow});
-        Map<String, Object> data = data(" " + ItemID.CRYSTAL_BOW + ", invalid, " + ItemID.CRYSTAL_BOW_2500 + ", , " + ItemID.COINS_995);
+        Map<String, Object> data = data(" " + ItemID.CRYSTAL_BOW + ", invalid, " + ItemID.CRYSTAL_BOW_2500 + ", , " + ItemID.COINS);
 
         provider.provide(event(data));
 
         assertEquals(Map.of(
             ItemID.CRYSTAL_BOW, 25,
             ItemID.CRYSTAL_BOW_2500, 2500,
-            ItemID.COINS_995, ChargeId.UNKNOWN
+            ItemID.COINS, ChargeId.UNKNOWN
         ), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
     }
@@ -69,7 +69,7 @@ public class PluginMessageProviderTest extends _BaseTest {
 
         provider.provide(event(data));
 
-        assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, ChargeId.UNKNOWN), data.get("charges"));
+        assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, 8), data.get("charges"));
         assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, Map.of(
             ItemID.UNIDENTIFIED_GUAM, 3,
             ItemID.UNIDENTIFIED_MARENTILL, 5
