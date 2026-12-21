@@ -5,7 +5,6 @@ import com.google.gson.*;
 import com.google.inject.*;
 import net.runelite.api.*;
 import net.runelite.api.events.*;
-import net.runelite.api.gameval.*;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.widgets.*;
 import net.runelite.client.*;
@@ -28,7 +27,6 @@ import tictac7x.charges.events.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.overlays.*;
 import tictac7x.charges.item.storage.*;
-import tictac7x.charges.item.triggers.TriggerItem;
 import tictac7x.charges.items.barrows.*;
 import tictac7x.charges.items.boots.*;
 import tictac7x.charges.items.capes.*;
@@ -56,7 +54,6 @@ import tictac7x.charges.store.ids.*;
 import javax.inject.Inject;
 import java.awt.event.*;
 import java.util.*;
-import java.util.concurrent.*;
 
 @PluginDescriptor(
 	name = "Item Charges Improved",
@@ -686,7 +683,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	@Subscribe
 	public void onPluginMessage(PluginMessage event) {
-		pluginMessageProvider.provide(event);
+		pluginMessageProvider.onPluginMessage(event);
 	}
 
 	@Override

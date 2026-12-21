@@ -37,7 +37,7 @@ public class PluginMessageProvider {
         }
     }
 
-    public void provide(PluginMessage event) {
+    public void onPluginMessage(PluginMessage event) {
         if (
             !TicTac7xChargesImprovedConfig.group.equals(event.getNamespace()) ||
             !"charges".equals(event.getName()) ||

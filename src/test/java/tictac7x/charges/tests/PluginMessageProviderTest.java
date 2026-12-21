@@ -20,7 +20,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow});
         Map<String, Object> data = data(new int[]{ItemID.CRYSTAL_BOW, ItemID.CRYSTAL_BOW_2500, ItemID.COINS});
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals(Map.of(
             ItemID.CRYSTAL_BOW, 25,
@@ -36,7 +36,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow});
         Map<String, Object> data = data(Arrays.asList(ItemID.CRYSTAL_BOW, "invalid", ItemID.CRYSTAL_BOW_2500));
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals(Map.of(ItemID.CRYSTAL_BOW, 25, ItemID.CRYSTAL_BOW_2500, 2500), data.get("charges"));
         assertEquals(Collections.emptyMap(), data.get("storage"));
@@ -48,7 +48,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow});
         Map<String, Object> data = data(" " + ItemID.CRYSTAL_BOW + ", invalid, " + ItemID.CRYSTAL_BOW_2500 + ", , " + ItemID.COINS);
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals(Map.of(
             ItemID.CRYSTAL_BOW, 25,
@@ -67,7 +67,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{herbSack});
         Map<String, Object> data = data(new int[]{ItemID.SLAYER_HERB_SACK});
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, 8), data.get("charges"));
         assertEquals(Map.of(ItemID.SLAYER_HERB_SACK, Map.of(
@@ -81,15 +81,15 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow()});
 
         Map<String, Object> wrongNamespace = data(new int[]{ItemID.CRYSTAL_BOW});
-        provider.provide(new PluginMessage("other-plugin", "charges", wrongNamespace));
+        provider.onPluginMessage(new PluginMessage("other-plugin", "charges", wrongNamespace));
         assertFalse(wrongNamespace.containsKey("charges"));
 
         Map<String, Object> wrongName = data(new int[]{ItemID.CRYSTAL_BOW});
-        provider.provide(new PluginMessage(TicTac7xChargesImprovedConfig.group, "other", wrongName));
+        provider.onPluginMessage(new PluginMessage(TicTac7xChargesImprovedConfig.group, "other", wrongName));
         assertFalse(wrongName.containsKey("charges"));
 
         Map<String, Object> missingItemIds = new HashMap<>();
-        provider.provide(event(missingItemIds));
+        provider.onPluginMessage(event(missingItemIds));
         assertFalse(missingItemIds.containsKey("charges"));
     }
 
@@ -98,7 +98,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow()});
         Map<String, Object> data = data(ItemID.CRYSTAL_BOW);
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals(ItemID.CRYSTAL_BOW, data.get("itemIds"));
         assertEquals(Map.of(ItemID.CRYSTAL_BOW, 25), data.get("charges"));
@@ -110,7 +110,7 @@ public class PluginMessageProviderTest extends _BaseTest {
         PluginMessageProvider provider = new PluginMessageProvider(new tictac7x.charges.item.ChargedItemBase[]{crystalBow()});
         Map<String, Object> data = data((long) ItemID.CRYSTAL_BOW);
 
-        provider.provide(event(data));
+        provider.onPluginMessage(event(data));
 
         assertEquals((long) ItemID.CRYSTAL_BOW, data.get("itemIds"));
         assertFalse(data.containsKey("charges"));
