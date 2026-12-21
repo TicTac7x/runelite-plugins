@@ -28,6 +28,7 @@ import tictac7x.charges.events.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.overlays.*;
 import tictac7x.charges.item.storage.*;
+import tictac7x.charges.item.triggers.TriggerItem;
 import tictac7x.charges.items.barrows.*;
 import tictac7x.charges.items.boots.*;
 import tictac7x.charges.items.capes.*;
@@ -125,6 +126,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	private ChargedItemBase[] chargedItems;
 	private List<InfoBox> chargedItemsInfoboxes = new ArrayList<>();
+	private PluginMessageProvider pluginMessageProvider;
 
 
 	public static String INFINITE_SYMBOL = OSType.getOSType() == OSType.MacOS ? "inf" : "∞";
@@ -507,6 +509,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		};
 
 		store.setChargedItems(chargedItems);
+		pluginMessageProvider = new PluginMessageProvider(chargedItems);
 
 		// Items overlays.
 		overlayChargedItems = new ChargedItemOverlay(provider, chargedItems);
@@ -678,6 +681,11 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event) {
 		store.onConfigChanged(event);
+	}
+
+	@Subscribe
+	public void onPluginMessage(PluginMessage event) {
+		pluginMessageProvider.provide(event);
 	}
 
 	@Override
