@@ -5,7 +5,6 @@ import com.google.gson.*;
 import com.google.inject.*;
 import net.runelite.api.*;
 import net.runelite.api.events.*;
-import net.runelite.api.gameval.*;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.widgets.*;
 import net.runelite.client.*;
@@ -55,7 +54,6 @@ import tictac7x.charges.store.ids.*;
 import javax.inject.Inject;
 import java.awt.event.*;
 import java.util.*;
-import java.util.concurrent.*;
 
 @PluginDescriptor(
 	name = "Item Charges Improved",
@@ -64,12 +62,12 @@ import java.util.concurrent.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.21";
+	public static String pluginVersion = "v0.6.22";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Blowpipe improvements for more precise tracking.<br>" +
-		"<colHIGHLIGHT>* Log basket pitfalls and deadfalls support.<br>" +
-		"<colHIGHLIGHT>* Herb sack improvements."
+		"<colHIGHLIGHT>* Rada's blessing charge tracking.<br>" +
+		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
+		"<colHIGHLIGHT>* Plugin message support for sharing item charges with other plugins.";
 	;
 
 	@Inject
@@ -126,6 +124,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	private ChargedItemBase[] chargedItems;
 	private List<InfoBox> chargedItemsInfoboxes = new ArrayList<>();
+	private PluginMessageProvider pluginMessageProvider;
 
 
 	public static String INFINITE_SYMBOL = OSType.getOSType() == OSType.MacOS ? "inf" : "∞";
@@ -402,6 +401,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 			new U_MeatPouch(provider),
 			new U_OgreBellows(provider),
 			new U_QuetzalWhistle(provider),
+			new U_RadasBlessing(provider),
 			new U_PlankSack(provider),
 			new U_ReagentPouch(provider),
 			new U_RoyalSeedPod(provider),
@@ -507,6 +507,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		};
 
 		store.setChargedItems(chargedItems);
+		pluginMessageProvider = new PluginMessageProvider(chargedItems);
 
 		// Items overlays.
 		overlayChargedItems = new ChargedItemOverlay(provider, chargedItems);
@@ -678,6 +679,11 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event) {
 		store.onConfigChanged(event);
+	}
+
+	@Subscribe
+	public void onPluginMessage(PluginMessage event) {
+		pluginMessageProvider.onPluginMessage(event);
 	}
 
 	@Override
