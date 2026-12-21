@@ -1,5 +1,6 @@
 package tictac7x.charges.tests;
 
+import com.google.gson.JsonObject;
 import net.runelite.api.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
@@ -194,23 +195,6 @@ public class ToxicBlowpipeTest extends _BaseTest {
         assertFalse(synced.isEstimate());
         for (int i = 0; i < 4; i++) synced.removeExpected(ItemID.AMETHYST_DART, 20, 100);
         assertEquals(18, synced.getStorage().count(ItemID.AMETHYST_DART));
-    }
-
-    @Test
-    public void staleOwedIsIgnoredWhenChargesAreExact() {
-        // Charges marked exact but a leftover owed entry in the config: the entry must not be used.
-        configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._exact, "true");
-        configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed, "{\"" + ItemID.AMETHYST_DART + "\":80}");
-
-        W_ToxicBlowpipe blowpipe = new W_ToxicBlowpipe(provider);
-        store.setChargedItems(new ChargedItemBase[]{blowpipe});
-        inventory(new StorageItem(ItemID.TOXIC_BLOWPIPE_LOADED, 1));
-        blowpipe.storage.put(ItemID.SNAKEBOSS_SCALE, 30);
-        blowpipe.storage.put(ItemID.AMETHYST_DART, 20);
-
-        assertFalse(blowpipe.isEstimate());
-        blowpipe.removeExpected(ItemID.AMETHYST_DART, 20, 100);
-        assertEquals(20, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
     }
 
     @Test

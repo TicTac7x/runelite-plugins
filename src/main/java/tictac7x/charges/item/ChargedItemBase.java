@@ -22,8 +22,6 @@ public abstract class ChargedItemBase {
     public TriggerItem[] items = new TriggerItem[]{};
     public List<TriggerBase> triggers = new ArrayList<>();
 
-
-
     public boolean inInventory = false;
     public boolean inEquipment = false;
 
@@ -33,9 +31,7 @@ public abstract class ChargedItemBase {
     // is consumed once a full one is owed. From then on the charges are an estimate until the
     // item is synced with the game again (markExact). Persisted so a client restart does not
     // drop the partial use.
-    private final Map<Integer, Integer> owed = new HashMap<>();
-    // false while the charges are an estimate, i.e. expected use has been applied since the last sync with the game.
-    private boolean exact;
+    private final Map<Integer, Integer> owedItems = new HashMap<>();
     private boolean estimateAnnounced = false;
 
     public ChargedItemBase(
@@ -44,11 +40,8 @@ public abstract class ChargedItemBase {
         Provider provider
     ) {
         this.provider = provider;
-
         this.itemId = itemId;
         this.configKey = configKey;
-        Optional<String> exactConfig = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact));
-        this.exact = exactConfig.isEmpty() || Boolean.parseBoolean(exactConfig.get());
         loadOwed();
     }
 
@@ -57,19 +50,18 @@ public abstract class ChargedItemBase {
      * to use the item (2 out of 3 attacks use a scale, 20 out of 100 shots lose a dart with an
      * assembler) and return how many whole units are owed now. Marks the charges as an estimate.
      */
-    protected int owe(int itemId, int useChance, int chanceOutOf) {
+    protected int oweItem(int itemId, int useChance, int chanceOutOf) {
         if (useChance <= 0) return 0;
 
-        int total = owed.getOrDefault(itemId, 0) + useChance;
-        owed.put(itemId, total % chanceOutOf);
+        int total = owedItems.getOrDefault(itemId, 0) + useChance;
+        owedItems.put(itemId, total % chanceOutOf);
         saveOwed();
-        setExact(false);
 
         return total / chanceOutOf;
     }
 
     public boolean owes(int itemId) {
-        return owed.containsKey(itemId);
+        return owedItems.containsKey(itemId);
     }
 
     /**
@@ -77,7 +69,7 @@ public abstract class ChargedItemBase {
      * without claiming the charges are exact.
      */
     protected void resetOwed(int itemId) {
-        if (owed.remove(itemId) != null) {
+        if (owedItems.remove(itemId) != null) {
             saveOwed();
         }
     }
@@ -86,57 +78,45 @@ public abstract class ChargedItemBase {
      * The charges are known to match the game, for example after a Check message.
      */
     public void markExact() {
-        if (!owed.isEmpty()) {
-            owed.clear();
-            saveOwed();
-        }
-        setExact(true);
+        owedItems.clear();
+        saveOwed();
     }
 
     private void loadOwed() {
-        owed.clear();
-        // Nothing can be owed while the charges are exact.
-        if (exact) return;
+        owedItems.clear();
 
         try {
-            String json = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._owed);
-            if (json == null) return;
+            Optional<String> json = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._owed));
+            if (json.isEmpty()) return;
 
-            for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(json).getAsJsonObject().entrySet()) {
+            for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(json.get()).getAsJsonObject().entrySet()) {
                 int value = entry.getValue().getAsInt();
                 if (value > 0) {
-                    owed.put(Integer.parseInt(entry.getKey()), value);
+                    owedItems.put(Integer.parseInt(entry.getKey()), value);
                 }
             }
         } catch (Exception ignored) {
-            owed.clear();
+            owedItems.clear();
         }
     }
 
     private void saveOwed() {
         String key = configKey + TicTac7xChargesImprovedConfig._owed;
 
-        if (owed.isEmpty()) {
+        if (owedItems.isEmpty()) {
             provider.configManager.unsetConfiguration(TicTac7xChargesImprovedConfig.group, key);
             return;
         }
 
         JsonObject json = new JsonObject();
-        for (Map.Entry<Integer, Integer> entry : owed.entrySet()) {
+        for (Map.Entry<Integer, Integer> entry : owedItems.entrySet()) {
             json.addProperty(String.valueOf(entry.getKey()), entry.getValue());
         }
         provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, key, provider.gson.toJson(json));
     }
 
-    private void setExact(boolean value) {
-        if (exact == value) return;
-
-        exact = value;
-        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey + TicTac7xChargesImprovedConfig._exact, String.valueOf(value));
-    }
-
     public boolean isEstimate() {
-        return !exact;
+        return !owedItems.isEmpty();
     }
 
     protected String markEstimate(String charges) {

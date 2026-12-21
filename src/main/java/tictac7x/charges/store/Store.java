@@ -537,10 +537,13 @@ public class Store {
         allItems.addAll(inventory.getItems());
         allItems.addAll(equipment.getItems());
 
-        String[] storageBank = provider.config.getStorageBank().split(",");
-        for (String bankItemId : storageBank) {
-            allItems.add(new StorageItem(Integer.parseInt(bankItemId)));
+        String storageBank = provider.config.getStorageBank();
+        if (!storageBank.isEmpty()) {
+            for (String bankItemId : storageBank.split(",")) {
+                allItems.add(new StorageItem(Integer.parseInt(bankItemId)));
+            }
         }
+
         return allItems;
     }
 

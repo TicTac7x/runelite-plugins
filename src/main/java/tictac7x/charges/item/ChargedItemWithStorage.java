@@ -53,7 +53,7 @@ public class ChargedItemWithStorage extends ChargedItemBase {
      * chanceOutOf chance to use it. See ChargedItemBase#owe.
      */
     public void removeExpected(int storageItemId, int useChance, int chanceOutOf) {
-        int quantity = owe(storageItemId, useChance, chanceOutOf);
+        int quantity = oweItem(storageItemId, useChance, chanceOutOf);
         if (quantity > 0) {
             storage.remove(storageItemId, quantity);
         }

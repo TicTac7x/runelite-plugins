@@ -85,7 +85,7 @@ public class ChargedItem extends ChargedItemBase {
      * chanceOutOf chance to use a charge. See ChargedItemBase#owe.
      */
     public void decreaseChargesExpected(int useChance, int chanceOutOf) {
-        int charges = owe(itemId, useChance, chanceOutOf);
+        int charges = oweItem(itemId, useChance, chanceOutOf);
         if (charges > 0) {
             decreaseCharges(charges);
         }
