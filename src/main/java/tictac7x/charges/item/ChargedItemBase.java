@@ -142,9 +142,11 @@ public abstract class ChargedItemBase {
 
     public String getChargesString(int itemId, boolean minified) {
         int charges = getCharges(itemId);
-        String chargesString = minified
+        String chargesString = charges == ChargeId.UNLIMITED || charges == ChargeId.UNKNOWN
             ? TicTac7xChargesImprovedPlugin.getChargesMinified(charges)
-            : String.valueOf(charges);
+            : minified
+                ? TicTac7xChargesImprovedPlugin.getChargesMinified(charges)
+                : String.valueOf(charges);
 
         return markEstimate(chargesString);
     }
