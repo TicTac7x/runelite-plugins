@@ -41,12 +41,7 @@ public class _BarrowsItem extends ChargedItem {
     }
 
     @Override
-    public String getChargesString(int itemId) {
-        return getLongChargesString(itemId);
-    }
-
-    @Override
-    public String getLongChargesString(int itemId) {
+    public String getChargesString(int itemId, boolean minified) {
         int charges = getCharges(itemId);
 
         switch (provider.config.combatTimeDegradableStyle()) {
@@ -57,13 +52,13 @@ public class _BarrowsItem extends ChargedItem {
                 return String.format("%.1fh", hours).replaceAll("\\.0", "");
             case CHARGES:
             default:
-                return super.getChargesString(itemId);
+                return super.getChargesString(itemId, minified);
         }
     }
 
     @Override
     public String getTotalChargesString() {
-        return getChargesString(itemId);
+        return getChargesString(itemId, false);
     }
 
     @Override
