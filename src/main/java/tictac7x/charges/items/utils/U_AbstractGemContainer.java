@@ -75,6 +75,7 @@ public abstract class U_AbstractGemContainer extends ChargedItemWithStorage {
 
             // Check or empty partially to inventory.
             new OnChatMessage(checkRegex).matcherConsumer(m -> {
+                storage.clear();
                 for (StorableItem storableGem : storableGems) {
                     storage.put(storableGem.itemId, Integer.parseInt(m.group(getStorableGemGroupName(storableGem))));
                 }

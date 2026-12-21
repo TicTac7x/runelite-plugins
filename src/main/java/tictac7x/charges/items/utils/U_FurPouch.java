@@ -58,7 +58,7 @@ public class U_FurPouch extends ChargedItemWithStorage {
                 if (quantity == 0) {
                     storage.clear();
                 } else if (storage.getCharges() != quantity) {
-                    storage.setUnknown();
+                    storage.setUnknown(true);
                 }
             }),
 

@@ -1,6 +1,7 @@
 package tictac7x.charges.item;
 
 import com.google.gson.*;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.client.ui.*;
 import net.runelite.client.util.*;
 import tictac7x.charges.*;
@@ -152,7 +153,7 @@ public abstract class ChargedItemBase {
         // Unknown.
         if (charges == ChargeId.UNKNOWN) return "?";
 
-        return String.valueOf(charges);
+        return markEstimate(String.valueOf(charges));
     }
 
     public String getTotalChargesString() {

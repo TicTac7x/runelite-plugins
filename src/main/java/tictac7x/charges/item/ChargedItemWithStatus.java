@@ -56,6 +56,10 @@ public class ChargedItemWithStatus extends ChargedItem {
     public Color getTextColor(int itemId) {
         Color defaultColor = super.getTextColor(itemId);
 
+        if (defaultColor == provider.config.getColorUnknown()) {
+            return provider.config.getColorUnknown();
+        }
+
         if (defaultColor == provider.config.getColorEmpty() || isDeactivated()) {
             return provider.config.getColorEmpty();
         }
@@ -70,6 +74,10 @@ public class ChargedItemWithStatus extends ChargedItem {
     @Override
     public Color getTotalTextColor() {
         Color defaultColor = super.getTotalTextColor();
+
+        if (defaultColor == provider.config.getColorUnknown()) {
+            return provider.config.getColorUnknown();
+        }
 
         if (defaultColor == provider.config.getColorEmpty() || isDeactivated()) {
             return provider.config.getColorEmpty();

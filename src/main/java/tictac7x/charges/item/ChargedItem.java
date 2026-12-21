@@ -1,5 +1,6 @@
 package tictac7x.charges.item;
 
+import net.runelite.api.gameval.ItemID;
 import tictac7x.charges.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
@@ -49,11 +50,19 @@ public class ChargedItem extends ChargedItemBase {
             }
         }
 
+        if (getChargesFromConfig() == ChargeId.UNKNOWN) {
+            return ChargeId.UNKNOWN;
+        }
+
         try {
-            if (getChargesFromConfig() == ChargeId.UNKNOWN && fixedItemsFound) {
-                return equipmentFixedCharges > 0 ?
-                    equipmentFixedCharges :
-                    totalFixedCharges;
+            if (getChargesFromConfig() == ChargeId.UNKNOWN ) {
+                if (fixedItemsFound) {
+                    return equipmentFixedCharges > 0 ?
+                            equipmentFixedCharges :
+                            totalFixedCharges;
+                } else {
+                    return ChargeId.UNKNOWN;
+                }
             }
         } catch (Exception ignored) {}
 

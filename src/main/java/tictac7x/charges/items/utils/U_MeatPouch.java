@@ -50,7 +50,7 @@ public class U_MeatPouch extends ChargedItemWithStorage {
                 if (quantity == 0) {
                     storage.clear();
                 } else if (storage.getCharges() != quantity) {
-                    storage.setUnknown();
+                    storage.setUnknown(true);
                 }
             }),
 

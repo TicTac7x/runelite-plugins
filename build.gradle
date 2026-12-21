@@ -30,7 +30,7 @@ dependencies {
 }
 
 group = 'tictac7x-charges'
-version = 'v0.6.22'
+version = 'v0.6.23'
 
 
 tasks.withType(JavaCompile).configureEach {
