@@ -9,7 +9,7 @@ public class ChargedItemWithStorageMultipleCharges extends ChargedItemWithStorag
     }
 
     @Override
-    public String getChargesString(int itemId) {
+    public String getChargesString(int itemId, boolean minified) {
         return getTotalChargesString();
     }
 
