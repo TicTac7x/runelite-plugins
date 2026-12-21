@@ -69,7 +69,8 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
 		"<colHIGHLIGHT>* Rada's blessing charge tracking.<br>" +
-		"<colHIGHLIGHT>* Group Ironman storage overlay option."
+		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
+		"<colHIGHLIGHT>* Plugin message support for sharing item charges with other plugins.";
 	;
 
 	@Inject
