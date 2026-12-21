@@ -151,9 +151,4 @@ public class ChargedItemWithStorage extends ChargedItemBase {
         storage.loadStorage();
     }
 
-    @Override
-    public void markExact() {
-        storage.setUnknown(false);
-        super.markExact();
-    }
 }

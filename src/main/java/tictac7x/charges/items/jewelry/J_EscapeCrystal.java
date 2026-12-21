@@ -96,7 +96,7 @@ public class J_EscapeCrystal extends ChargedItemWithStatus {
 
     @Override
     public Color getTotalTextColor() {
-        if (super.getTotalTextColor() == provider.config.getColorUnknown()) {
+        if (provider.config.getColorUnknown().equals(super.getTotalTextColor())) {
             return provider.config.getColorUnknown();
         } else {
             return isAboutToActivate() ? Color.YELLOW : isActivated() ? provider.config.getColorActivated() : provider.config.getColorEmpty();
