@@ -50,10 +50,14 @@ public class ChargedItem extends ChargedItemBase {
         }
 
         try {
-            if (getChargesFromConfig() == ChargeId.UNKNOWN && fixedItemsFound) {
-                return equipmentFixedCharges > 0 ?
-                    equipmentFixedCharges :
-                    totalFixedCharges;
+            if (getChargesFromConfig() == ChargeId.UNKNOWN ) {
+                if (fixedItemsFound) {
+                    return equipmentFixedCharges > 0 ?
+                            equipmentFixedCharges :
+                            totalFixedCharges;
+                } else {
+                    return ChargeId.UNKNOWN;
+                }
             }
         } catch (Exception ignored) {}
 

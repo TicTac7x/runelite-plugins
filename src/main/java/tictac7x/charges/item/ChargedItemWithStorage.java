@@ -123,7 +123,7 @@ public class ChargedItemWithStorage extends ChargedItemBase {
 
         // Full storage is negative.
         if (
-            !storage.emptyIsNegative && storage.getMaximumTotalQuantity().isPresent() && getChargesString(itemId).equals(String.valueOf(storage.getMaximumTotalQuantity().get())) ||
+            !storage.emptyIsNegative && storage.getMaximumTotalQuantity().isPresent() && getChargesString(itemId, false).equals(String.valueOf(storage.getMaximumTotalQuantity().get())) ||
             isDisplayIndividual() && storage.maximumIndividualQuantity.isPresent() && storage.maximumIndividualQuantity.get() == getQuantities()
         ) {
             return provider.config.getColorEmpty();
@@ -150,4 +150,11 @@ public class ChargedItemWithStorage extends ChargedItemBase {
     private void loadCharges() {
         storage.loadStorage();
     }
+
+    @Override
+    public void markExact() {
+        storage.setUnknown(false);
+        super.markExact();
+    }
+
 }

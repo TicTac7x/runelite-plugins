@@ -139,20 +139,15 @@ public abstract class ChargedItemBase {
 
     public abstract int getTotalCharges();
 
-    public String getChargesString(int itemId) {
-        return markEstimate(TicTac7xChargesImprovedPlugin.getChargesMinified(getCharges(itemId)));
-    }
-
-    public String getLongChargesString(int itemId) {
+    public String getChargesString(int itemId, boolean minified) {
         int charges = getCharges(itemId);
+        String chargesString = charges == ChargeId.UNLIMITED || charges == ChargeId.UNKNOWN
+            ? TicTac7xChargesImprovedPlugin.getChargesMinified(charges)
+            : minified
+                ? TicTac7xChargesImprovedPlugin.getChargesMinified(charges)
+                : String.valueOf(charges);
 
-        // Unlimited.
-        if (charges == ChargeId.UNLIMITED) return TicTac7xChargesImprovedPlugin.INFINITE_SYMBOL;
-
-        // Unknown.
-        if (charges == ChargeId.UNKNOWN) return "?";
-
-        return String.valueOf(charges);
+        return markEstimate(chargesString);
     }
 
     public String getTotalChargesString() {
@@ -180,7 +175,7 @@ public abstract class ChargedItemBase {
     }
 
     public String getTooltip() {
-        return getItemName() + (needsToBeEquipped() && !inEquipment() ? " (needs to be equipped)" : "") + ": " + ColorUtil.wrapWithColorTag(getLongChargesString(itemId), JagexColors.MENU_TARGET);
+        return getItemName() + (needsToBeEquipped() && !inEquipment() ? " (needs to be equipped)" : "") + ": " + ColorUtil.wrapWithColorTag(getChargesString(itemId, false), JagexColors.MENU_TARGET);
     }
 
     @Nonnull

@@ -54,7 +54,7 @@ public class ChargedItemInfobox extends InfoBox {
             !provider.config.showInfoboxes() ||
             !isChargedItemInfoboxEnabled() ||
             !chargedItem.inInventoryOrEquipment() ||
-            chargedItem.getChargesString(itemId).equals(INFINITE_SYMBOL) && !provider.config.showUnlimited()
+            chargedItem.getChargesString(itemId, true).equals(INFINITE_SYMBOL) && !provider.config.showUnlimited()
         ) {
             return false;
         }

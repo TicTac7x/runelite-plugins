@@ -5,7 +5,6 @@ import tictac7x.charges.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import net.runelite.api.gameval.*;
 import tictac7x.charges.store.ids.*;
 
 import java.awt.*;
@@ -97,16 +96,15 @@ public class J_EscapeCrystal extends ChargedItemWithStatus {
 
     @Override
     public Color getTotalTextColor() {
-        return isAboutToActivate() ? Color.YELLOW : isActivated() ? provider.config.getColorActivated() : provider.config.getColorEmpty();
+        if (provider.config.getColorUnknown().equals(super.getTotalTextColor())) {
+            return provider.config.getColorUnknown();
+        } else {
+            return isAboutToActivate() ? Color.YELLOW : isActivated() ? provider.config.getColorActivated() : provider.config.getColorEmpty();
+        }
     }
 
     @Override
-    public String getChargesString(int itemId) {
-        return getLongChargesString(itemId);
-    }
-
-    @Override
-    public String getLongChargesString(int itemId) {
+    public String getChargesString(int itemId, boolean minified) {
         return getTotalChargesString();
     }
 

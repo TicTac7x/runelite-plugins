@@ -468,10 +468,18 @@ public class Storage {
         return storage.hasItem(itemId);
     }
 
-    public Storage setUnknown() {
-        storage.clear();
-        unknown = true;
-        save();
+    public Storage setUnknown(boolean unknown) {
+        if (unknown) {
+            storage.clear();
+            if (!this.unknown) {
+                this.unknown = true;
+                save();
+            }
+        } else if (this.unknown) {
+            this.unknown = false;
+            save();
+        }
+
         return this;
     }
 

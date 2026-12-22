@@ -798,7 +798,7 @@ public class Store {
             configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.version, TicTac7xChargesImprovedPlugin.pluginVersion);
 
             // Send message about plugin updates for once.
-            if (provider.config.showUpdatesMessage()) {
+            if (TicTac7xChargesImprovedPlugin.announceUpdate && provider.config.showUpdatesMessage()) {
                 TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, TicTac7xChargesImprovedPlugin.pluginMessage);
             }
         }
