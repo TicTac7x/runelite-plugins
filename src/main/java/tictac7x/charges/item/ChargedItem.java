@@ -1,6 +1,5 @@
 package tictac7x.charges.item;
 
-import net.runelite.api.gameval.ItemID;
 import tictac7x.charges.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
