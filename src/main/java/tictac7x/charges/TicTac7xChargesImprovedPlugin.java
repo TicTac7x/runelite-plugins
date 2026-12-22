@@ -69,6 +69,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
 		"<colHIGHLIGHT>* Plugin message support for sharing item charges with other plugins.";
 	;
+	public static final boolean announceUpdate = false;
 
 	@Inject
 	private Client client;
