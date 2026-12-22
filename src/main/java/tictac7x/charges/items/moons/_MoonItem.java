@@ -42,7 +42,7 @@ public class _MoonItem extends ChargedItem {
 
     @Override
     public String getTotalChargesString() {
-        return getChargesString(itemId, false);
+        return getChargesString(itemId, true);
     }
 
     @Override

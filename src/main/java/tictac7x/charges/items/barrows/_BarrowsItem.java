@@ -58,7 +58,7 @@ public class _BarrowsItem extends ChargedItem {
 
     @Override
     public String getTotalChargesString() {
-        return getChargesString(itemId, false);
+        return getChargesString(itemId, true);
     }
 
     @Override
