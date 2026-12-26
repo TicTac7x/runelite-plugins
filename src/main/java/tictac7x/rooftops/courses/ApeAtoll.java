@@ -16,7 +16,7 @@ public class ApeAtoll extends Course {
                 new Obstacle(15414, 0, new int[][]{{2753, 2741}}),
                 new Obstacle(15417, 2, new int[][]{{2752, 2741}}),
                 new Obstacle(1747, 0, new int[][]{{2746, 2741}}),
-                new Obstacle(15487, 0, new int[][]{{2752, 2731}}),
+                new Obstacle(15487, 0, new int[][]{{2752, 2731}}).animationId(3488),
                 new Obstacle(16062, 0, new int[][]{{2757, 2734}}),
             },
 

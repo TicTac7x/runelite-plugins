@@ -3,11 +3,11 @@ package tictac7x.rooftops.course;
 public class MarkOfGrace {
     public final int x;
     public final int y;
-    public final int obstacle;
+    public final int obstacleId;
 
-    public MarkOfGrace(final int x, final int y, final int obstacle) {
+    public MarkOfGrace(int x, int y, int obstacleId) {
         this.x = x;
         this.y = y;
-        this.obstacle = obstacle;
+        this.obstacleId = obstacleId;
     }
 }

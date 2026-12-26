@@ -14,7 +14,6 @@ public class Varlamore extends Course {
             new Obstacle[]{
                 new Obstacle(55178, 0, new int[][]{{1652, 2931}}),
                 new Obstacle(55180, 1, new int[][]{{1655, 2925}})
-                    .completeAt(1649, 2910)
                     .nextObstacle(55191, 55184),
 
                 // Basic.
@@ -33,7 +32,6 @@ public class Varlamore extends Course {
                     .minLevel(62),
                 new Obstacle(55194, 2, new int[][]{{1633, 2908}})
                     .minLevel(62)
-                    .completeAt(1624, 2931)
                     .nextObstacle(55179),
 
                 // End.

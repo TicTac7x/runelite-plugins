@@ -1,4 +1,4 @@
-# Rooftop Agility Improved - v0.6.2
+# Rooftop Agility Improved - v0.6.3
 Improved clickboxes for rooftop agility courses.
 
 ![](img/seers.png)
