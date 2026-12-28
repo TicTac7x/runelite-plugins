@@ -814,18 +814,14 @@ public class Store {
 
     public void saveItemConfigurations() {
         for (ChargedItemBase chargedItem : chargedItems) {
-            if (chargedItem instanceof ChargedItem) {
-                ((ChargedItem) chargedItem).saveCharges();
-            }
+            chargedItem.saveConfiguration();
         }
     }
 
     public void onConfigChanged(ConfigChanged event) {
         if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group)) {
             for (ChargedItemBase chargedItem : chargedItems) {
-                if (chargedItem instanceof ChargedItem && chargedItem.getConfigKey().equals(event.getKey())) {
-                    ((ChargedItem) chargedItem).reloadCharges();
-                }
+                chargedItem.reloadConfiguration(event.getKey());
             }
         }
 

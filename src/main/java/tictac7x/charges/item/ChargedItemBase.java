@@ -135,6 +135,10 @@ public abstract class ChargedItemBase {
         TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>[Item Charges Improved] " + getItemName() + " charges are an estimate since they were last synced with the game. Check the item to sync them.");
     }
 
+    public void reloadConfiguration(String key) {}
+
+    public void saveConfiguration() {}
+
     public abstract int getCharges(int itemId);
 
     public abstract int getTotalCharges();

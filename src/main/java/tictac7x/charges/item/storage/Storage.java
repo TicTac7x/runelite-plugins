@@ -352,7 +352,7 @@ public class Storage {
         }
     }
 
-    private void save() {
+    public void saveStorage() {
         if (unknown) {
             provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, storageConfigKey, "-1");
             return;

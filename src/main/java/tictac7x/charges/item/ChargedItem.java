@@ -104,6 +104,18 @@ public class ChargedItem extends ChargedItemBase {
         return charges;
     }
 
+    @Override
+    public void reloadConfiguration(String key) {
+        if (configKey.equals(key)) {
+            reloadCharges();
+        }
+    }
+
+    @Override
+    public void saveConfiguration() {
+        saveCharges();
+    }
+
     public void reloadCharges() {
         Optional<String> charges = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey));
 
