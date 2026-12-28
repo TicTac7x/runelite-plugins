@@ -685,23 +685,11 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event) {
-		if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group)) {
-			for (ChargedItemBase chargedItem : chargedItems) {
-				if (chargedItem instanceof ChargedItem && chargedItem.getConfigKey().equals(event.getKey())) {
-					((ChargedItem) chargedItem).reloadCharges();
-				}
-			}
-		}
-
 		store.onConfigChanged(event);
 	}
 
 	private void saveItemConfigurations() {
-		for (ChargedItemBase chargedItem : chargedItems) {
-			if (chargedItem instanceof ChargedItem) {
-				((ChargedItem) chargedItem).saveCharges();
-			}
-		}
+		store.saveItemConfigurations();
 	}
 
 	@Subscribe
