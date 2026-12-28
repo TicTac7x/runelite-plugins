@@ -1,4 +1,4 @@
-# Item Charges Improved v0.6.23
+# Item Charges Improved v0.6.24
 Show charges of various items that are in inventory or equipped
 
 ## Missing items

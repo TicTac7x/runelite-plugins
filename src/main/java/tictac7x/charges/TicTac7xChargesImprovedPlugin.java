@@ -65,7 +65,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	public static String pluginVersion = "v0.6.24";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Deferred configuration saving for item charges and storage.";
+		"<colHIGHLIGHT>* Improved configuration saving performance.";
 	;
 	public static final boolean announceUpdate = true;
 
