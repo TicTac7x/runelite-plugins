@@ -184,6 +184,7 @@ public class ToxicBlowpipeTest extends _BaseTest {
         restarted.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
         store.saveConfiguration();
         W_ToxicBlowpipe afterRunOut = new W_ToxicBlowpipe(provider);
+        store.setChargedItems(new ChargedItemBase[]{afterRunOut});
         afterRunOut.storage.loadStorage();
         assertTrue(afterRunOut.isEstimate());
         for (int i = 0; i < 4; i++) afterRunOut.removeExpected(ItemID.AMETHYST_DART, 20, 100);
