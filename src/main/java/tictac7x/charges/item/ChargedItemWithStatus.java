@@ -6,11 +6,11 @@ import tictac7x.charges.store.*;
 import java.awt.*;
 
 public class ChargedItemWithStatus extends ChargedItem {
-    private TicTac7xChargesImprovedConfig.ItemStatus status;
+    private TicTac7xChargesImprovedConfig.ItemStatus status = TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
 
     public ChargedItemWithStatus(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
-        reloadActivity();
+        reloadStatus();
     }
 
     public boolean isDeactivated() {
@@ -26,27 +26,23 @@ public class ChargedItemWithStatus extends ChargedItem {
     }
 
     public void deactivate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED);
+        setStatus(TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED);
     }
 
     public void activate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED);
+        setStatus(TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED);
     }
 
-    private void setActivity(TicTac7xChargesImprovedConfig.ItemStatus status) {
+    private void setStatus(TicTac7xChargesImprovedConfig.ItemStatus status) {
         this.status = status;
     }
 
-    private void reloadActivity() {
+    private void reloadStatus() {
         String status = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
 
-        if (TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED.toString().equals(status)) {
-            this.status = TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
-        } else if (TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED.toString().equals(status)) {
-            this.status = TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED;
-        } else {
-            this.status = null;
-        }
+        this.status = TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED.toString().equals(status)
+            ? TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED
+            : TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
     }
 
     @Override
@@ -54,19 +50,14 @@ public class ChargedItemWithStatus extends ChargedItem {
         super.reloadConfiguration(key);
 
         if (getConfigStatusKey().equals(key)) {
-            reloadActivity();
+            reloadStatus();
         }
     }
 
     @Override
     public void saveConfiguration() {
         super.saveConfiguration();
-
-        if (status == null) {
-            provider.configManager.unsetConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
-        } else {
-            provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey(), status);
-        }
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey(), status);
     }
 
     @Override
