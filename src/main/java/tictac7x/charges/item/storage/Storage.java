@@ -96,7 +96,6 @@ public class Storage {
     public void clear() {
         storage.clear();
         unknown = false;
-        save();
     }
 
     public void add(int itemId, int quantity) {
@@ -245,7 +244,6 @@ public class Storage {
             storage.put(new StorageItem(itemId, quantity));
         }
 
-        save();
     }
 
     public void fillFromInventory() {
@@ -308,7 +306,6 @@ public class Storage {
     public void updateFromItemContainer(CustomItemContainerChanged itemContainer) {
         storage = new StorageItems(itemContainer);
         unknown = false;
-        save();
     }
 
     public int getCharges() {
@@ -473,11 +470,9 @@ public class Storage {
             storage.clear();
             if (!this.unknown) {
                 this.unknown = true;
-                save();
             }
         } else if (this.unknown) {
             this.unknown = false;
-            save();
         }
 
         return this;
