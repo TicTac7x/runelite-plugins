@@ -524,6 +524,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	@Override
 	protected void shutDown() {
+		store.saveConfiguration();
 		keyManager.unregisterKeyListener(this);
 		mouseManager.unregisterMouseListener(this);
 		mouseManager.unregisterMouseWheelListener(this);
@@ -678,9 +679,15 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	}
 
 	@Subscribe
+	public void onClientShutdown(ClientShutdown event) {
+		store.saveConfiguration();
+	}
+
+	@Subscribe
 	public void onConfigChanged(ConfigChanged event) {
 		store.onConfigChanged(event);
 	}
+
 
 	@Subscribe
 	public void onPluginMessage(PluginMessage event) {
