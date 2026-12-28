@@ -160,10 +160,11 @@ public class ToxicBlowpipeTest extends _BaseTest {
         blowpipe.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
         assertEquals(20, blowpipe.getStorage().count(ItemID.AMETHYST_DART));
         assertEquals(30, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
-        assertNotNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
+        assertNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
 
         // Simulate the client shutdown before restarting.
         store.saveConfiguration();
+        assertNotNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
 
         // Restart: a fresh instance continues from the saved state instead of starting at zero.
         // (The storage itself loads on the client thread, which the tests call directly.)
@@ -194,6 +195,7 @@ public class ToxicBlowpipeTest extends _BaseTest {
 
         // A sync clears the saved state, and a fresh instance starts clean.
         afterRunOut.markExact();
+        assertNotNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
         store.saveConfiguration();
         assertNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
         W_ToxicBlowpipe synced = new W_ToxicBlowpipe(provider);

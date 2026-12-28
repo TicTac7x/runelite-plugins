@@ -103,6 +103,8 @@ public class ChargedItem extends ChargedItemBase {
 
     @Override
     public void reloadConfiguration(String key) {
+        super.reloadConfiguration(key);
+
         if (configKey.equals(key)) {
             loadChargesFromConfig();
         }
@@ -110,6 +112,7 @@ public class ChargedItem extends ChargedItemBase {
 
     @Override
     public void saveConfiguration() {
+        super.saveConfiguration();
         provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey, charges);
     }
 
