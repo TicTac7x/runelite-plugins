@@ -62,14 +62,12 @@ import java.util.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.23";
+	public static String pluginVersion = "v0.6.24";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Rada's blessing charge tracking.<br>" +
-		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
-		"<colHIGHLIGHT>* Plugin message support for sharing item charges with other plugins.";
+		"<colHIGHLIGHT>* Deferred configuration saving for item charges and storage.";
 	;
-	public static final boolean announceUpdate = false;
+	public static final boolean announceUpdate = true;
 
 	@Inject
 	private Client client;
