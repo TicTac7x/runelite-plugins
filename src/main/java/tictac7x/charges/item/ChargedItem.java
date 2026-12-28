@@ -12,7 +12,7 @@ public class ChargedItem extends ChargedItemBase {
 
     public ChargedItem(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
-        reloadCharges();
+        loadChargesFromConfig();
     }
 
     @Override
@@ -104,16 +104,16 @@ public class ChargedItem extends ChargedItemBase {
     @Override
     public void reloadConfiguration(String key) {
         if (configKey.equals(key)) {
-            reloadCharges();
+            loadChargesFromConfig();
         }
     }
 
     @Override
     public void saveConfiguration() {
-        saveCharges();
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey, charges);
     }
 
-    public void reloadCharges() {
+    public void loadChargesFromConfig() {
         Optional<String> charges = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey));
 
         if (!charges.isPresent()) {
@@ -126,10 +126,6 @@ public class ChargedItem extends ChargedItemBase {
         } catch (Exception ignored) {
             this.charges = ChargeId.UNKNOWN;
         }
-    }
-
-    public void saveCharges() {
-        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey, charges);
     }
 }
 

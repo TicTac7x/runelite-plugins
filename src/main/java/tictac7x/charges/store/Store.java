@@ -812,7 +812,7 @@ public class Store {
         }
     }
 
-    public void save() {
+    public void saveConfiguration() {
         for (ChargedItemBase chargedItem : chargedItems) {
             chargedItem.saveConfiguration();
         }
