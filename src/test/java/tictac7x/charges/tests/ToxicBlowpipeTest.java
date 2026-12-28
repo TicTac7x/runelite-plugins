@@ -162,6 +162,9 @@ public class ToxicBlowpipeTest extends _BaseTest {
         assertEquals(30, blowpipe.getStorage().count(ItemID.SNAKEBOSS_SCALE));
         assertNotNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
 
+        // Simulate the client shutdown before restarting.
+        store.saveConfiguration();
+
         // Restart: a fresh instance continues from the saved state instead of starting at zero.
         // (The storage itself loads on the client thread, which the tests call directly.)
         W_ToxicBlowpipe restarted = new W_ToxicBlowpipe(provider);
@@ -179,6 +182,7 @@ public class ToxicBlowpipeTest extends _BaseTest {
         // Running out of scales drops only the scales' share from the saved state.
         store.onChatMessage(new CustomChatMessage(ChatMessageType.GAMEMESSAGE, "Your Toxic blowpipe is out of charges!"));
         restarted.removeExpected(ItemID.SNAKEBOSS_SCALE, 2, 3);
+        store.saveConfiguration();
         W_ToxicBlowpipe afterRunOut = new W_ToxicBlowpipe(provider);
         afterRunOut.storage.loadStorage();
         assertTrue(afterRunOut.isEstimate());
@@ -189,6 +193,7 @@ public class ToxicBlowpipeTest extends _BaseTest {
 
         // A sync clears the saved state, and a fresh instance starts clean.
         afterRunOut.markExact();
+        store.saveConfiguration();
         assertNull(configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.toxic_blowpipe + TicTac7xChargesImprovedConfig._owed));
         W_ToxicBlowpipe synced = new W_ToxicBlowpipe(provider);
         synced.storage.loadStorage();

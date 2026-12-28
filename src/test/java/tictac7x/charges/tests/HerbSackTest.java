@@ -107,6 +107,7 @@ public class HerbSackTest extends _BaseTest {
             new StorageItem(ItemID.SLAYER_HERB_SACK, 1),
             new StorageItem(ItemID.UNIDENTIFIED_RANARR, 3)
         )));
+        store.saveConfiguration();
         verify(configManager).setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.herb_sack + "_storage", "[]");
     }
 
@@ -127,6 +128,7 @@ public class HerbSackTest extends _BaseTest {
             new StorageItem(ItemID.UNIDENTIFIED_RANARR, 13)
         )));
         assertEquals(0, herbSack.getStorage().count(ItemID.UNIDENTIFIED_RANARR));
+        store.saveConfiguration();
         verify(configManager).setConfiguration(TicTac7xChargesImprovedConfig.group, TicTac7xChargesImprovedConfig.herb_sack + "_storage", "[]");
     }
 
