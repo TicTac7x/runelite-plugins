@@ -28,7 +28,7 @@ public class ChargedItem extends ChargedItemBase {
             }
         }
 
-        return getChargesFromConfig();
+        return charges;
     }
 
     @Override
@@ -53,7 +53,7 @@ public class ChargedItem extends ChargedItemBase {
         }
 
         try {
-            if (getChargesFromConfig() == ChargeId.UNKNOWN ) {
+            if (charges == ChargeId.UNKNOWN ) {
                 if (fixedItemsFound) {
                     return equipmentFixedCharges > 0 ?
                             equipmentFixedCharges :
@@ -82,7 +82,7 @@ public class ChargedItem extends ChargedItemBase {
     }
 
     public void decreaseCharges(int charges) {
-        setCharges(this.getChargesFromConfig() - charges);
+        setCharges(this.charges - charges);
     }
 
     /**
@@ -97,12 +97,9 @@ public class ChargedItem extends ChargedItemBase {
     }
 
     public void increaseCharges(int charges) {
-        setCharges(this.getChargesFromConfig() + charges);
+        setCharges(this.charges + charges);
     }
 
-    protected int getChargesFromConfig() {
-        return charges;
-    }
 
     @Override
     public void reloadConfiguration(String key) {
