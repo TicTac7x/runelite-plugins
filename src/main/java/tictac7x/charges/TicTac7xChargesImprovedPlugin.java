@@ -685,8 +685,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	public void onConfigChanged(ConfigChanged event) {
 		store.onConfigChanged(event);
 	}
-
-
+	
 	@Subscribe
 	public void onPluginMessage(PluginMessage event) {
 		pluginMessageProvider.onPluginMessage(event);

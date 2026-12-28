@@ -6,7 +6,7 @@ import tictac7x.charges.store.*;
 import java.awt.*;
 
 public class ChargedItemWithStatus extends ChargedItem {
-    private TicTac7xChargesImprovedConfig.ItemActivity status;
+    private TicTac7xChargesImprovedConfig.ItemStatus status;
 
     public ChargedItemWithStatus(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
@@ -14,11 +14,11 @@ public class ChargedItemWithStatus extends ChargedItem {
     }
 
     public boolean isDeactivated() {
-        return status == TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED;
+        return status == TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
     }
 
     public boolean isActivated() {
-        return status == TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED;
+        return status == TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED;
     }
 
     public String getConfigStatusKey() {
@@ -26,24 +26,24 @@ public class ChargedItemWithStatus extends ChargedItem {
     }
 
     public void deactivate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED);
+        setActivity(TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED);
     }
 
     public void activate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED);
+        setActivity(TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED);
     }
 
-    private void setActivity(TicTac7xChargesImprovedConfig.ItemActivity status) {
+    private void setActivity(TicTac7xChargesImprovedConfig.ItemStatus status) {
         this.status = status;
     }
 
     private void reloadActivity() {
         String status = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
 
-        if (TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED.toString().equals(status)) {
-            this.status = TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED;
-        } else if (TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED.toString().equals(status)) {
-            this.status = TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED;
+        if (TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED.toString().equals(status)) {
+            this.status = TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
+        } else if (TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED.toString().equals(status)) {
+            this.status = TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED;
         } else {
             this.status = null;
         }
