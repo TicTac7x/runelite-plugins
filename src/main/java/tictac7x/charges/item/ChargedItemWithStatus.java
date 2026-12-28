@@ -4,31 +4,21 @@ import tictac7x.charges.*;
 import tictac7x.charges.store.*;
 
 import java.awt.*;
-import java.util.*;
 
 public class ChargedItemWithStatus extends ChargedItem {
+    private TicTac7xChargesImprovedConfig.ItemActivity activity;
+
     public ChargedItemWithStatus(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
+        reloadActivity();
     }
 
     public boolean isDeactivated() {
-        Optional<String> status = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey()));
-
-        if (!status.isPresent()) {
-            return false;
-        }
-
-        return status.get().equals(TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED.toString());
+        return activity == TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED;
     }
 
     public boolean isActivated() {
-        Optional<String> status = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey()));
-
-        if (!status.isPresent()) {
-            return false;
-        }
-
-        return status.get().equals(TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED.toString());
+        return activity == TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED;
     }
 
     public String getConfigStatusKey() {
@@ -44,7 +34,39 @@ public class ChargedItemWithStatus extends ChargedItem {
     }
 
     private void setActivity(TicTac7xChargesImprovedConfig.ItemActivity status) {
-        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey(), status);
+        activity = status;
+    }
+
+    private void reloadActivity() {
+        String status = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
+
+        if (TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED.toString().equals(status)) {
+            activity = TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED;
+        } else if (TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED.toString().equals(status)) {
+            activity = TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED;
+        } else {
+            activity = null;
+        }
+    }
+
+    @Override
+    public void reloadConfiguration(String key) {
+        super.reloadConfiguration(key);
+
+        if (getConfigStatusKey().equals(key)) {
+            reloadActivity();
+        }
+    }
+
+    @Override
+    public void saveConfiguration() {
+        super.saveConfiguration();
+
+        if (activity == null) {
+            provider.configManager.unsetConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
+        } else {
+            provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey(), activity);
+        }
     }
 
     @Override
