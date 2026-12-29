@@ -107,7 +107,7 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
             }),
 
             // Mix regular potions.
-            new OnChatMessage("You mix the (?<item>.+) into (your|the unfinished)( antifire)? (potion|antidote\\\\+\\\\+).*").matcherConsumer(m -> {
+            new OnChatMessage("You mix the (?<item>.+) into (your|the unfinished)( antifire)? (potion|antidote\\+\\+).*").matcherConsumer(m -> {
                 Optional<StorageItem> item = getStorageItemFromName(m.group("item"), 1);
                 if (item.isEmpty()) return;
 
@@ -122,20 +122,24 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
 
             // Mix barbarian potions.
             new OnChatMessage("You combine your potion with the fish eggs.").matcherConsumer(m -> {
-                int priorityItemId = ItemID.BRUT_ROE;
+                Optional<Integer> secondaryItemId = Optional.empty();
 
                 for (CustomMenuOptionClicked menuOptionClicked : provider.store.menuOptionsClicked) {
                     if (menuOptionClicked.target.contains("Caviar")) {
-                        priorityItemId = ItemID.BRUT_CAVIAR;
+                        secondaryItemId = Optional.of(ItemID.BRUT_CAVIAR);
+                        break;
+                    } else if (menuOptionClicked.target.contains("Roe")) {
+                        secondaryItemId = Optional.of(ItemID.BRUT_ROE);
                         break;
                     }
                 }
+                if (secondaryItemId.isEmpty()) return;
 
-                if (storage.hasItem(priorityItemId)) {
+                if (storage.hasItem(secondaryItemId.get())) {
                     if (isWearingGoggles()) {
-                        removeExpected(priorityItemId, 9, 10);
+                        removeExpected(secondaryItemId.get(), 9, 10);
                     } else {
-                        storage.remove(priorityItemId, 1);
+                        storage.remove(secondaryItemId.get(), 1);
                     }
                 }
             }).requiredItem(ItemID.MM_SECONDARY_POUCH_OPEN),
