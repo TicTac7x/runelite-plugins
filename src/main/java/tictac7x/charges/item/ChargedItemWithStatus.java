@@ -4,31 +4,21 @@ import tictac7x.charges.*;
 import tictac7x.charges.store.*;
 
 import java.awt.*;
-import java.util.*;
 
 public class ChargedItemWithStatus extends ChargedItem {
+    private TicTac7xChargesImprovedConfig.ItemStatus status = TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
+
     public ChargedItemWithStatus(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
+        reloadStatus();
     }
 
     public boolean isDeactivated() {
-        Optional<String> status = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey()));
-
-        if (!status.isPresent()) {
-            return false;
-        }
-
-        return status.get().equals(TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED.toString());
+        return status == TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
     }
 
     public boolean isActivated() {
-        Optional<String> status = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey()));
-
-        if (!status.isPresent()) {
-            return false;
-        }
-
-        return status.get().equals(TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED.toString());
+        return status == TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED;
     }
 
     public String getConfigStatusKey() {
@@ -36,14 +26,37 @@ public class ChargedItemWithStatus extends ChargedItem {
     }
 
     public void deactivate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED);
+        setStatus(TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED);
     }
 
     public void activate() {
-        setActivity(TicTac7xChargesImprovedConfig.ItemActivity.ACTIVATED);
+        setStatus(TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED);
     }
 
-    private void setActivity(TicTac7xChargesImprovedConfig.ItemActivity status) {
+    private void setStatus(TicTac7xChargesImprovedConfig.ItemStatus status) {
+        this.status = status;
+    }
+
+    private void reloadStatus() {
+        String status = provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey());
+
+        this.status = TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED.toString().equals(status)
+            ? TicTac7xChargesImprovedConfig.ItemStatus.ACTIVATED
+            : TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED;
+    }
+
+    @Override
+    public void reloadConfiguration(String key) {
+        super.reloadConfiguration(key);
+
+        if (getConfigStatusKey().equals(key)) {
+            reloadStatus();
+        }
+    }
+
+    @Override
+    public void saveConfiguration() {
+        super.saveConfiguration();
         provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, getConfigStatusKey(), status);
     }
 

@@ -8,8 +8,11 @@ import tictac7x.charges.store.ids.*;
 import java.util.Optional;
 
 public class ChargedItem extends ChargedItemBase {
+    private int charges;
+
     public ChargedItem(String configKey, int itemId, Provider provider) {
         super(configKey, itemId, provider);
+        loadChargesFromConfig();
     }
 
     @Override
@@ -25,7 +28,7 @@ public class ChargedItem extends ChargedItemBase {
             }
         }
 
-        return getChargesFromConfig();
+        return charges;
     }
 
     @Override
@@ -50,7 +53,7 @@ public class ChargedItem extends ChargedItemBase {
         }
 
         try {
-            if (getChargesFromConfig() == ChargeId.UNKNOWN ) {
+            if (charges == ChargeId.UNKNOWN ) {
                 if (fixedItemsFound) {
                     return equipmentFixedCharges > 0 ?
                             equipmentFixedCharges :
@@ -75,13 +78,11 @@ public class ChargedItem extends ChargedItemBase {
             charges = Math.min(charges, getMaxCharges().get());
         }
 
-        if (this.getChargesFromConfig() != charges) {
-            provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey, charges);
-        }
+        this.charges = charges;
     }
 
     public void decreaseCharges(int charges) {
-        setCharges(this.getChargesFromConfig() - charges);
+        setCharges(this.charges - charges);
     }
 
     /**
@@ -96,20 +97,37 @@ public class ChargedItem extends ChargedItemBase {
     }
 
     public void increaseCharges(int charges) {
-        setCharges(this.getChargesFromConfig() + charges);
+        setCharges(this.charges + charges);
     }
 
-    protected int getChargesFromConfig() {
+
+    @Override
+    public void reloadConfiguration(String key) {
+        super.reloadConfiguration(key);
+
+        if (configKey.equals(key)) {
+            loadChargesFromConfig();
+        }
+    }
+
+    @Override
+    public void saveConfiguration() {
+        super.saveConfiguration();
+        provider.configManager.setConfiguration(TicTac7xChargesImprovedConfig.group, configKey, charges);
+    }
+
+    public void loadChargesFromConfig() {
         Optional<String> charges = Optional.ofNullable(provider.configManager.getConfiguration(TicTac7xChargesImprovedConfig.group, configKey));
 
         if (!charges.isPresent()) {
-            return ChargeId.UNKNOWN;
+            this.charges = ChargeId.UNKNOWN;
+            return;
         }
 
         try {
-            return Integer.parseInt(charges.get());
+            this.charges = Integer.parseInt(charges.get());
         } catch (Exception ignored) {
-            return ChargeId.UNKNOWN;
+            this.charges = ChargeId.UNKNOWN;
         }
     }
 }

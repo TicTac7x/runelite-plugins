@@ -28,7 +28,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
         TOP_RIGHT,
     }
 
-    enum ItemActivity {
+    enum ItemStatus {
         DEACTIVATED,
         ACTIVATED
     }
@@ -2799,7 +2799,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             name = ash_sanctifier_status,
             description = ash_sanctifier_status,
             section = debug
-        ) default ItemActivity getAshSanctifierStatus() { return ItemActivity.ACTIVATED; }
+        ) default ItemStatus getAshSanctifierStatus() { return ItemStatus.ACTIVATED; }
 
         @ConfigItem(
             keyName = binding_necklace,
@@ -2827,7 +2827,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             name = bonecrusher_status,
             description = bonecrusher_status,
             section = debug
-        ) default ItemActivity getBoneCrusherStatus() { return ItemActivity.ACTIVATED; }
+        ) default ItemStatus getBoneCrusherStatus() { return ItemStatus.ACTIVATED; }
 
         @ConfigItem(
             keyName = kharedsts_memoirs,
@@ -2981,7 +2981,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             name = ring_of_suffering_status,
             description = ring_of_suffering_status,
             section = debug
-        ) default ItemActivity getRingOfSufferingStatus() { return ItemActivity.ACTIVATED; }
+        ) default ItemStatus getRingOfSufferingStatus() { return ItemStatus.ACTIVATED; }
 
         @ConfigItem(
             keyName = sanguinesti_staff,
@@ -3268,7 +3268,7 @@ public interface TicTac7xChargesImprovedConfig extends Config {
             name = escape_crystal_status,
             description = escape_crystal_status,
             section = debug
-        ) default ItemActivity getEscapeCrystalStatus() { return ItemActivity.DEACTIVATED; }
+        ) default ItemStatus getEscapeCrystalStatus() { return ItemStatus.DEACTIVATED; }
 
         @ConfigItem(
             keyName = escape_crystal_inactivity_period,

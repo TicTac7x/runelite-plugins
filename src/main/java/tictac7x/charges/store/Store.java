@@ -812,7 +812,19 @@ public class Store {
         }
     }
 
+    public void saveConfiguration() {
+        for (ChargedItemBase chargedItem : chargedItems) {
+            chargedItem.saveConfiguration();
+        }
+    }
+
     public void onConfigChanged(ConfigChanged event) {
+        if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group)) {
+            for (ChargedItemBase chargedItem : chargedItems) {
+                chargedItem.reloadConfiguration(event.getKey());
+            }
+        }
+
         if (event.getGroup().equals(TicTac7xChargesImprovedConfig.group) && event.getKey().equals(TicTac7xChargesImprovedConfig.debug_ids)) {
             TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, provider.config.showDebugIds()
                 ? "<colHIGHLIGHT>[Item Charges Improved] Debug information is now enabled."

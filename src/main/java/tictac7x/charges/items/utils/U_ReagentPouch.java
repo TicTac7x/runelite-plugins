@@ -1,19 +1,21 @@
 package tictac7x.charges.items.utils;
 
 import net.runelite.api.*;
+import net.runelite.api.gameval.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import tictac7x.charges.*;
+import tictac7x.charges.events.*;
 import tictac7x.charges.item.*;
 import tictac7x.charges.item.storage.*;
 import tictac7x.charges.item.triggers.*;
 import tictac7x.charges.store.*;
-import net.runelite.api.gameval.*;
 import tictac7x.charges.store.ids.*;
 
 import java.util.*;
 
 import static tictac7x.charges.TicTac7xChargesImprovedPlugin.*;
+
 public class U_ReagentPouch extends ChargedItemWithStorage {
     public U_ReagentPouch(Provider provider) {
         super(TicTac7xChargesImprovedConfig.reagent_pouch, ItemID.MM_SECONDARY_POUCH, provider);
@@ -59,10 +61,16 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
 
         this.triggers.addAll(List.of(
             // Check empty.
-            new OnChatMessage("The Reagent pouch is empty.").emptyStorage(),
+            new OnChatMessage("The Reagent pouch is empty.").consumer(() -> {
+                storage.clear();
+                markExact();
+            }),
 
             // Check.
-            new OnChatMessage("You look in your Reagent pouch and see:").emptyStorage(),
+            new OnChatMessage("You look in your Reagent pouch and see:").consumer(() -> {
+                storage.clear();
+                markExact();
+            }),
             new OnChatMessage("(?<amount>.+) x (?<item>.+)").matcherConsumer(m -> {
                 Optional<StorageItem> item = getStorageItemFromName(m.group("item"), Integer.parseInt(m.group("amount")));
                 storage.put(item);
@@ -96,10 +104,42 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
                 }
             }),
 
-            // Mix potions.
-            new OnChatMessage("You mix the (?<item>.+) into (your|the unfinished)( antifire)? (potion|antidote\\+\\+).*").matcherConsumer((m) -> {
+            // Mix regular potions.
+            new OnChatMessage("You mix the (?<item>.+) into (your|the unfinished)( antifire)? (potion|antidote\\+\\+).*").matcherConsumer(m -> {
                 Optional<StorageItem> item = getStorageItemFromName(m.group("item"), 1);
-                storage.remove(item);
+                if (item.isEmpty()) return;
+
+                int itemId = item.get().itemId;
+
+                if (isWearingGoggles() && itemId != ItemID.ASHES) {
+                    removeExpected(itemId, 9, 10);
+                } else {
+                    storage.remove(item);
+                }
+            }).requiredItem(ItemID.MM_SECONDARY_POUCH_OPEN),
+
+            // Mix barbarian potions.
+            new OnChatMessage("You combine your potion with the fish eggs.").matcherConsumer(m -> {
+                Optional<Integer> secondaryItemId = Optional.empty();
+
+                for (CustomMenuOptionClicked menuOptionClicked : provider.store.menuOptionsClicked) {
+                    if (menuOptionClicked.target.contains("Caviar")) {
+                        secondaryItemId = Optional.of(ItemID.BRUT_CAVIAR);
+                        break;
+                    } else if (menuOptionClicked.target.contains("Roe")) {
+                        secondaryItemId = Optional.of(ItemID.BRUT_ROE);
+                        break;
+                    }
+                }
+                if (secondaryItemId.isEmpty()) return;
+
+                if (storage.hasItem(secondaryItemId.get())) {
+                    if (isWearingGoggles()) {
+                        removeExpected(secondaryItemId.get(), 9, 10);
+                    } else {
+                        storage.remove(secondaryItemId.get(), 1);
+                    }
+                }
             }).requiredItem(ItemID.MM_SECONDARY_POUCH_OPEN),
 
             // Harvesting
@@ -135,7 +175,23 @@ public class U_ReagentPouch extends ChargedItemWithStorage {
             new OnChatMessageContainersEmptied(),
 
             // Unified menu options order
-            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close")
+            new OnMenuOpened().orderOptions("Fill", "Check", "Empty", "Open", "Close"),
+
+            // Config menu
+            new OnConfigMenuOpened(provider, getConfigKey()),
+
+            // Use item on container.
+            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseChargedItemOnStorageItem(storage.getStorableItems()),
+
+            // Use container on item
+            new OnItemContainerChanged(InventoryID.INV).fillStorageFromInventory().onUseStorageItemOnChargedItem(storage.getStorableItems())
         ));
+    }
+
+    private boolean isWearingGoggles() {
+        return provider.store.equipmentContainsItem(
+            ItemID.MM_ALCHEMIST_HAT,
+            ItemID.MM_ALCHEMIST_HAT_ALT
+        );
     }
 }

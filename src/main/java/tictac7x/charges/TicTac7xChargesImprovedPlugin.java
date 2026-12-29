@@ -62,14 +62,13 @@ import java.util.*;
 )
 
 public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener, MouseListener, MouseWheelListener {
-	public static String pluginVersion = "v0.6.23";
+	public static String pluginVersion = "v0.6.24";
 	public static String pluginMessage =
 		"<colHIGHLIGHT>Item Charges Improved " + pluginVersion + ":<br>" +
-		"<colHIGHLIGHT>* Rada's blessing charge tracking.<br>" +
-		"<colHIGHLIGHT>* Group Ironman storage overlay option.<br>" +
-		"<colHIGHLIGHT>* Plugin message support for sharing item charges with other plugins.";
+		"<colHIGHLIGHT>* Reagent pouch improvements.<br>" +
+		"<colHIGHLIGHT>* Improved configuration saving performance.";
 	;
-	public static final boolean announceUpdate = false;
+	public static final boolean announceUpdate = true;
 
 	@Inject
 	private Client client;
@@ -524,6 +523,7 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 
 	@Override
 	protected void shutDown() {
+		store.saveConfiguration();
 		keyManager.unregisterKeyListener(this);
 		mouseManager.unregisterMouseListener(this);
 		mouseManager.unregisterMouseWheelListener(this);
@@ -675,6 +675,11 @@ public class TicTac7xChargesImprovedPlugin extends Plugin implements KeyListener
 	@Subscribe
 	public void onGameTick(GameTick event) {
 		store.onGameTick(event);
+	}
+
+	@Subscribe
+	public void onClientShutdown(ClientShutdown event) {
+		store.saveConfiguration();
 	}
 
 	@Subscribe

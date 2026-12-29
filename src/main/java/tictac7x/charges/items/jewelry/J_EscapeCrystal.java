@@ -111,7 +111,7 @@ public class J_EscapeCrystal extends ChargedItemWithStatus {
     @Override
     public String getTotalChargesString() {
         if (
-            provider.config.getEscapeCrystalStatus() == TicTac7xChargesImprovedConfig.ItemActivity.DEACTIVATED
+            provider.config.getEscapeCrystalStatus() == TicTac7xChargesImprovedConfig.ItemStatus.DEACTIVATED
             || !inInventoryOrEquipment()
         ) {
             return TicTac7xChargesImprovedPlugin.getChargesMinified(ChargeId.UNLIMITED);

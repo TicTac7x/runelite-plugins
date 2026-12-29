@@ -55,7 +55,6 @@ public abstract class ChargedItemBase {
 
         int total = owedItems.getOrDefault(itemId, 0) + useChance;
         owedItems.put(itemId, total % chanceOutOf);
-        saveOwed();
 
         return total / chanceOutOf;
     }
@@ -69,9 +68,7 @@ public abstract class ChargedItemBase {
      * without claiming the charges are exact.
      */
     protected void resetOwed(int itemId) {
-        if (owedItems.remove(itemId) != null) {
-            saveOwed();
-        }
+        owedItems.remove(itemId);
     }
 
     /**
@@ -79,7 +76,6 @@ public abstract class ChargedItemBase {
      */
     public void markExact() {
         owedItems.clear();
-        saveOwed();
     }
 
     private void loadOwed() {
@@ -133,6 +129,16 @@ public abstract class ChargedItemBase {
 
         estimateAnnounced = true;
         TicTac7xChargesImprovedPlugin.sendChatMessage(provider.chatMessageManager, "<colHIGHLIGHT>[Item Charges Improved] " + getItemName() + " charges are an estimate since they were last synced with the game. Check the item to sync them.");
+    }
+
+    public void reloadConfiguration(String key) {
+        if ((configKey + TicTac7xChargesImprovedConfig._owed).equals(key)) {
+            loadOwed();
+        }
+    }
+
+    public void saveConfiguration() {
+        saveOwed();
     }
 
     public abstract int getCharges(int itemId);

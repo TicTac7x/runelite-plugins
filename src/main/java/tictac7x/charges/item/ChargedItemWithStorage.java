@@ -147,6 +147,21 @@ public class ChargedItemWithStorage extends ChargedItemBase {
         return getStorageTextColor();
     }
 
+    @Override
+    public void reloadConfiguration(String key) {
+        super.reloadConfiguration(key);
+
+        if ((getConfigKey() + "_storage").equals(key)) {
+            storage.loadStorage();
+        }
+    }
+
+    @Override
+    public void saveConfiguration() {
+        super.saveConfiguration();
+        storage.saveStorage();
+    }
+
     private void loadCharges() {
         storage.loadStorage();
     }
