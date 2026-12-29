@@ -252,6 +252,7 @@ public class Store {
     }
 
     public void onMenuOptionClicked(CustomMenuOptionClicked event) {
+        System.out.println(event);
         if (
             // Menu option not found.
             event.option.isEmpty() ||
@@ -302,6 +303,7 @@ public class Store {
     }
 
     public void onWidgetMenuOptionClicked(CustomWidgetMenuOptionClicked customWidgetMenuOptionClicked) {
+        System.out.println(customWidgetMenuOptionClicked);
         // Gametick changed, clear previous widget menu entries since they are no longer valid.
         if (gametick >= gametickBefore + 2) {
             gametickBefore = gametick;
